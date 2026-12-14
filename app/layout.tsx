@@ -1,7 +1,10 @@
 import type { Metadata } from 'next'
-import { Antonio, Inter } from 'next/font/google'
+import { Antonio, Inter, Archivo, JetBrains_Mono, Shippori_Mincho, Zen_Kaku_Gothic_New, Newsreader } from 'next/font/google'
 import './globals.css'
+import './theme.css'
 import GlobalCursor from '@/components/GlobalCursor'
+import { THEME_BOOT_SCRIPT } from '@/hooks/useTheme'
+import { asset } from '@/lib/site'
 
 const antonio = Antonio({
   subsets: ['latin'],
@@ -15,6 +18,41 @@ const inter = Inter({
   display: 'swap',
 })
 
+// Nebula skin type (see theme.css → html[data-skin='nebula'])
+const archivo = Archivo({
+  subsets: ['latin'],
+  variable: '--font-archivo',
+  display: 'swap',
+})
+
+const jetbrains = JetBrains_Mono({
+  subsets: ['latin'],
+  variable: '--font-jetbrains',
+  display: 'swap',
+})
+
+// Washi skin type (see theme.css → html[data-skin='washi'])
+const mincho = Shippori_Mincho({
+  subsets: ['latin'],
+  weight: ['500', '700', '800'],
+  variable: '--font-mincho',
+  display: 'swap',
+})
+
+const kaku = Zen_Kaku_Gothic_New({
+  subsets: ['latin'],
+  weight: ['400', '500', '700'],
+  variable: '--font-kaku',
+  display: 'swap',
+})
+
+const newsreader = Newsreader({
+  subsets: ['latin'],
+  style: ['normal', 'italic'],
+  variable: '--font-newsreader',
+  display: 'swap',
+})
+
 export const metadata: Metadata = {
   metadataBase: new URL('https://kishanspatel.com'),
   title: 'Kishan S. Patel — UI / UX Designer',
@@ -22,8 +60,8 @@ export const metadata: Metadata = {
   keywords: ['UI UX Designer', 'Product Designer', 'Figma', 'Enterprise UX', 'Dashboard Design', 'ObserveOps', 'Motadata', 'Ahmedabad'],
   authors: [{ name: 'Kishan S. Patel' }],
   icons: {
-    icon: '/favicon.svg',
-    apple: '/favicon.svg',
+    icon: asset('/favicon.svg'),
+    apple: asset('/favicon.svg'),
   },
   openGraph: {
     title: 'Kishan S. Patel — UI / UX Designer',
@@ -42,7 +80,11 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${antonio.variable} ${inter.variable}`}>
+    <html lang="en" className={`${antonio.variable} ${inter.variable} ${archivo.variable} ${jetbrains.variable} ${mincho.variable} ${kaku.variable} ${newsreader.variable}`} data-theme="dark" data-skin="figma" suppressHydrationWarning>
+      <head>
+        {/* Apply the saved / OS theme before first paint — no dark→light flash */}
+        <script dangerouslySetInnerHTML={{ __html: THEME_BOOT_SCRIPT }} />
+      </head>
       <body>
         {children}
         <GlobalCursor />

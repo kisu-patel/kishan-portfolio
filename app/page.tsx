@@ -6,6 +6,8 @@ import Canvas, { type CanvasHandle } from '@/components/Canvas'
 import BottomNav from '@/components/BottomNav'
 import PresentationSlides from '@/components/PresentationSlides'
 import MobileApp from '@/components/mobile/MobileApp'
+import BlueprintSite from '@/components/blueprint/BlueprintSite'
+import { useSkin } from '@/hooks/useTheme'
 import { FRAMES } from '@/lib/frames'
 import { useIsMobile } from '@/hooks/useIsMobile'
 import type { Tool } from '@/hooks/useCanvas'
@@ -15,14 +17,14 @@ function Splash() {
   return (
     <div
       style={{
-        position: 'fixed', inset: 0, background: '#080808',
+        position: 'fixed', inset: 0, background: 'var(--c-080808)',
         display: 'flex', alignItems: 'center', justifyContent: 'center',
       }}
     >
       <p
         style={{
           fontFamily: 'var(--font-display)', fontSize: 14, letterSpacing: '0.3em',
-          color: '#56524c', textTransform: 'uppercase',
+          color: 'var(--c-56524c)', textTransform: 'uppercase',
         }}
       >
         Kishan S. Patel
@@ -33,6 +35,7 @@ function Splash() {
 
 export default function Page() {
   const isMobile = useIsMobile()
+  const [skin] = useSkin()
   const canvasRef = useRef<CanvasHandle>(null)
   const [canvasState, setCanvasState] = useState<{
     tool: Tool
@@ -74,6 +77,9 @@ export default function Page() {
   // Mobile gets a dedicated vertical "film reel" — the pan/zoom canvas and
   // presentation deck never mount on phones.
   if (isMobile) return <MobileApp />
+
+  // Nebula skin on desktop swaps the film-strip canvas for the long-scroll "blueprint sheet" UI.
+  if (skin === 'nebula') return <BlueprintSite />
 
   return (
     <div style={{ position: 'relative', width: '100vw', height: '100dvh', overflow: 'hidden' }}>

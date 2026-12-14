@@ -20,7 +20,7 @@ export default function ResumePage() {
         <header className="resume-header">
           <div>
             <h1 className="resume-name">Kishan Patel</h1>
-            <p className="resume-role">UI/UX Designer</p>
+            <p className="resume-role">UX Designer</p>
           </div>
           <div className="resume-contact">
             <a href="mailto:kishanpatel4999@gmail.com">kishanpatel4999@gmail.com</a>
@@ -48,26 +48,47 @@ export default function ResumePage() {
 
         <div className="resume-rule" />
 
+        {/* ── Skills ── */}
+        <section className="resume-section">
+          <h2 className="resume-section-title">Skills</h2>
+          <div className="resume-skills-grid">
+            <div className="resume-skill-row">
+              <span className="resume-skill-label">Design</span>
+              <span className="resume-skill-value">Product Design · Web Design · Mobile Design · User Experience (UX) · User Interface (UI) · Wireframing · Prototyping · Usability Testing · Design Systems · Interaction Design · Visual Design · Iconography</span>
+            </div>
+            <div className="resume-skill-row">
+              <span className="resume-skill-label">Research</span>
+              <span className="resume-skill-value">User Research · Feature Research · UX Documentation · UX Flow Planning</span>
+            </div>
+            <div className="resume-skill-row">
+              <span className="resume-skill-label">Tools</span>
+              <span className="resume-skill-value">Figma · Adobe XD · Adobe Photoshop · Adobe Illustrator · Adobe After Effects</span>
+            </div>
+          </div>
+        </section>
+
+        <div className="resume-rule" />
+
         {/* ── Experience ── */}
         <section className="resume-section">
           <h2 className="resume-section-title">Experience</h2>
 
-          {/* AI Mindarray */}
+          {/* Mindarray */}
           <div className="resume-job">
             <div className="resume-job-header">
               <div>
                 <p className="resume-job-title">UX Designer</p>
-                <p className="resume-job-company">AI Mindarray Systems Pvt. Ltd. · Ahmedabad, Gujarat, India</p>
+                <p className="resume-job-company">Mindarray Systems Pvt. Ltd. · Ahmedabad, Gujarat, India</p>
               </div>
-              <p className="resume-job-period">Jul 2022 — Present</p>
+              <p className="resume-job-period">July 2022 — Present</p>
             </div>
             <ul className="resume-bullets">
               <li>Product designer for <strong>Motadata ObserveOps</strong>, an IT infrastructure monitoring platform spanning network discovery, metric analysis, log management, APM, and RUM features.</li>
               <li>Designed the complete <strong>RUM (Real User Monitoring)</strong> module end to end, from research to final UI.</li>
               <li>Designed the <strong>NCM module</strong> and <strong>APM Compare</strong> feature, ensuring alert correlation across modules.</li>
-              <li>Redesigned key modules including <strong>Metric Explorer, Log Explorer, Flow Explorer, Trap Explorer, Topology, Global Filter/Search,</strong> and the customizable <strong>Dashboard</strong> (Add Widget / Create Dashboard).</li>
+              <li>Redesigned key modules including <strong>Metric Explorer, Log Explorer, Flow Explorer, Trap Explorer, Topology</strong> and the customizable <strong>Dashboard</strong>.</li>
               <li>Designed <strong>License and Settings</strong> modules, Trap Report, NCM Compliance, and NetRoute card view.</li>
-              <li>Built and maintained the <strong>Figma design system</strong>, including components, tokens, typography, and motion guidelines.</li>
+              <li>Contributed to the product’s <strong>coded design system</strong>, using <strong>Claude AI</strong> to turn designs into reusable components, tokens, typography, and motion guidelines.</li>
               <li>Owned the full design process: feature research, documentation, UX flow planning, wireframing, and final high-fidelity Figma designs.</li>
             </ul>
           </div>
@@ -112,27 +133,6 @@ export default function ResumePage() {
 
         <div className="resume-rule" />
 
-        {/* ── Skills ── */}
-        <section className="resume-section">
-          <h2 className="resume-section-title">Skills</h2>
-          <div className="resume-skills-grid">
-            <div className="resume-skill-row">
-              <span className="resume-skill-label">Design</span>
-              <span className="resume-skill-value">Product Design · Web Design · Mobile Design · User Experience (UX) · User Interface (UI) · Wireframing · Prototyping · Usability Testing · Design Systems · Interaction Design · Visual Design · Iconography</span>
-            </div>
-            <div className="resume-skill-row">
-              <span className="resume-skill-label">Research</span>
-              <span className="resume-skill-value">User Research · Feature Research · UX Documentation · UX Flow Planning</span>
-            </div>
-            <div className="resume-skill-row">
-              <span className="resume-skill-label">Tools</span>
-              <span className="resume-skill-value">Figma · Adobe XD · Adobe Photoshop · Adobe Illustrator · Adobe After Effects</span>
-            </div>
-          </div>
-        </section>
-
-        <div className="resume-rule" />
-
         {/* ── Certifications ── */}
         <section className="resume-section">
           <h2 className="resume-section-title">Certifications</h2>
@@ -162,9 +162,9 @@ export default function ResumePage() {
         <section className="resume-section resume-portfolio-row">
           <h2 className="resume-section-title">Languages</h2>
           <div className="resume-portfolio-links">
-            <span>English (Native)</span>
             <span>Gujarati (Native)</span>
-            <span>Hindi (Native)</span>
+            <span>Hindi (Fluent)</span>
+            <span>English (Professional)</span>
           </div>
         </section>
 
@@ -173,6 +173,10 @@ export default function ResumePage() {
       <style>{`
         /* ── Screen styles ── */
         body { margin: 0; background: #080808; }
+        /* globals.css locks html/body (overflow: hidden) for the canvas —
+           this style tag only exists while /resume is mounted, so it re-enables
+           native scrolling here without affecting the canvas page. */
+        html, body { height: auto !important; overflow-x: hidden !important; overflow-y: auto !important; }
 
         .resume-toolbar {
           position: fixed; top: 0; left: 0; right: 0; z-index: 50;

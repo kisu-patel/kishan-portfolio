@@ -1,6 +1,9 @@
 'use client'
 
+import { asset } from '@/lib/site'
 import { useEffect, useRef, useState } from 'react'
+import ThemeToggle from '@/components/ThemeToggle'
+import SkinToggle from '@/components/SkinToggle'
 import { motion, AnimatePresence } from 'framer-motion'
 import { SECTIONS } from '@/lib/content'
 import {
@@ -96,11 +99,11 @@ export default function MobileApp() {
 
       {/* Top status bar */}
       <div className="m-topbar">
-        <span style={{ fontSize: 12, fontWeight: 700, color: '#807b73', fontFamily: 'var(--font-display)', letterSpacing: '0.1em' }}>
-          KSP<span style={{ color: '#c8a96e' }}>·</span>
+        <span style={{ fontSize: 12, fontWeight: 700, color: 'var(--c-807b73)', fontFamily: 'var(--font-display)', letterSpacing: '0.1em' }}>
+          KSP<span style={{ color: 'var(--c-c8a96e)' }}>·</span>
         </span>
         <span style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-          <span style={{ fontSize: 10, color: '#56524c', letterSpacing: '0.1em', textTransform: 'uppercase' }}>
+          <span style={{ fontSize: 10, color: 'var(--c-56524c)', letterSpacing: '0.1em', textTransform: 'uppercase' }}>
             {SECTIONS[active].label}
           </span>
           <span className="m-num" style={{ fontSize: 10 }}>{counter} / 07</span>
@@ -136,8 +139,10 @@ export default function MobileApp() {
             />
           ))}
         </div>
-        <span style={{ width: 1, height: 16, background: 'rgba(255,255,255,0.1)' }} />
-        <a className="m-nav-cta" href="/resume" target="_blank" rel="noopener noreferrer">Resume ↗</a>
+        <span style={{ width: 1, height: 16, background: 'rgba(var(--rgb-ffffff), calc(0.1 * var(--ink-a)))' }} />
+        <SkinToggle />
+        <ThemeToggle size={28} />
+        <a className="m-nav-cta" href={asset('/resume/')} target="_blank" rel="noopener noreferrer">Resume ↗</a>
       </div>
 
       {/* Cinematic intro overlay */}
@@ -148,7 +153,7 @@ export default function MobileApp() {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
             style={{
-              position: 'fixed', inset: 0, zIndex: 60, background: '#050505',
+              position: 'fixed', inset: 0, zIndex: 60, background: 'var(--c-050505)',
               display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 18,
             }}
           >
@@ -156,16 +161,16 @@ export default function MobileApp() {
               initial={{ opacity: 0, letterSpacing: '0.5em' }}
               animate={{ opacity: 1, letterSpacing: '0.28em' }}
               transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-              style={{ fontSize: 10, color: '#56524c', textTransform: 'uppercase' }}
+              style={{ fontSize: 10, color: 'var(--c-56524c)', textTransform: 'uppercase' }}
             >
               A Kishan S. Patel Film
             </motion.p>
-            <div style={{ width: 140, height: 1, background: 'rgba(255,255,255,0.08)', overflow: 'hidden' }}>
+            <div style={{ width: 140, height: 1, background: 'rgba(var(--rgb-ffffff), calc(0.08 * var(--ink-a)))', overflow: 'hidden' }}>
               <motion.div
                 initial={{ width: 0 }}
                 animate={{ width: '100%' }}
                 transition={{ duration: 0.9, ease: 'easeInOut' }}
-                style={{ height: '100%', background: '#c8a96e' }}
+                style={{ height: '100%', background: 'var(--c-c8a96e)' }}
               />
             </div>
           </motion.div>

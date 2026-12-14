@@ -23,10 +23,10 @@ export default function ServicesFrame() {
         style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', marginBottom: 20 }}
       >
         <div>
-          <p className="frame-number">03 / 06</p>
+          <p className="frame-number">03 / 07</p>
           <h2 className="frame-title" style={{ marginBottom: 0 }}>Services</h2>
         </div>
-        <p style={{ fontSize: 9, color: '#252320', letterSpacing: '0.14em', textTransform: 'uppercase', lineHeight: 1.9, textAlign: 'right' }}>
+        <p style={{ fontSize: 9, color: 'var(--t-252320)', letterSpacing: '0.14em', textTransform: 'uppercase', lineHeight: 1.9, textAlign: 'right' }}>
           PRODUCT<br />DESIGNER
         </p>
       </motion.div>
@@ -56,14 +56,14 @@ export default function ServicesFrame() {
             key={service.num}
             variants={cardVariant}
             whileHover={{
-              borderColor: 'rgba(200,169,110,0.25)',
-              background: 'rgba(200,169,110,0.04)',
+              borderColor: 'rgba(var(--rgb-c8a96e), 0.25)',
+              background: 'rgba(var(--rgb-c8a96e), 0.04)',
               y: -2,
               transition: { duration: 0.2 },
             }}
             style={{
-              background: 'rgba(255,255,255,0.018)',
-              border: '1px solid rgba(255,255,255,0.05)',
+              background: 'rgba(var(--rgb-ffffff), calc(0.018 * var(--ink-a)))',
+              border: '1px solid rgba(var(--rgb-ffffff), calc(0.05 * var(--ink-a)))',
               borderRadius: 4,
               padding: '18px 20px',
               display: 'flex',
@@ -77,7 +77,7 @@ export default function ServicesFrame() {
             {/* Watermark number */}
             <span style={{
               position: 'absolute', bottom: -8, right: 12,
-              fontSize: 64, fontWeight: 800, color: '#151412',
+              fontSize: 64, fontWeight: 800, color: 'var(--t-151412)',
               fontFamily: 'var(--font-display)', lineHeight: 1,
               pointerEvents: 'none', userSelect: 'none',
               fontVariantNumeric: 'tabular-nums',
@@ -86,23 +86,23 @@ export default function ServicesFrame() {
             </span>
 
             <div>
-              <p style={{ fontSize: 9, color: '#c8a96e', letterSpacing: '0.12em', textTransform: 'uppercase', marginBottom: 5 }}>
+              <p style={{ fontSize: 9, color: 'var(--c-c8a96e)', letterSpacing: '0.12em', textTransform: 'uppercase', marginBottom: 5 }}>
                 {service.focus}
               </p>
-              <h3 style={{ fontSize: 14, fontWeight: 700, color: '#e8e2d8', letterSpacing: '-0.01em' }}>
+              <h3 style={{ fontSize: 14, fontWeight: 700, color: 'var(--c-e8e2d8)', letterSpacing: '-0.01em' }}>
                 {service.title}
               </h3>
             </div>
 
-            <p style={{ fontSize: 11.5, color: '#686460', lineHeight: 1.65, flex: 1 }}>
+            <p style={{ fontSize: 11.5, color: 'var(--c-686460)', lineHeight: 1.65, flex: 1 }}>
               {service.description}
             </p>
 
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 5 }}>
               {service.deliverables.map(d => (
                 <span key={d} style={{
-                  fontSize: 10, color: '#3e3c39',
-                  border: '1px solid rgba(255,255,255,0.05)',
+                  fontSize: 10, color: 'var(--c-3e3c39)',
+                  border: '1px solid rgba(var(--rgb-ffffff), calc(0.05 * var(--ink-a)))',
                   borderRadius: 3, padding: '2px 7px', letterSpacing: '0.03em',
                 }}>
                   {d}

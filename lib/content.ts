@@ -67,65 +67,124 @@ export const CURRENT_ROLE = {
   blurb: 'Sole UX designer for ObserveOps. Designed the RUM Module end-to-end, plus Metric Explorer, Dashboard system, Global Filter, Topology, and more.',
 }
 
+/** A product screen captured in both themes (paths under /public). */
+export interface WorkScreen {
+  light: string
+  dark: string
+  label: string
+  caption: string
+  /** CSS aspect-ratio of the image, e.g. '1504 / 784' (default '1411 / 802') */
+  ratio?: string
+}
+
 export interface Project {
   id: string
   index: string
   title: string
   subtitle: string
   year: string
+  type: string
   scope: string
   process: boolean[] // [Research, Wireframe, Design, Ship]
+  outcome: string
   contributions: string[]
   tags: string[]
+  /** Optional case-study block (problem → solution + product screens) */
+  problem?: string
+  solution?: string
+  screens?: WorkScreen[]
 }
 
 export const PROCESS_LABELS = ['Research', 'Wireframe', 'Design', 'Ship']
 
+/** Shared by the canvas WorkFrame, the presentation Work slide (via WorkShowcase) and the mobile Work scene. */
 export const PROJECTS: Project[] = [
   {
-    id: 'rum',
-    index: '01',
-    title: 'RUM Module',
-    subtitle: 'Real User Monitoring — ObserveOps',
-    year: '2023',
+    id: 'rum', index: '01', title: 'RUM Module', year: '2023', type: 'New module',
+    subtitle: 'Real User Monitoring (RUM)',
     scope: 'End-to-end · Full module',
     process: [true, true, true, true],
+    outcome: 'Improved data visibility, simplified issue identification, enhanced user behaviour analysis, and helped teams better understand application performance and deliver a smoother user experience.',
+    problem:
+      'Users faced challenges analyzing complex user experience data, identifying application performance issues, tracking errors, and understanding user behaviour across different browsers and devices.',
+    solution:
+      'Designed an intuitive and user-friendly monitoring interface with interactive dashboards, advanced filtering, session replay, error tracking, browser analytics, and user behaviour visualizations to simplify data analysis.',
+    screens: [
+      { light: '/work/rum/overview-light.jpg', dark: '/work/rum/overview-dark.jpg',          label: 'Overview',          caption: 'Sessions, views, errors and Apdex at a glance, page-view treemap and Core Web Vitals (LCP, FCP, CLS, INP).' },
+      { light: '/work/rum/session-replay-light.jpg', dark: '/work/rum/session-replay-dark.jpg',    label: 'Session Replay',    caption: 'Replays a real user session next to its event timeline — views, clicks, errors, rage and dead clicks.' },
+      { light: '/work/rum/sessions-explorer-light.jpg', dark: '/work/rum/sessions-explorer-dark.jpg', label: 'Sessions Explorer', caption: 'Event-level drill-down with a time histogram, attribute filters and per-session vitals.' },
+      { light: '/work/rum/browsers-light.jpg', dark: '/work/rum/browsers-dark.jpg',          label: 'Browsers',          caption: 'Error share, error count, loading time and INP trends broken down by browser.' },
+      { light: '/work/rum/explorer-light.jpg', dark: '/work/rum/explorer-dark.jpg',          label: 'RUM Explorer',      caption: 'Every registered web and mobile app as a health tile — loading time, LCP, Apdex and error count.' },
+    ],
     contributions: [
-      'Led user research with engineering and product stakeholders to define data needs',
-      'Designed complete information architecture — session replay, performance metrics, error tracking',
-      'Built the UI from scratch: dashboards, drill-down flows, alert configurations',
+      'Led user research with engineering & product stakeholders to scope data requirements and define monitoring workflows',
+      'Designed the complete IA: RUM Explorer, Overview, Browsers, Demographics, Session Replay and Sessions Explorer',
+      'Built UI from scratch — drill-down dashboards, trend visualisations, and threshold alert design',
+      'Maintained component consistency with the ObserveOps design system throughout delivery',
     ],
     tags: ['Research-led', 'Dashboard', 'Data Viz', 'Enterprise'],
   },
   {
-    id: 'metric',
-    index: '02',
-    title: 'Metric Explorer',
+    id: 'dashboard', index: '02', title: 'AI Dashboards', year: '2026', type: 'Redesign + AI',
+    subtitle: 'Dashboard module with an AI assistant — ObserveOps',
+    scope: 'Lead designer · Research → prototype',
+    process: [true, true, true, true],
+    outcome: 'From reading 100+ widgets by hand to an AI summary on top and a widget built from one sentence.',
+    problem:
+      'Dashboards had grown to 100+ widgets each, so on-call engineers scrolled through charts to work out what actually needed attention. Building a widget meant knowing the exact counter names and walking a long form, and every chart type had its own fixed legend and layout — so teams copied old dashboards instead of building the one they needed.',
+    solution:
+      'A redesigned dashboard with an AI layer: an AI Summary card that reads every widget and links straight to the ones that need attention, and an AI chat that understands the dashboard in context (@-mentions, time range) and builds a real widget from a sentence — shown with its query, then Accept / Edit before anything changes. Around it: a searchable widget library, groups you can drag, resize and style, a chart-view editor with 13+ styles and flexible legends, and undo, version history and layout settings.',
+    screens: [
+      { light: '/work/dashboard-ai/overview-light.jpg', dark: '/work/dashboard-ai/overview-dark.jpg', ratio: '1411 / 823', label: 'AI Summary',     caption: 'An AI Summary card reads all 108 widgets and links each finding to the widget behind it.' },
+      { light: '/work/dashboard-ai/ai-chat-light.jpg',  dark: '/work/dashboard-ai/ai-chat-dark.jpg',  ratio: '1411 / 823', label: 'AI Chat',        caption: 'Ask in plain words — the AI checks the counters, builds the widget, and waits for Accept / Edit.' },
+      { light: '/work/dashboard-ai/widgets-light.jpg',  dark: '/work/dashboard-ai/widgets-dark.jpg',  ratio: '1411 / 823', label: 'Widget Library', caption: 'Add New Widget: search, recently used, and every widget type with its own artwork.' },
+      { light: '/work/dashboard-ai/live-light.jpg',     dark: '/work/dashboard-ai/live-dark.jpg',     label: 'Live Dashboard', caption: 'The shipped dashboard: health, performance grid, thresholds on time-series, and summary tables.' },
+    ],
+    contributions: [
+      'Researched the live module and docs end-to-end — every action, drawer and widget type — before redesigning it',
+      'Designed the AI Summary card and the AI chat flow: context chips, follow-ups, and plan → approve before changes',
+      'Redesigned the widget library, group editing and the chart-view editor (13+ chart styles, legend controls)',
+      'Built the interactive prototype in light and dark on the design system’s real components',
+    ],
+    tags: ['AI UX', 'Dashboards', 'Data Viz', 'Prototype'],
+  },
+  {
+    id: 'metric', index: '03', title: 'Metric Explorer', year: '2023', type: 'Redesign',
     subtitle: 'Query & Visualisation Redesign — ObserveOps',
-    year: '2023',
     scope: 'Redesign · Existing module',
     process: [false, true, true, true],
+    outcome: 'Reduced query-building friction — cleaner visual hierarchy and progressive disclosure validated by engineering walkthroughs.',
     contributions: [
-      'Audited pain points in the existing query builder through stakeholder walkthroughs',
-      'Simplified the complex multi-metric query interface with progressive disclosure',
-      'Redesigned chart types, time-range selectors, and comparison views',
+      'Audited pain points via stakeholder walkthroughs and a heuristic evaluation of the existing query builder',
+      'Simplified complex multi-metric query interface using progressive disclosure and contextual filters',
+      'Redesigned chart types, time range selectors, comparison views, and metric grouping interactions',
+      'Documented updated interaction patterns as reusable components in the ObserveOps design system',
     ],
     tags: ['Redesign', 'Query UI', 'Data Viz', 'Figma'],
   },
   {
-    id: 'dashboard',
-    index: '03',
-    title: 'Dashboard System',
-    subtitle: 'Create Dashboard · Add Widget · Global Filter',
-    year: '2022 — 2024',
-    scope: 'Feature suite · Ongoing',
-    process: [true, true, true, true],
-    contributions: [
-      'Designed "Create Dashboard" and "Add New Widget" flows with template-based creation',
-      'Built the Global Filter panel and Search system for cross-module navigation',
-      'Covered Topology map views and Trap log management interfaces',
+    id: 'elements', index: '04', title: 'Coded Design System', year: '2026', type: 'AI-built',
+    subtitle: 'Web Component library — built with Claude Code',
+    scope: 'Contributor · Components & docs',
+    process: [true, false, true, true],
+    outcome: '60 framework-agnostic components with live playgrounds in light and dark — and AI tools now build screens from the real library.',
+    problem:
+      'The design system lived in Figma while the product was built screen by screen, so the same controls were re-created with small differences — and AI coding assistants guessed at generic components and colours instead of using the real ones.',
+    solution:
+      'Using Claude Code, I contributed components to a coded, framework-agnostic Web Component library: tables, charts, filters, app chrome and AI-assistant surfaces, all built on design tokens with matching light and dark themes. Each component ships with a live playground, props panel and usage / accessibility docs, and a “Build with AI” setup (MCP server + rules file) lets any AI coding tool build new screens from the real components.',
+    screens: [
+      { light: '/work/design-system/catalogue-light.jpg',     dark: '/work/design-system/catalogue-dark.jpg',     ratio: '1504 / 784', label: 'Catalogue',     caption: '60 framework-agnostic Web Components, grouped into foundations, layout and components.' },
+      { light: '/work/design-system/table-light.jpg',         dark: '/work/design-system/table-dark.jpg',         ratio: '1504 / 784', label: 'Table',         caption: 'Live examples beside a props panel — toggle selection, sorting, grouping and variants in real time.' },
+      { light: '/work/design-system/charts-light.jpg',        dark: '/work/design-system/charts-dark.jpg',        ratio: '1504 / 784', label: 'Charts',        caption: 'Token-driven time-series charts (line, area, bars) with playground controls for every option.' },
+      { light: '/work/design-system/build-with-ai-light.jpg', dark: '/work/design-system/build-with-ai-dark.jpg', ratio: '1504 / 784', label: 'Build with AI', caption: 'Install the packages, add the rules file — and an AI coding assistant builds screens from the real components.' },
     ],
-    tags: ['System Design', 'Widget Library', 'Navigation', 'Topology'],
+    contributions: [
+      'Contributed production components to the library with Claude Code — from the shipped UI to a working, documented Web Component',
+      'Built on design tokens only — every colour resolves to a token, with matching light and dark themes',
+      'Documented each component with a live playground, props panel, usage, accessibility and changelog tabs',
+      'Kept components consistent with the Figma design system so design and code stay one source of truth',
+    ],
+    tags: ['Claude Code', 'Web Components', 'Design Tokens', 'Light + Dark'],
   },
 ]
 

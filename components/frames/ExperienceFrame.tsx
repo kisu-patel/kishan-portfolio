@@ -15,10 +15,10 @@ export default function ExperienceFrame() {
         style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', marginBottom: 20 }}
       >
         <div>
-          <p className="frame-number">05 / 06</p>
+          <p className="frame-number">05 / 07</p>
           <h2 className="frame-title" style={{ marginBottom: 0 }}>Experience</h2>
         </div>
-        <p style={{ fontSize: 9, color: '#252320', letterSpacing: '0.14em', textTransform: 'uppercase', lineHeight: 1.9, textAlign: 'right' }}>
+        <p style={{ fontSize: 9, color: 'var(--t-252320)', letterSpacing: '0.14em', textTransform: 'uppercase', lineHeight: 1.9, textAlign: 'right' }}>
           {TENURE} YEARS<br />FULL-TIME
         </p>
       </motion.div>
@@ -55,14 +55,14 @@ export default function ExperienceFrame() {
                         position: 'absolute',
                         inset: -4,
                         borderRadius: '50%',
-                        background: 'rgba(200,169,110,0.3)',
+                        background: 'rgba(var(--rgb-c8a96e), 0.3)',
                       }}
                     />
                   )}
                   <div style={{
                     width: 8, height: 8, borderRadius: '50%', flexShrink: 0, marginTop: 4, position: 'relative',
-                    background: item.accent ? '#c8a96e' : '#282520',
-                    border: `2px solid ${item.accent ? '#c8a96e' : '#2a2a2a'}`,
+                    background: item.accent ? 'var(--c-c8a96e)' : 'var(--c-282520)',
+                    border: `2px solid ${item.accent ? 'var(--c-c8a96e)' : 'var(--c-2a2a2a)'}`,
                   }} />
                 </div>
                 {i < TIMELINE.length - 1 && (
@@ -70,7 +70,7 @@ export default function ExperienceFrame() {
                     initial={{ scaleY: 0 }}
                     animate={{ scaleY: 1 }}
                     transition={{ duration: 0.5, delay: 0.4 + i * 0.1, ease: [0.16, 1, 0.3, 1] }}
-                    style={{ width: 1, flex: 1, background: '#1e1e1e', marginTop: 6, transformOrigin: 'top' }}
+                    style={{ width: 1, flex: 1, background: 'var(--c-1e1e1e)', marginTop: 6, transformOrigin: 'top' }}
                   />
                 )}
               </div>
@@ -80,20 +80,20 @@ export default function ExperienceFrame() {
                 <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 8 }}>
                   <div>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                      <h3 style={{ fontSize: 13, fontWeight: 600, color: item.accent ? '#e8e2d8' : '#a09b93', lineHeight: 1.3 }}>
+                      <h3 style={{ fontSize: 13, fontWeight: 600, color: item.accent ? 'var(--c-e8e2d8)' : 'var(--c-a09b93)', lineHeight: 1.3 }}>
                         {item.role}
                       </h3>
                       {item.live && (
                         <span className="live-dot" title="Currently working here" />
                       )}
                     </div>
-                    <p style={{ fontSize: 11, color: item.accent ? '#c8a96e' : '#484541', marginTop: 2 }}>{item.company}</p>
+                    <p style={{ fontSize: 11, color: item.accent ? 'var(--c-c8a96e)' : 'var(--c-484541)', marginTop: 2 }}>{item.company}</p>
                   </div>
                   <div style={{ textAlign: 'right', flexShrink: 0 }}>
-                    <span style={{ fontSize: 10, color: '#3a3a3a', display: 'block', letterSpacing: '0.02em' }}>{item.period}</span>
+                    <span style={{ fontSize: 10, color: 'var(--c-3a3a3a)', display: 'block', letterSpacing: '0.02em' }}>{item.period}</span>
                     <span style={{
-                      fontSize: 9, color: item.type === 'Full-time' ? '#c8a96e' : '#333',
-                      border: `1px solid ${item.type === 'Full-time' ? 'rgba(200,169,110,0.2)' : '#1e1e1e'}`,
+                      fontSize: 9, color: item.type === 'Full-time' ? 'var(--c-c8a96e)' : 'var(--c-333333)',
+                      border: `1px solid ${item.type === 'Full-time' ? 'rgba(var(--rgb-c8a96e), 0.2)' : 'var(--c-1e1e1e)'}`,
                       borderRadius: 3, padding: '1px 5px',
                       display: 'inline-block', marginTop: 3, letterSpacing: '0.08em',
                     }}>
@@ -103,8 +103,8 @@ export default function ExperienceFrame() {
                 </div>
                 <ul style={{ marginTop: 8, paddingLeft: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 4 }}>
                   {item.bullets.map((b, j) => (
-                    <li key={j} style={{ display: 'flex', gap: 7, fontSize: 11, color: '#585450', lineHeight: 1.55 }}>
-                      <span style={{ color: '#2a2a2a', flexShrink: 0, marginTop: 1 }}>—</span>
+                    <li key={j} style={{ display: 'flex', gap: 7, fontSize: 11, color: 'var(--c-585450)', lineHeight: 1.55 }}>
+                      <span style={{ color: 'var(--t-2a2a2a)', flexShrink: 0, marginTop: 1 }}>—</span>
                       {b}
                     </li>
                   ))}
@@ -123,16 +123,16 @@ export default function ExperienceFrame() {
             transition={{ duration: 0.5, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
             style={{
               padding: '14px 16px',
-              background: 'rgba(200,169,110,0.05)',
-              border: '1px solid rgba(200,169,110,0.1)',
+              background: 'rgba(var(--rgb-c8a96e), 0.05)',
+              border: '1px solid rgba(var(--rgb-c8a96e), 0.1)',
               borderRadius: 4,
             }}
           >
-            <p style={{ fontSize: 9, color: '#c8a96e', letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: 4 }}>CURRENT</p>
-            <p style={{ fontSize: 24, fontWeight: 700, color: '#c8a96e', fontFamily: 'var(--font-display)', lineHeight: 1 }}>
+            <p style={{ fontSize: 9, color: 'var(--c-c8a96e)', letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: 4 }}>CURRENT</p>
+            <p style={{ fontSize: 24, fontWeight: 700, color: 'var(--c-c8a96e)', fontFamily: 'var(--font-display)', lineHeight: 1 }}>
               {TENURE}
             </p>
-            <p style={{ fontSize: 10, color: '#484541', marginTop: 3 }}>Years at Motadata</p>
+            <p style={{ fontSize: 10, color: 'var(--c-484541)', marginTop: 3 }}>Years at Motadata</p>
           </motion.div>
 
           {/* Skills */}
@@ -143,13 +143,13 @@ export default function ExperienceFrame() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4, delay: 0.55 + ci * 0.1, ease: [0.16, 1, 0.3, 1] }}
             >
-              <p style={{ fontSize: 9, color: '#252320', letterSpacing: '0.12em', textTransform: 'uppercase', marginBottom: 8 }}>
+              <p style={{ fontSize: 9, color: 'var(--t-252320)', letterSpacing: '0.12em', textTransform: 'uppercase', marginBottom: 8 }}>
                 {cat.category}
               </p>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
                 {cat.items.map(skill => (
-                  <div key={skill} style={{ display: 'flex', alignItems: 'center', gap: 7, fontSize: 11, color: '#575350' }}>
-                    <span style={{ width: 3, height: 3, borderRadius: '50%', background: '#282520', flexShrink: 0 }} />
+                  <div key={skill} style={{ display: 'flex', alignItems: 'center', gap: 7, fontSize: 11, color: 'var(--c-575350)' }}>
+                    <span style={{ width: 3, height: 3, borderRadius: '50%', background: 'var(--c-282520)', flexShrink: 0 }} />
                     {skill}
                   </div>
                 ))}
@@ -164,11 +164,11 @@ export default function ExperienceFrame() {
             transition={{ duration: 0.4, delay: 0.75 }}
             style={{ marginTop: 'auto' }}
           >
-            <p style={{ fontSize: 9, color: '#252320', letterSpacing: '0.12em', textTransform: 'uppercase', marginBottom: 5 }}>
+            <p style={{ fontSize: 9, color: 'var(--t-252320)', letterSpacing: '0.12em', textTransform: 'uppercase', marginBottom: 5 }}>
               BASED IN
             </p>
-            <p style={{ fontSize: 12, color: '#585450' }}>Ahmedabad</p>
-            <p style={{ fontSize: 10, color: '#333', marginTop: 2 }}>Gujarat, India</p>
+            <p style={{ fontSize: 12, color: 'var(--c-585450)' }}>Ahmedabad</p>
+            <p style={{ fontSize: 10, color: 'var(--t-333333)', marginTop: 2 }}>Gujarat, India</p>
           </motion.div>
         </div>
       </div>

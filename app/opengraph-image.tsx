@@ -1,6 +1,6 @@
 import { ImageResponse } from 'next/og'
 
-export const runtime = 'edge'
+export const dynamic = 'force-static'
 export const alt = 'Kishan S. Patel — UI / UX Designer'
 export const size = { width: 1200, height: 630 }
 export const contentType = 'image/png'
@@ -47,8 +47,10 @@ export default function Image() {
           letterSpacing: -3,
           lineHeight: 0.88,
           marginBottom: 40,
+          display: 'flex',
+          flexDirection: 'column',
         }}>
-          KISHAN<br />
+          <span>KISHAN</span>
           <span style={{ color: 'rgba(242,237,230,0.5)' }}>S. PATEL</span>
         </div>
         <div style={{ display: 'flex', gap: 20, alignItems: 'center' }}>

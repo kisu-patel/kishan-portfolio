@@ -143,7 +143,7 @@ const Canvas = forwardRef<CanvasHandle, Props>(function Canvas(
           width: 720, height: 720,
           marginLeft: -360, marginTop: -360,
           borderRadius: '50%',
-          background: 'radial-gradient(circle, rgba(200,169,110,0.055) 0%, rgba(200,169,110,0.02) 35%, transparent 70%)',
+          background: 'radial-gradient(circle, rgba(var(--rgb-c8a96e), 0.055) 0%, rgba(var(--rgb-c8a96e), 0.02) 35%, transparent 70%)',
           pointerEvents: 'none',
           zIndex: 6,
           mixBlendMode: 'screen',
@@ -186,15 +186,15 @@ const Canvas = forwardRef<CanvasHandle, Props>(function Canvas(
             style={{
               position: 'absolute', bottom: 20, left: '50%',
               transform: 'translateX(-50%)',
-              background: 'rgba(0,0,0,0.7)',
-              border: '1px solid rgba(255,255,255,0.07)',
+              background: 'rgba(var(--rgb-080808), 0.7)',
+              border: '1px solid rgba(var(--rgb-ffffff), calc(0.07 * var(--ink-a)))',
               borderRadius: 6, padding: '5px 12px',
-              fontSize: 11, color: '#585858',
+              fontSize: 11, color: 'var(--c-585858)',
               pointerEvents: 'none', backdropFilter: 'blur(10px)',
               whiteSpace: 'nowrap', zIndex: 15,
             }}
           >
-            Click again or press <kbd style={{ background: '#1a1a1a', padding: '1px 5px', borderRadius: 3, color: '#a09b93', fontSize: 10 }}>Esc</kbd> to see all reels
+            Click again or press <kbd style={{ background: 'var(--c-1a1a1a)', padding: '1px 5px', borderRadius: 3, color: 'var(--c-a09b93)', fontSize: 10 }}>Esc</kbd> to see all reels
           </motion.div>
         )}
       </AnimatePresence>
@@ -205,7 +205,7 @@ const Canvas = forwardRef<CanvasHandle, Props>(function Canvas(
           aria-hidden="true"
           style={{
             position: 'absolute', inset: 0, zIndex: 50,
-            background: '#050505',
+            background: 'var(--c-050505)',
             opacity: overlayFading ? 0 : 1,
             transition: 'opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1)',
             pointerEvents: overlayFading ? 'none' : 'all',
@@ -213,11 +213,11 @@ const Canvas = forwardRef<CanvasHandle, Props>(function Canvas(
             alignItems: 'center', justifyContent: 'center', gap: 14,
           }}
         >
-          <p style={{ fontFamily: 'var(--font-display)', fontSize: 11, letterSpacing: '0.32em', textTransform: 'uppercase', color: '#2a2a2a' }}>
+          <p style={{ fontFamily: 'var(--font-display)', fontSize: 11, letterSpacing: '0.32em', textTransform: 'uppercase', color: 'var(--t-2a2a2a)' }}>
             A  K I S H A N  S .  P A T E L  F I L M
           </p>
-          <div style={{ width: 120, height: 1, background: '#111', borderRadius: 1, overflow: 'hidden' }}>
-            <div style={{ height: '100%', background: '#2a2a2a', animation: 'loadBar 0.5s ease forwards', width: 0 }} />
+          <div style={{ width: 120, height: 1, background: 'var(--c-111111)', borderRadius: 1, overflow: 'hidden' }}>
+            <div style={{ height: '100%', background: 'var(--c-2a2a2a)', animation: 'loadBar 0.5s ease forwards', width: 0 }} />
           </div>
         </div>
       )}
@@ -247,25 +247,25 @@ function FilmStrip() {
 
   return (
     <svg style={{ position: 'absolute', left: 0, top: 0, width: 0, height: 0, overflow: 'visible', pointerEvents: 'none' }}>
-      <rect x={stripX} y={-FILM_MARGIN} width={stripW} height={FILM_MARGIN} fill="#050505" />
-      <rect x={stripX} y={FRAME_H} width={stripW} height={FILM_MARGIN} fill="#050505" />
+      <rect x={stripX} y={-FILM_MARGIN} width={stripW} height={FILM_MARGIN} fill="var(--c-050505)" />
+      <rect x={stripX} y={FRAME_H} width={stripW} height={FILM_MARGIN} fill="var(--c-050505)" />
 
       {holeXs.map(hx => (
         <rect key={`ht-${hx}`} x={hx - HOLE_W / 2} y={topHoleCY - HOLE_H / 2}
           width={HOLE_W} height={HOLE_H} rx={HOLE_R}
-          fill="#000000" stroke="rgba(255,255,255,0.04)" strokeWidth="0.5" vectorEffect="non-scaling-stroke" />
+          fill="var(--c-000000)" stroke="rgba(var(--rgb-ffffff), calc(0.04 * var(--ink-a)))" strokeWidth="0.5" vectorEffect="non-scaling-stroke" />
       ))}
       {holeXs.map(hx => (
         <rect key={`hb-${hx}`} x={hx - HOLE_W / 2} y={botHoleCY - HOLE_H / 2}
           width={HOLE_W} height={HOLE_H} rx={HOLE_R}
-          fill="#000000" stroke="rgba(255,255,255,0.04)" strokeWidth="0.5" vectorEffect="non-scaling-stroke" />
+          fill="var(--c-000000)" stroke="rgba(var(--rgb-ffffff), calc(0.04 * var(--ink-a)))" strokeWidth="0.5" vectorEffect="non-scaling-stroke" />
       ))}
 
       {FRAMES.map(frame => (
         <text key={`fn-${frame.id}`} x={frame.x + frame.w / 2} y={-FILM_MARGIN / 2 + 4}
           textAnchor="middle" dominantBaseline="middle"
           fontSize={11} fontFamily="-apple-system, BlinkMacSystemFont, monospace"
-          letterSpacing="0.12em" fill="rgba(255,255,255,0.12)">
+          letterSpacing="0.12em" fill="rgba(var(--rgb-ffffff), calc(0.12 * var(--ink-a)))">
           {frame.number}
         </text>
       ))}
@@ -273,7 +273,7 @@ function FilmStrip() {
       <text x={0} y={FRAME_H + FILM_MARGIN / 2 + 3}
         textAnchor="middle" dominantBaseline="middle"
         fontSize={10} fontFamily="-apple-system, BlinkMacSystemFont, sans-serif"
-        letterSpacing="0.28em" fill="rgba(255,255,255,0.07)">
+        letterSpacing="0.28em" fill="rgba(var(--rgb-ffffff), calc(0.07 * var(--ink-a)))">
         KISHAN S. PATEL  ·  PRODUCT DESIGNER  ·  MOTADATA  ·  AHMEDABAD
       </text>
 
@@ -281,7 +281,7 @@ function FilmStrip() {
         <line key={`div-${frame.id}`}
           x1={frame.x + frame.w + 30} y1={-FILM_MARGIN}
           x2={frame.x + frame.w + 30} y2={FRAME_H + FILM_MARGIN}
-          stroke="rgba(255,255,255,0.04)" strokeWidth="1" vectorEffect="non-scaling-stroke" />
+          stroke="rgba(var(--rgb-ffffff), calc(0.04 * var(--ink-a)))" strokeWidth="1" vectorEffect="non-scaling-stroke" />
       ))}
 
       {/* ── Figma-style prototype flow arcs ─────────────────── */}
@@ -302,7 +302,7 @@ function FilmStrip() {
             <motion.path
               id={`fp${i}`}
               d={d}
-              stroke="rgba(200,169,110,0.07)"
+              stroke="rgba(var(--rgb-c8a96e), 0.07)"
               strokeWidth="0.7"
               fill="none"
               strokeLinecap="round"
@@ -315,7 +315,7 @@ function FilmStrip() {
             <motion.circle
               cx={ex} cy={FRAME_H + 4} r="3"
               fill="none"
-              stroke="rgba(200,169,110,0.3)"
+              stroke="rgba(var(--rgb-c8a96e), 0.3)"
               strokeWidth="0.8"
               vectorEffect="non-scaling-stroke"
               initial={{ opacity: 0, scale: 0 }}
@@ -323,7 +323,7 @@ function FilmStrip() {
               transition={{ duration: 0.35, delay: 4.5 + i * 0.28 }}
             />
             {/* Flowing packet dot */}
-            <circle r="3.5" fill="rgba(200,169,110,0.55)" opacity="0" vectorEffect="non-scaling-stroke">
+            <circle r="3.5" fill="rgba(var(--rgb-c8a96e), 0.55)" opacity="0" vectorEffect="non-scaling-stroke">
               <animate attributeName="opacity" values="0;0.55;0.55" keyTimes="0;0.001;1"
                 dur="0.01s" begin={dotBegin} fill="freeze" />
               {React.createElement('animateMotion', {
@@ -363,8 +363,8 @@ function WayfindingHint() {
       style={{
         position: 'absolute', bottom: 'clamp(68px, 9vh, 90px)', left: '50%', transform: 'translateX(-50%)',
         pointerEvents: 'none', display: 'flex', gap: 10,
-        background: 'rgba(8,8,8,0.72)', backdropFilter: 'blur(10px)',
-        border: '1px solid rgba(255,255,255,0.06)',
+        background: 'rgba(var(--rgb-080808), 0.72)', backdropFilter: 'blur(10px)',
+        border: '1px solid rgba(var(--rgb-ffffff), calc(0.06 * var(--ink-a)))',
         borderRadius: 100, padding: '8px 18px',
       }}
     >
@@ -374,11 +374,11 @@ function WayfindingHint() {
         { key: 'click', desc: 'focus' },
       ].map(({ key, desc }, i) => (
         <div key={key} style={{ display: 'flex', alignItems: 'center', gap: 5 }}>
-          {i > 0 && <span style={{ width: 1, height: 12, background: 'rgba(255,255,255,0.07)', marginRight: 5, flexShrink: 0 }} />}
-          <kbd style={{ fontSize: 10, color: '#686460', background: 'rgba(200,169,110,0.07)', border: '1px solid rgba(200,169,110,0.14)', borderRadius: 4, padding: '2px 8px', fontFamily: 'inherit', letterSpacing: '0.03em' }}>
+          {i > 0 && <span style={{ width: 1, height: 12, background: 'rgba(var(--rgb-ffffff), calc(0.07 * var(--ink-a)))', marginRight: 5, flexShrink: 0 }} />}
+          <kbd style={{ fontSize: 10, color: 'var(--c-686460)', background: 'rgba(var(--rgb-c8a96e), 0.07)', border: '1px solid rgba(var(--rgb-c8a96e), 0.14)', borderRadius: 4, padding: '2px 8px', fontFamily: 'inherit', letterSpacing: '0.03em' }}>
             {key}
           </kbd>
-          <span style={{ fontSize: 10, color: '#2e2e2e', letterSpacing: '0.05em' }}>{desc}</span>
+          <span style={{ fontSize: 10, color: 'var(--t-2e2e2e)', letterSpacing: '0.05em' }}>{desc}</span>
         </div>
       ))}
     </motion.div>

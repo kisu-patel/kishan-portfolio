@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { CONTACT_LINKS } from '@/lib/content'
+import { sendViaEmail } from '@/lib/site'
 
 const container = {
   hidden: {},
@@ -21,17 +22,9 @@ export default function ContactFrame() {
     e.preventDefault()
     setStatus('loading')
     try {
-      const res = await fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(form),
-      })
-      if (res.ok) {
-        setStatus('success')
-        setForm({ name: '', email: '', message: '' })
-      } else {
-        setStatus('error')
-      }
+      sendViaEmail(form)
+      setStatus('success')
+      setForm({ name: '', email: '', message: '' })
     } catch {
       setStatus('error')
     }
@@ -40,12 +33,12 @@ export default function ContactFrame() {
 
   const inputStyle: React.CSSProperties = {
     width: '100%',
-    background: 'rgba(255,255,255,0.03)',
-    border: '1px solid rgba(255,255,255,0.07)',
+    background: 'rgba(var(--rgb-ffffff), calc(0.03 * var(--ink-a)))',
+    border: '1px solid rgba(var(--rgb-ffffff), calc(0.07 * var(--ink-a)))',
     borderRadius: 4,
     padding: '9px 12px',
     fontSize: 12,
-    color: '#f2ede6',
+    color: 'var(--c-f2ede6)',
     outline: 'none',
     fontFamily: 'inherit',
     transition: 'border-color 0.18s',
@@ -66,10 +59,10 @@ export default function ContactFrame() {
         style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', marginBottom: 20 }}
       >
         <div>
-          <p className="frame-number">06 / 06</p>
+          <p className="frame-number">07 / 07</p>
           <h2 className="frame-title" style={{ marginBottom: 0 }}>Contact</h2>
         </div>
-        <p style={{ fontSize: 9, color: '#252320', letterSpacing: '0.14em', textTransform: 'uppercase', lineHeight: 1.9, textAlign: 'right' }}>
+        <p style={{ fontSize: 9, color: 'var(--t-252320)', letterSpacing: '0.14em', textTransform: 'uppercase', lineHeight: 1.9, textAlign: 'right' }}>
           OPEN TO<br />PROJECTS
         </p>
       </motion.div>
@@ -83,7 +76,7 @@ export default function ContactFrame() {
           variants={item}
           style={{ width: 178, flexShrink: 0, display: 'flex', flexDirection: 'column', gap: 20 }}
         >
-          <p style={{ fontSize: 12, color: '#686460', lineHeight: 1.75 }}>
+          <p style={{ fontSize: 12, color: 'var(--c-686460)', lineHeight: 1.75 }}>
             Have a product to design or a UX problem to solve? Let&apos;s talk.
             I&apos;m particularly comfortable with data-heavy enterprise platforms.
           </p>
@@ -96,16 +89,16 @@ export default function ContactFrame() {
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.4, delay: 0.35 + i * 0.08, ease: [0.16, 1, 0.3, 1] }}
               >
-                <p style={{ fontSize: 9, color: '#252320', letterSpacing: '0.12em', textTransform: 'uppercase', marginBottom: 4 }}>
+                <p style={{ fontSize: 9, color: 'var(--t-252320)', letterSpacing: '0.12em', textTransform: 'uppercase', marginBottom: 4 }}>
                   {contact.label}
                 </p>
                 <motion.a
                   href={contact.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  whileHover={{ color: '#d4b878' }}
+                  whileHover={{ color: 'var(--c-d4b878)' }}
                   transition={{ duration: 0.15 }}
-                  style={{ fontSize: 11, color: '#c8a96e', textDecoration: 'none', wordBreak: 'break-all', letterSpacing: '0.02em', display: 'inline-block' }}
+                  style={{ fontSize: 11, color: 'var(--c-c8a96e)', textDecoration: 'none', wordBreak: 'break-all', letterSpacing: '0.02em', display: 'inline-block' }}
                 >
                   {contact.value}
                 </motion.a>
@@ -116,15 +109,15 @@ export default function ContactFrame() {
           <div style={{
             marginTop: 'auto',
             padding: '12px 14px',
-            background: 'rgba(255,255,255,0.018)',
-            border: '1px solid rgba(255,255,255,0.05)',
+            background: 'rgba(var(--rgb-ffffff), calc(0.018 * var(--ink-a)))',
+            border: '1px solid rgba(var(--rgb-ffffff), calc(0.05 * var(--ink-a)))',
             borderRadius: 4,
           }}>
-            <p style={{ fontSize: 9, color: '#252320', letterSpacing: '0.12em', textTransform: 'uppercase', marginBottom: 5 }}>
+            <p style={{ fontSize: 9, color: 'var(--t-252320)', letterSpacing: '0.12em', textTransform: 'uppercase', marginBottom: 5 }}>
               LOCATION
             </p>
-            <p style={{ fontSize: 12, color: '#686460' }}>Ahmedabad, Gujarat</p>
-            <p style={{ fontSize: 10, color: '#333', marginTop: 3 }}>India · Open to remote</p>
+            <p style={{ fontSize: 12, color: 'var(--c-686460)' }}>Ahmedabad, Gujarat</p>
+            <p style={{ fontSize: 10, color: 'var(--t-333333)', marginTop: 3 }}>India · Open to remote</p>
           </div>
         </motion.div>
 
@@ -136,7 +129,7 @@ export default function ContactFrame() {
         >
           <div style={{ display: 'flex', gap: 10 }}>
             <div style={{ flex: 1 }}>
-              <label style={{ fontSize: 9, color: '#252320', letterSpacing: '0.12em', textTransform: 'uppercase', display: 'block', marginBottom: 5 }}>
+              <label style={{ fontSize: 9, color: 'var(--t-252320)', letterSpacing: '0.12em', textTransform: 'uppercase', display: 'block', marginBottom: 5 }}>
                 Name
               </label>
               <input
@@ -145,12 +138,12 @@ export default function ContactFrame() {
                 onChange={e => setForm(f => ({ ...f, name: e.target.value }))}
                 placeholder="Your name"
                 style={inputStyle}
-                onFocus={e => (e.target.style.borderColor = 'rgba(200,169,110,0.4)')}
-                onBlur={e => (e.target.style.borderColor = 'rgba(255,255,255,0.07)')}
+                onFocus={e => (e.target.style.borderColor = 'rgba(var(--rgb-c8a96e), 0.4)')}
+                onBlur={e => (e.target.style.borderColor = 'rgba(var(--rgb-ffffff), calc(0.07 * var(--ink-a)))')}
               />
             </div>
             <div style={{ flex: 1 }}>
-              <label style={{ fontSize: 9, color: '#252320', letterSpacing: '0.12em', textTransform: 'uppercase', display: 'block', marginBottom: 5 }}>
+              <label style={{ fontSize: 9, color: 'var(--t-252320)', letterSpacing: '0.12em', textTransform: 'uppercase', display: 'block', marginBottom: 5 }}>
                 Email
               </label>
               <input
@@ -159,14 +152,14 @@ export default function ContactFrame() {
                 onChange={e => setForm(f => ({ ...f, email: e.target.value }))}
                 placeholder="you@example.com"
                 style={inputStyle}
-                onFocus={e => (e.target.style.borderColor = 'rgba(200,169,110,0.4)')}
-                onBlur={e => (e.target.style.borderColor = 'rgba(255,255,255,0.07)')}
+                onFocus={e => (e.target.style.borderColor = 'rgba(var(--rgb-c8a96e), 0.4)')}
+                onBlur={e => (e.target.style.borderColor = 'rgba(var(--rgb-ffffff), calc(0.07 * var(--ink-a)))')}
               />
             </div>
           </div>
 
           <div>
-            <label style={{ fontSize: 9, color: '#252320', letterSpacing: '0.12em', textTransform: 'uppercase', display: 'block', marginBottom: 5 }}>
+            <label style={{ fontSize: 9, color: 'var(--t-252320)', letterSpacing: '0.12em', textTransform: 'uppercase', display: 'block', marginBottom: 5 }}>
               Message
             </label>
             <textarea
@@ -175,8 +168,8 @@ export default function ContactFrame() {
               onChange={e => setForm(f => ({ ...f, message: e.target.value }))}
               placeholder="Tell me about the project, timeline, and what you need..."
               style={{ ...inputStyle, height: 120, resize: 'none', lineHeight: 1.65 }}
-              onFocus={e => (e.target.style.borderColor = 'rgba(200,169,110,0.4)')}
-              onBlur={e => (e.target.style.borderColor = 'rgba(255,255,255,0.07)')}
+              onFocus={e => (e.target.style.borderColor = 'rgba(var(--rgb-c8a96e), 0.4)')}
+              onBlur={e => (e.target.style.borderColor = 'rgba(var(--rgb-ffffff), calc(0.07 * var(--ink-a)))')}
             />
           </div>
 
@@ -184,13 +177,13 @@ export default function ContactFrame() {
             <motion.button
               type="submit"
               disabled={status === 'loading'}
-              whileHover={{ scale: 1.03, backgroundColor: status === 'success' ? undefined : '#d4b878' }}
+              whileHover={{ scale: 1.03, backgroundColor: status === 'success' ? undefined : 'var(--c-d4b878)' }}
               whileTap={{ scale: 0.97 }}
               transition={{ duration: 0.2 }}
               style={{
-                background: status === 'success' ? 'rgba(100,180,100,0.15)' : '#c8a96e',
-                color: status === 'success' ? '#7dca7d' : '#080808',
-                border: status === 'success' ? '1px solid rgba(100,180,100,0.3)' : 'none',
+                background: status === 'success' ? 'rgba(var(--rgb-64b464), 0.15)' : 'var(--c-c8a96e)',
+                color: status === 'success' ? 'var(--c-7dca7d)' : 'var(--c-080808)',
+                border: status === 'success' ? '1px solid rgba(var(--rgb-64b464), 0.3)' : 'none',
                 borderRadius: 4,
                 padding: '10px 24px', fontSize: 12, fontWeight: 600,
                 cursor: status === 'loading' ? 'not-allowed' : 'pointer',
@@ -205,7 +198,7 @@ export default function ContactFrame() {
               <motion.p
                 initial={{ opacity: 0, x: -8 }}
                 animate={{ opacity: 1, x: 0 }}
-                style={{ fontSize: 11, color: '#9a5a5a' }}
+                style={{ fontSize: 11, color: 'var(--c-9a5a5a)' }}
               >
                 Failed — email directly at kishanpatel4999@gmail.com
               </motion.p>

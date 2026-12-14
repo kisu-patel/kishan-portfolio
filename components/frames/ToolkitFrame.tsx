@@ -9,7 +9,7 @@ export default function ToolkitFrame() {
 
   return (
     <div className="frame-inner" style={{ gap: 0 }}>
-      <p className="frame-number">07</p>
+      <p className="frame-number">06 / 07</p>
       <h2 className="frame-title">Toolkit</h2>
       <div className="frame-divider" />
 
@@ -28,7 +28,7 @@ export default function ToolkitFrame() {
               display: 'flex', alignItems: 'center', gap: 0,
               position: 'relative',
               background: hoveredRow === i ? `${d.color}07` : 'transparent',
-              borderBottom: i < SKILL_DOMAINS.length - 1 ? '1px solid rgba(255,255,255,0.04)' : 'none',
+              borderBottom: i < SKILL_DOMAINS.length - 1 ? '1px solid rgba(var(--rgb-ffffff), calc(0.04 * var(--ink-a)))' : 'none',
               transition: 'background 0.25s',
               cursor: 'default', overflow: 'hidden',
             }}
@@ -49,12 +49,12 @@ export default function ToolkitFrame() {
               >{d.icon}</motion.span>
               <div>
                 <motion.p
-                  animate={{ color: hoveredRow === i ? '#ede8e0' : '#545048' }}
+                  animate={{ color: hoveredRow === i ? 'var(--c-ede8e0)' : 'var(--c-545048)' }}
                   transition={{ duration: 0.2 }}
                   style={{ fontSize: 9, fontWeight: 700, letterSpacing: '0.02em', lineHeight: 1.2 }}
                 >{d.area}</motion.p>
                 <motion.p
-                  animate={{ color: hoveredRow === i ? `${d.color}77` : '#181512' }}
+                  animate={{ color: hoveredRow === i ? d.color : 'var(--c-484541)' }}
                   transition={{ duration: 0.2 }}
                   style={{ fontSize: 7, letterSpacing: '0.05em', marginTop: 1 }}
                 >{d.note}</motion.p>
@@ -62,7 +62,7 @@ export default function ToolkitFrame() {
             </div>
 
             {/* Separator */}
-            <div style={{ width: 1, height: 22, background: 'rgba(255,255,255,0.05)', flexShrink: 0, margin: '0 10px' }} />
+            <div style={{ width: 1, height: 22, background: 'rgba(var(--rgb-ffffff), calc(0.05 * var(--ink-a)))', flexShrink: 0, margin: '0 10px' }} />
 
             {/* Skill tags */}
             <div style={{ flex: 1, display: 'flex', flexWrap: 'wrap', gap: 4, alignItems: 'center', minWidth: 0 }}>
@@ -74,9 +74,9 @@ export default function ToolkitFrame() {
                   transition={{ duration: 0.25, delay: 0.2 + i * 0.08 + si * 0.03 }}
                   style={{
                     fontSize: 8,
-                    color: hoveredRow === i ? '#706a64' : '#2e2b28',
+                    color: hoveredRow === i ? 'var(--c-706a64)' : 'var(--c-2e2b28)',
                     background: hoveredRow === i ? `${d.color}0d` : 'transparent',
-                    border: `1px solid ${hoveredRow === i ? `${d.color}28` : 'rgba(255,255,255,0.05)'}`,
+                    border: `1px solid ${hoveredRow === i ? `${d.color}28` : 'rgba(var(--rgb-ffffff), calc(0.05 * var(--ink-a)))'}`,
                     borderRadius: 3, padding: '2px 6px',
                     letterSpacing: '0.02em', whiteSpace: 'nowrap',
                     transition: 'color 0.2s, background 0.2s, border-color 0.2s',
@@ -102,23 +102,23 @@ export default function ToolkitFrame() {
         transition={{ delay: 0.7 }}
         style={{
           marginTop: 8, paddingTop: 8,
-          borderTop: '1px solid rgba(255,255,255,0.05)',
+          borderTop: '1px solid rgba(var(--rgb-ffffff), calc(0.05 * var(--ink-a)))',
           display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: 0, rowGap: 4,
         }}
       >
-        <span style={{ fontSize: 7, color: '#2a2520', letterSpacing: '0.14em', textTransform: 'uppercase', marginRight: 8, flexShrink: 0 }}>Tools</span>
-        {TOOLS.map(t => <span key={t} style={{ fontSize: 8, color: '#383432', marginRight: 10 }}>{t}</span>)}
+        <span style={{ fontSize: 7, color: 'var(--t-2a2520)', letterSpacing: '0.14em', textTransform: 'uppercase', marginRight: 8, flexShrink: 0 }}>Tools</span>
+        {TOOLS.map(t => <span key={t} style={{ fontSize: 8, color: 'var(--c-383432)', marginRight: 10 }}>{t}</span>)}
 
-        <span style={{ width: 1, height: 10, background: 'rgba(255,255,255,0.07)', display: 'inline-block', margin: '0 10px' }} />
+        <span style={{ width: 1, height: 10, background: 'rgba(var(--rgb-ffffff), calc(0.07 * var(--ink-a)))', display: 'inline-block', margin: '0 10px' }} />
 
-        <span style={{ fontSize: 7, color: '#2a2520', letterSpacing: '0.14em', textTransform: 'uppercase', marginRight: 8, flexShrink: 0 }}>Methods</span>
-        {METHODS.map(m => <span key={m} style={{ fontSize: 8, color: '#2e2b28', marginRight: 10 }}>{m}</span>)}
+        <span style={{ fontSize: 7, color: 'var(--t-2a2520)', letterSpacing: '0.14em', textTransform: 'uppercase', marginRight: 8, flexShrink: 0 }}>Methods</span>
+        {METHODS.map(m => <span key={m} style={{ fontSize: 8, color: 'var(--t-2e2b28)', marginRight: 10 }}>{m}</span>)}
 
-        <span style={{ width: 1, height: 10, background: 'rgba(255,255,255,0.07)', display: 'inline-block', margin: '0 10px' }} />
+        <span style={{ width: 1, height: 10, background: 'rgba(var(--rgb-ffffff), calc(0.07 * var(--ink-a)))', display: 'inline-block', margin: '0 10px' }} />
 
-        <span style={{ fontSize: 7, color: '#2a2520', letterSpacing: '0.14em', textTransform: 'uppercase', marginRight: 8, flexShrink: 0 }}>AI</span>
+        <span style={{ fontSize: 7, color: 'var(--t-2a2520)', letterSpacing: '0.14em', textTransform: 'uppercase', marginRight: 8, flexShrink: 0 }}>AI</span>
         {AI_TOOLS.map(a => (
-          <span key={a.name} style={{ fontSize: 8, color: '#484541', border: `1px solid ${a.color}20`, borderLeft: `1.5px solid ${a.color}50`, borderRadius: 2, padding: '1px 5px', marginRight: 4, background: `${a.color}08` }}>{a.name}</span>
+          <span key={a.name} style={{ fontSize: 8, color: 'var(--c-484541)', border: `1px solid ${a.color}20`, borderLeft: `1.5px solid ${a.color}50`, borderRadius: 2, padding: '1px 5px', marginRight: 4, background: `${a.color}08` }}>{a.name}</span>
         ))}
       </motion.div>
     </div>

@@ -3,6 +3,10 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { motion, AnimatePresence, useMotionValue, useSpring, animate } from 'framer-motion'
 import { FRAMES } from '@/lib/frames'
+import WorkShowcase from '@/components/WorkShowcase'
+import ThemeToggle from '@/components/ThemeToggle'
+import SkinToggle from '@/components/SkinToggle'
+import { asset, sendViaEmail } from '@/lib/site'
 
 // ── Mouse spring for parallax ──────────────────────────────────
 
@@ -95,7 +99,7 @@ function Particles({ n = 14 }: { n?: number }) {
         <motion.div key={i}
           animate={{ y: [0, p.dy, 0], x: [0, p.dx, 0], opacity: [0.04, 0.13, 0.04] }}
           transition={{ duration: p.dur, repeat: Infinity, delay: p.dly, ease: 'easeInOut' }}
-          style={{ position: 'absolute', left: `${p.x}%`, top: `${p.y}%`, width: p.sz, height: p.sz, borderRadius: '50%', background: '#c8a96e' }}
+          style={{ position: 'absolute', left: `${p.x}%`, top: `${p.y}%`, width: p.sz, height: p.sz, borderRadius: '50%', background: 'var(--c-c8a96e)' }}
         />
       ))}
     </div>
@@ -145,7 +149,7 @@ function OrbDot({ radius, speed, color, dotSize = 4, delay = 0, reverse = false 
   )
 }
 
-function ConcentricRings({ radii = [80, 130, 180, 230, 280], color = 'rgba(200,169,110,0.14)' }: {
+function ConcentricRings({ radii = [80, 130, 180, 230, 280], color = 'rgba(var(--rgb-c8a96e), 0.14)' }: {
   radii?: number[]; color?: string
 }) {
   return (
@@ -169,7 +173,7 @@ function ConcentricRings({ radii = [80, 130, 180, 230, 280], color = 'rgba(200,1
   )
 }
 
-function Bracket({ pos, size = 16, color = 'rgba(200,169,110,0.2)' }: {
+function Bracket({ pos, size = 16, color = 'rgba(var(--rgb-c8a96e), 0.2)' }: {
   pos: 'tl' | 'tr' | 'bl' | 'br'; size?: number; color?: string
 }) {
   const base: React.CSSProperties = { position: 'absolute', width: size, height: size, borderColor: color, pointerEvents: 'none' }
@@ -182,7 +186,7 @@ function Bracket({ pos, size = 16, color = 'rgba(200,169,110,0.2)' }: {
   return <div style={{ ...base, ...sides[pos] }} />
 }
 
-function ScanLine({ color = 'rgba(200,169,110,0.04)', duration = 9 }: { color?: string; duration?: number }) {
+function ScanLine({ color = 'rgba(var(--rgb-c8a96e), 0.04)', duration = 9 }: { color?: string; duration?: number }) {
   return (
     <motion.div
       aria-hidden="true"
@@ -197,7 +201,7 @@ function ScanLine({ color = 'rgba(200,169,110,0.04)', duration = 9 }: { color?: 
   )
 }
 
-function StatChip({ label, value, color = '#c8a96e', delay = 0 }: {
+function StatChip({ label, value, color = 'var(--c-c8a96e)', delay = 0 }: {
   label: string; value: string; color?: string; delay?: number
 }) {
   return (
@@ -206,12 +210,12 @@ function StatChip({ label, value, color = '#c8a96e', delay = 0 }: {
       transition={{ duration: 0.45, delay, ease: [0.16, 1, 0.3, 1] }}
       style={{
         padding: '10px 16px', borderRadius: 6,
-        background: 'rgba(255,255,255,0.02)',
-        border: '1px solid rgba(255,255,255,0.06)',
+        background: 'rgba(var(--rgb-ffffff), calc(0.02 * var(--ink-a)))',
+        border: '1px solid rgba(var(--rgb-ffffff), calc(0.06 * var(--ink-a)))',
         display: 'flex', flexDirection: 'column', gap: 4, flexShrink: 0,
       }}
     >
-      <span style={{ fontSize: 9, color: '#282420', letterSpacing: '0.14em', textTransform: 'uppercase' }}>{label}</span>
+      <span style={{ fontSize: 9, color: 'var(--t-282420)', letterSpacing: '0.14em', textTransform: 'uppercase' }}>{label}</span>
       <span style={{ fontSize: 22, fontFamily: 'var(--font-display)', fontWeight: 700, color, letterSpacing: '0.02em', lineHeight: 1 }}>{value}</span>
     </motion.div>
   )
@@ -223,7 +227,7 @@ function BgNum({ n }: { n: string }) {
       position: 'absolute', right: '-2%', bottom: '-6%',
       fontSize: 'clamp(120px, 18vw, 300px)',
       fontFamily: 'var(--font-display)', fontWeight: 700,
-      color: 'rgba(255,255,255,0.012)', lineHeight: 1, letterSpacing: '-0.05em',
+      color: 'rgba(var(--rgb-ffffff), calc(0.012 * var(--ink-a)))', lineHeight: 1, letterSpacing: '-0.05em',
       userSelect: 'none', pointerEvents: 'none', zIndex: 0,
     }}>{n}</div>
   )
@@ -235,12 +239,12 @@ function SlideHeader({ num, title }: { num: string; title: string }) {
       <motion.p
         initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4, delay: 0.1 }}
-        style={{ fontSize: 11, color: '#c8a96e', letterSpacing: '0.22em', textTransform: 'uppercase', fontWeight: 600, marginBottom: 8 }}
+        style={{ fontSize: 11, color: 'var(--c-c8a96e)', letterSpacing: '0.22em', textTransform: 'uppercase', fontWeight: 600, marginBottom: 8 }}
       >{num}</motion.p>
       <motion.h2
         initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, delay: 0.16 }}
-        style={{ fontSize: 'clamp(34px, 4.5vw, 60px)', fontFamily: 'var(--font-display)', fontWeight: 700, color: '#f2ede6', textTransform: 'uppercase', letterSpacing: '0.04em', lineHeight: 1 }}
+        style={{ fontSize: 'clamp(34px, 4.5vw, 60px)', fontFamily: 'var(--font-display)', fontWeight: 700, color: 'var(--c-f2ede6)', textTransform: 'uppercase', letterSpacing: '0.04em', lineHeight: 1 }}
       >{title}</motion.h2>
     </div>
   )
@@ -272,17 +276,17 @@ function SlideAbout() {
         x: glowX, y: glowY,
         position: 'absolute', left: '22%', top: '28%',
         width: 680, height: 680, borderRadius: '50%',
-        background: 'radial-gradient(circle, rgba(200,169,110,0.06) 0%, transparent 68%)',
+        background: 'radial-gradient(circle, rgba(var(--rgb-c8a96e), 0.06) 0%, transparent 68%)',
         pointerEvents: 'none', zIndex: 0,
       }} />
 
       {/* Left: text */}
       <div style={{ flex: 1, padding: '0 0 0 clamp(28px, 6vw, 96px)', display: 'flex', flexDirection: 'column', gap: 18, position: 'relative', zIndex: 2, maxWidth: '56%' }}>
         <div>
-          <div style={{ fontSize: 'clamp(52px, 7.5vw, 108px)', fontFamily: 'var(--font-display)', fontWeight: 700, color: '#f2ede6', lineHeight: 0.94, letterSpacing: '0.02em', textTransform: 'uppercase' }}>
+          <div style={{ fontSize: 'clamp(52px, 7.5vw, 108px)', fontFamily: 'var(--font-display)', fontWeight: 700, color: 'var(--c-f2ede6)', lineHeight: 0.94, letterSpacing: '0.02em', textTransform: 'uppercase' }}>
             <SplitText text="KISHAN" delay={0.1} charDelay={0.042} />
           </div>
-          <div style={{ fontSize: 'clamp(52px, 7.5vw, 108px)', fontFamily: 'var(--font-display)', fontWeight: 700, color: '#f2ede6', lineHeight: 0.94, letterSpacing: '0.02em', textTransform: 'uppercase' }}>
+          <div style={{ fontSize: 'clamp(52px, 7.5vw, 108px)', fontFamily: 'var(--font-display)', fontWeight: 700, color: 'var(--c-f2ede6)', lineHeight: 0.94, letterSpacing: '0.02em', textTransform: 'uppercase' }}>
             <SplitText text="S. PATEL" delay={0.32} charDelay={0.038} />
           </div>
         </div>
@@ -293,7 +297,7 @@ function SlideAbout() {
           style={{ display: 'flex', alignItems: 'center', gap: 10 }}
         >
           <span className="live-dot" />
-          <span style={{ fontSize: 12, color: '#c8a96e', letterSpacing: '0.18em', textTransform: 'uppercase', fontWeight: 600 }}>
+          <span style={{ fontSize: 12, color: 'var(--c-c8a96e)', letterSpacing: '0.18em', textTransform: 'uppercase', fontWeight: 600 }}>
             Product Designer · Motadata
           </span>
         </motion.div>
@@ -301,7 +305,7 @@ function SlideAbout() {
         <motion.p
           initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.9 }}
-          style={{ fontSize: 'clamp(14px, 1.2vw, 17px)', color: '#7a766f', lineHeight: 1.8, maxWidth: 500 }}
+          style={{ fontSize: 'clamp(14px, 1.2vw, 17px)', color: 'var(--c-7a766f)', lineHeight: 1.8, maxWidth: 500 }}
         >
           Crafting intuitive digital experiences that balance aesthetics with human-centered thinking.
           Four years shaping interfaces at the intersection of design and business.
@@ -318,8 +322,8 @@ function SlideAbout() {
               initial={{ opacity: 0, scale: 0.84, y: 8 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               transition={{ duration: 0.38, delay: 1.05 + i * 0.06, ease: [0.16, 1, 0.3, 1] }}
-              whileHover={{ borderColor: 'rgba(200,169,110,0.4)', color: '#c8a96e' }}
-              style={{ fontSize: 12, color: '#585450', border: '1px solid rgba(255,255,255,0.08)', borderRadius: 4, padding: '5px 13px', cursor: 'default', transition: 'border-color 0.2s, color 0.2s' }}
+              whileHover={{ borderColor: 'rgba(var(--rgb-c8a96e), 0.4)', color: 'var(--c-c8a96e)' }}
+              style={{ fontSize: 12, color: 'var(--c-585450)', border: '1px solid rgba(var(--rgb-ffffff), calc(0.08 * var(--ink-a)))', borderRadius: 4, padding: '5px 13px', cursor: 'default', transition: 'border-color 0.2s, color 0.2s' }}
             >{s}</motion.span>
           ))}
         </motion.div>
@@ -331,13 +335,13 @@ function SlideAbout() {
         >
           <motion.a
             href="https://www.behance.net/kishanspatel" target="_blank" rel="noopener noreferrer"
-            whileHover={{ scale: 1.04, backgroundColor: '#d4b878' }} whileTap={{ scale: 0.96 }}
-            style={{ fontSize: 13, fontWeight: 600, color: '#080808', background: '#c8a96e', padding: '12px 30px', borderRadius: 6, textDecoration: 'none', letterSpacing: '0.1em', textTransform: 'uppercase' }}
+            whileHover={{ scale: 1.04, backgroundColor: 'var(--c-d4b878)' }} whileTap={{ scale: 0.96 }}
+            style={{ fontSize: 13, fontWeight: 600, color: 'var(--t-080808)', background: 'var(--c-c8a96e)', padding: '12px 30px', borderRadius: 6, textDecoration: 'none', letterSpacing: '0.1em', textTransform: 'uppercase' }}
           >Behance ↗</motion.a>
           <motion.a
-            href="/kishan-resume.pdf" target="_blank" rel="noopener noreferrer"
-            whileHover={{ backgroundColor: 'rgba(255,255,255,0.07)', color: '#a09b93' }} whileTap={{ scale: 0.97 }}
-            style={{ fontSize: 13, color: '#585450', border: '1px solid rgba(255,255,255,0.09)', background: 'rgba(255,255,255,0.03)', padding: '12px 30px', borderRadius: 6, textDecoration: 'none', transition: 'background 0.2s, color 0.2s' }}
+            href={asset('/kishan-resume.pdf')} target="_blank" rel="noopener noreferrer"
+            whileHover={{ backgroundColor: 'rgba(var(--rgb-ffffff), calc(0.07 * var(--ink-a)))', color: 'var(--c-a09b93)' }} whileTap={{ scale: 0.97 }}
+            style={{ fontSize: 13, color: 'var(--c-585450)', border: '1px solid rgba(var(--rgb-ffffff), calc(0.09 * var(--ink-a)))', background: 'rgba(var(--rgb-ffffff), calc(0.03 * var(--ink-a)))', padding: '12px 30px', borderRadius: 6, textDecoration: 'none', transition: 'background 0.2s, color 0.2s' }}
           >Resume ↗</motion.a>
         </motion.div>
       </div>
@@ -359,15 +363,15 @@ function SlideAbout() {
             style={{
               width: '100%', height: '100%',
               borderRadius: 12, overflow: 'hidden',
-              border: '1px solid rgba(255,255,255,0.07)', background: '#1a1a1a',
-              boxShadow: '0 40px 80px rgba(0,0,0,0.6), 0 0 0 1px rgba(200,169,110,0.07)',
+              border: '1px solid rgba(var(--rgb-ffffff), calc(0.07 * var(--ink-a)))', background: 'var(--c-1a1a1a)',
+              boxShadow: '0 40px 80px rgba(0,0,0,0.6), 0 0 0 1px rgba(var(--rgb-c8a96e), 0.07)',
               position: 'relative',
             }}
           >
-            <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 52, color: 'rgba(200,169,110,0.12)', fontFamily: 'var(--font-display)', fontWeight: 700 }}>KP</div>
+            <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 52, color: 'rgba(var(--rgb-c8a96e), 0.12)', fontFamily: 'var(--font-display)', fontWeight: 700 }}>KP</div>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/kishan-profile.png" alt="Kishan S. Patel"
+              src={asset('/kishan-profile.png')} alt="Kishan S. Patel"
               style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block', position: 'relative', zIndex: 1 }}
               onError={e => { (e.currentTarget as HTMLImageElement).style.display = 'none' }}
             />
@@ -386,15 +390,15 @@ function SlideAbout() {
           ].map((stat, i) => (
             <div key={stat.label} style={{
               flex: 1, padding: '12px 0',
-              borderTop: '1px solid rgba(255,255,255,0.05)',
-              borderLeft: i > 0 ? '1px solid rgba(255,255,255,0.05)' : 'none',
+              borderTop: '1px solid rgba(var(--rgb-ffffff), calc(0.05 * var(--ink-a)))',
+              borderLeft: i > 0 ? '1px solid rgba(var(--rgb-ffffff), calc(0.05 * var(--ink-a)))' : 'none',
               paddingLeft: i > 0 ? 12 : 0,
               textAlign: i === 0 ? 'left' : 'center',
             }}>
-              <p style={{ fontSize: 28, fontWeight: 700, color: '#c8a96e', fontFamily: 'var(--font-display)', lineHeight: 1, fontVariantNumeric: 'tabular-nums' }}>
+              <p style={{ fontSize: 28, fontWeight: 700, color: 'var(--c-c8a96e)', fontFamily: 'var(--font-display)', lineHeight: 1, fontVariantNumeric: 'tabular-nums' }}>
                 <AnimCount to={stat.to} suffix={stat.suffix} delay={0.85 + i * 0.14} />
               </p>
-              <p style={{ fontSize: 10, color: '#2e2e2e', marginTop: 3, letterSpacing: '0.05em' }}>{stat.label}</p>
+              <p style={{ fontSize: 10, color: 'var(--t-2e2e2e)', marginTop: 3, letterSpacing: '0.05em' }}>{stat.label}</p>
             </div>
           ))}
         </motion.div>
@@ -409,9 +413,9 @@ function SlideAbout() {
               key={tool}
               initial={{ opacity: 0, x: -6 }} animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.35, delay: 1.2 + i * 0.07 }}
-              style={{ fontSize: 11, color: '#353230', letterSpacing: '0.04em' }}
+              style={{ fontSize: 11, color: 'var(--t-353230)', letterSpacing: '0.04em' }}
             >
-              {i > 0 && <span style={{ color: '#1e1e1e', marginRight: 5 }}>·</span>}
+              {i > 0 && <span style={{ color: 'var(--t-1e1e1e)', marginRight: 5 }}>·</span>}
               {tool}
             </motion.span>
           ))}
@@ -426,250 +430,9 @@ function SlideAbout() {
 // ─────────────────────────────────────────────────────────────
 
 // ── CSS project mockups ────────────────────────────────────────
-function ProjectMockup({ id }: { id: string }) {
-  const base: React.CSSProperties = {
-    width: '100%', height: '100%',
-    background: '#111', borderRadius: 6, overflow: 'hidden',
-    border: '1px solid rgba(255,255,255,0.06)',
-    position: 'relative', flexShrink: 0,
-  }
-  const bar = (color: string, w: string, delay = 0): React.CSSProperties => ({
-    height: 4, borderRadius: 2, background: color, width: w,
-    marginBottom: 3, opacity: 0.7,
-  })
-
-  if (id === 'rum') return (
-    <div style={base}>
-      {/* Top bar */}
-      <div style={{ padding: '8px 8px 4px', borderBottom: '1px solid rgba(255,255,255,0.05)', display: 'flex', gap: 4, alignItems: 'center' }}>
-        {['#3a3a3a','#3a3a3a','#c8a96e'].map((c,i)=><div key={i} style={{width:6,height:6,borderRadius:'50%',background:c}}/>)}
-        <div style={{ flex:1, height:4, borderRadius:2, background:'#1e1e1e', marginLeft:4 }}/>
-      </div>
-      {/* Metric cards row */}
-      <div style={{ display:'flex', gap:4, padding:'6px 6px 0' }}>
-        {[['#7eb8e8','72%'],['#7ee8a8','88%'],['#e8c87e','64%']].map(([c,w],i)=>(
-          <div key={i} style={{ flex:1, background:'#181818', borderRadius:3, padding:4, border:'1px solid rgba(255,255,255,0.04)' }}>
-            <div style={{ height:3, borderRadius:1, background:c as string, width:w, opacity:0.55, marginBottom:3 }}/>
-            <div style={{ height:2, borderRadius:1, background:'#2a2a2a', width:'60%' }}/>
-          </div>
-        ))}
-      </div>
-      {/* Chart area */}
-      <div style={{ margin:'5px 6px 4px', height:36, background:'#141414', borderRadius:3, border:'1px solid rgba(255,255,255,0.03)', position:'relative', overflow:'hidden' }}>
-        <svg width="100%" height="100%" viewBox="0 0 160 36" preserveAspectRatio="none">
-          <polyline points="0,28 20,22 40,18 60,24 80,14 100,18 120,10 140,14 160,8"
-            fill="none" stroke="rgba(126,184,232,0.5)" strokeWidth="1.5"/>
-          <polygon points="0,28 20,22 40,18 60,24 80,14 100,18 120,10 140,14 160,8 160,36 0,36"
-            fill="url(#rumgrd)"/>
-          <defs><linearGradient id="rumgrd" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="rgba(126,184,232,0.15)"/>
-            <stop offset="100%" stopColor="rgba(126,184,232,0)"/>
-          </linearGradient></defs>
-        </svg>
-      </div>
-      {/* Session rows */}
-      {[0,1,2].map(i=>(
-        <div key={i} style={{ display:'flex', gap:5, alignItems:'center', padding:'2px 6px' }}>
-          <div style={{ width:3, height:3, borderRadius:'50%', background: i===0?'#7eb8e8':'#2a2a2a', flexShrink:0 }}/>
-          <div style={{ height:3, borderRadius:1, background:'#1e1e1e', width:`${55+i*15}%` }}/>
-          <div style={{ marginLeft:'auto', height:3, borderRadius:1, background:'#1e1e1e', width:18, flexShrink:0 }}/>
-        </div>
-      ))}
-    </div>
-  )
-
-  if (id === 'metric') return (
-    <div style={base}>
-      <div style={{ padding:'8px 8px 4px', borderBottom:'1px solid rgba(255,255,255,0.05)', display:'flex', gap:4, alignItems:'center' }}>
-        {['#3a3a3a','#3a3a3a','#c8a96e'].map((c,i)=><div key={i} style={{width:6,height:6,borderRadius:'50%',background:c}}/>)}
-        <div style={{flex:1,height:4,borderRadius:2,background:'#1e1e1e',marginLeft:4}}/>
-      </div>
-      {/* Query bar */}
-      <div style={{ display:'flex', gap:4, padding:'6px 6px 4px' }}>
-        <div style={{ flex:2, height:16, borderRadius:3, background:'#181818', border:'1px solid rgba(126,200,158,0.2)', display:'flex', alignItems:'center', padding:'0 5px', gap:3 }}>
-          <div style={{ width:24, height:3, borderRadius:1, background:'rgba(126,200,158,0.35)' }}/>
-          <div style={{ width:14, height:3, borderRadius:1, background:'#282828' }}/>
-        </div>
-        <div style={{ flex:1, height:16, borderRadius:3, background:'#181818', border:'1px solid rgba(255,255,255,0.04)' }}/>
-        <div style={{ width:24, height:16, borderRadius:3, background:'rgba(126,200,158,0.12)', border:'1px solid rgba(126,200,158,0.2)', display:'flex', alignItems:'center', justifyContent:'center' }}>
-          <div style={{ width:8, height:3, borderRadius:1, background:'rgba(126,200,158,0.5)' }}/>
-        </div>
-      </div>
-      {/* Dual chart area */}
-      <div style={{ margin:'0 6px 4px', height:44, background:'#141414', borderRadius:3, border:'1px solid rgba(255,255,255,0.03)', position:'relative', overflow:'hidden' }}>
-        <svg width="100%" height="100%" viewBox="0 0 160 44" preserveAspectRatio="none">
-          <polyline points="0,34 28,24 56,30 84,16 112,22 140,12 160,18" fill="none" stroke="rgba(126,200,158,0.55)" strokeWidth="1.5"/>
-          <polyline points="0,38 28,32 56,36 84,28 112,34 140,24 160,30" fill="none" stroke="rgba(200,169,110,0.4)" strokeWidth="1" strokeDasharray="3,2"/>
-          {/* Y axis ticks */}
-          {[8,22,36].map(y=><line key={y} x1="0" y1={y} x2="160" y2={y} stroke="rgba(255,255,255,0.03)" strokeWidth="0.5"/>)}
-        </svg>
-      </div>
-      {/* Legend */}
-      <div style={{ display:'flex', gap:8, padding:'0 6px' }}>
-        {[['rgba(126,200,158,0.55)','Metric A'],['rgba(200,169,110,0.5)','Metric B']].map(([c,l])=>(
-          <div key={l as string} style={{ display:'flex', alignItems:'center', gap:3 }}>
-            <div style={{ width:10, height:2, background:c as string, borderRadius:1 }}/>
-            <span style={{ fontSize:8, color:'#333' }}>{l}</span>
-          </div>
-        ))}
-      </div>
-    </div>
-  )
-
-  if (id === 'dashboard') return (
-    <div style={base}>
-      <div style={{ padding:'8px 8px 4px', borderBottom:'1px solid rgba(255,255,255,0.05)', display:'flex', gap:4, alignItems:'center' }}>
-        {['#3a3a3a','#3a3a3a','#c8a96e'].map((c,i)=><div key={i} style={{width:6,height:6,borderRadius:'50%',background:c}}/>)}
-        <div style={{flex:1,height:4,borderRadius:2,background:'#1e1e1e',marginLeft:4}}/>
-        <div style={{ width:20, height:8, borderRadius:2, background:'rgba(232,126,184,0.18)', border:'1px solid rgba(232,126,184,0.22)', marginLeft:4 }}/>
-      </div>
-      {/* 2x2 widget grid */}
-      <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:4, padding:'5px 6px' }}>
-        {/* Widget 1: line chart */}
-        <div style={{ background:'#181818', borderRadius:3, border:'1px solid rgba(255,255,255,0.04)', padding:4, height:38 }}>
-          <div style={{ height:3, borderRadius:1, background:'#2a2a2a', width:'50%', marginBottom:3 }}/>
-          <svg width="100%" height="24" viewBox="0 0 70 24" preserveAspectRatio="none">
-            <polyline points="0,18 14,12 28,16 42,8 56,12 70,6" fill="none" stroke="rgba(232,126,184,0.5)" strokeWidth="1.5"/>
-          </svg>
-        </div>
-        {/* Widget 2: bar chart */}
-        <div style={{ background:'#181818', borderRadius:3, border:'1px solid rgba(255,255,255,0.04)', padding:4, height:38 }}>
-          <div style={{ height:3, borderRadius:1, background:'#2a2a2a', width:'55%', marginBottom:4 }}/>
-          <div style={{ display:'flex', gap:3, alignItems:'flex-end', height:22 }}>
-            {[65,85,50,90,70].map((h,i)=><div key={i} style={{flex:1,background:`rgba(232,126,184,${0.2+i*0.06})`,borderRadius:'1px 1px 0 0',height:`${h}%`}}/>)}
-          </div>
-        </div>
-        {/* Widget 3: metric tiles */}
-        <div style={{ background:'#181818', borderRadius:3, border:'1px solid rgba(255,255,255,0.04)', padding:4, height:38 }}>
-          <div style={{ height:3, borderRadius:1, background:'#2a2a2a', width:'40%', marginBottom:4 }}/>
-          <div style={{ display:'flex', gap:3 }}>
-            {['rgba(232,126,184,0.4)','rgba(200,169,110,0.35)'].map((c,i)=>(
-              <div key={i} style={{ flex:1, background:c, borderRadius:2, height:18 }}/>
-            ))}
-          </div>
-        </div>
-        {/* Widget 4: topology nodes */}
-        <div style={{ background:'#181818', borderRadius:3, border:'1px solid rgba(255,255,255,0.04)', padding:4, height:38, position:'relative', overflow:'hidden' }}>
-          <div style={{ height:3, borderRadius:1, background:'#2a2a2a', width:'45%', marginBottom:4 }}/>
-          <svg width="100%" height="24" viewBox="0 0 70 24">
-            <line x1="35" y1="4" x2="18" y2="20" stroke="rgba(232,126,184,0.2)" strokeWidth="0.8"/>
-            <line x1="35" y1="4" x2="52" y2="20" stroke="rgba(232,126,184,0.2)" strokeWidth="0.8"/>
-            <circle cx="35" cy="4" r="3.5" fill="rgba(232,126,184,0.5)"/>
-            <circle cx="18" cy="20" r="2.5" fill="rgba(232,126,184,0.25)"/>
-            <circle cx="52" cy="20" r="2.5" fill="rgba(232,126,184,0.25)"/>
-          </svg>
-        </div>
-      </div>
-    </div>
-  )
-
-  // 'system' — design system preview
-  return (
-    <div style={base}>
-      <div style={{ padding:'8px 8px 4px', borderBottom:'1px solid rgba(255,255,255,0.05)', display:'flex', gap:4, alignItems:'center' }}>
-        {['#3a3a3a','#3a3a3a','#c8a96e'].map((c,i)=><div key={i} style={{width:6,height:6,borderRadius:'50%',background:c}}/>)}
-        <div style={{flex:1,height:4,borderRadius:2,background:'#1e1e1e',marginLeft:4}}/>
-      </div>
-      <div style={{ padding:'5px 6px', display:'flex', flexDirection:'column', gap:6 }}>
-        {/* Color tokens */}
-        <div>
-          <div style={{ fontSize:7, color:'#333', letterSpacing:'0.1em', marginBottom:3 }}>COLOR TOKENS</div>
-          <div style={{ display:'flex', gap:3 }}>
-            {['#c8a96e','#7eb8e8','#7ee8a8','#e87eb8','#b87ee8','#e8c87e'].map(c=>(
-              <div key={c} style={{ width:14, height:14, borderRadius:2, background:c, opacity:0.75 }}/>
-            ))}
-          </div>
-        </div>
-        {/* Typography scale */}
-        <div>
-          <div style={{ fontSize:7, color:'#333', letterSpacing:'0.1em', marginBottom:3 }}>TYPE SCALE</div>
-          {[['H1','#e8e2d8','70%'],['Body','#686460','55%'],['Label','#3a3a3a','45%']].map(([l,c,w])=>(
-            <div key={l as string} style={{ display:'flex', gap:5, alignItems:'center', marginBottom:2 }}>
-              <span style={{ fontSize:7, color:'#2a2a2a', width:18, flexShrink:0 }}>{l}</span>
-              <div style={{ height: l==='H1'?4:l==='Body'?3:2, borderRadius:1, background:c as string, width:w, opacity:0.6 }}/>
-            </div>
-          ))}
-        </div>
-        {/* Component samples */}
-        <div style={{ display:'flex', gap:4 }}>
-          <div style={{ height:12, borderRadius:2, background:'rgba(184,126,232,0.25)', border:'1px solid rgba(184,126,232,0.3)', padding:'0 6px', display:'flex', alignItems:'center' }}>
-            <div style={{ width:18, height:2, borderRadius:1, background:'rgba(184,126,232,0.6)' }}/>
-          </div>
-          <div style={{ height:12, borderRadius:2, background:'#1a1a1a', border:'1px solid rgba(255,255,255,0.07)', padding:'0 4px', display:'flex', alignItems:'center', gap:3 }}>
-            <div style={{ width:4, height:4, borderRadius:'50%', border:'1px solid rgba(255,255,255,0.2)' }}/>
-            <div style={{ width:14, height:2, borderRadius:1, background:'#2a2a2a' }}/>
-          </div>
-        </div>
-      </div>
-    </div>
-  )
-}
-
-const WORK_PROJECTS = [
-  {
-    id: 'rum', title: 'RUM Module', year: '2023', type: 'New module',
-    subtitle: 'Real User Monitoring — ObserveOps',
-    scope: 'End-to-end · Full module',
-    process: [true, true, true, true],
-    outcome: 'Shipped as a core ObserveOps module — zero major UX issues in first QA cycle.',
-    contributions: [
-      'Led user research with engineering & product stakeholders to scope data requirements and define monitoring workflows',
-      'Designed complete IA: session replay, performance metrics, error tracking, and alert configuration flows',
-      'Built UI from scratch — drill-down dashboards, trend visualisations, and threshold alert design',
-      'Maintained component consistency with the ObserveOps design system throughout delivery',
-    ],
-    tags: ['Research-led', 'Dashboard', 'Data Viz', 'Enterprise'],
-  },
-  {
-    id: 'metric', title: 'Metric Explorer', year: '2023', type: 'Redesign',
-    subtitle: 'Query & Visualisation Redesign — ObserveOps',
-    scope: 'Redesign · Existing module',
-    process: [false, true, true, true],
-    outcome: 'Reduced query-building friction — cleaner visual hierarchy and progressive disclosure validated by engineering walkthroughs.',
-    contributions: [
-      'Audited pain points via stakeholder walkthroughs and a heuristic evaluation of the existing query builder',
-      'Simplified complex multi-metric query interface using progressive disclosure and contextual filters',
-      'Redesigned chart types, time range selectors, comparison views, and metric grouping interactions',
-      'Documented updated interaction patterns as reusable components in the ObserveOps design system',
-    ],
-    tags: ['Redesign', 'Query UI', 'Data Viz', 'Figma'],
-  },
-  {
-    id: 'dashboard', title: 'Dashboard System', year: '2022–24', type: 'Feature suite',
-    subtitle: 'Create · Add Widget · Global Filter · Topology',
-    scope: 'Feature suite · Ongoing',
-    process: [true, true, true, true],
-    outcome: 'Unified dashboard creation, widget management, and cross-module filtering into one cohesive system.',
-    contributions: [
-      'Designed "Create Dashboard" and "Add New Widget" with template-based creation and custom widget flows',
-      'Built Global Filter panel and Search system for cross-module navigation at enterprise scale',
-      'Covered Topology map views, Trap log management, NetRoute card views, and Log/Flow Explorers',
-      'Established pattern library for dashboard components reused across 10+ product modules',
-    ],
-    tags: ['System Design', 'Widget Library', 'Navigation', 'Topology'],
-  },
-  {
-    id: 'system', title: 'Design System', year: '2022–24', type: 'Infrastructure',
-    subtitle: 'Component Library, Tokens & Guidelines — ObserveOps',
-    scope: 'System · Ongoing ownership',
-    process: [true, true, true, true],
-    outcome: 'Single source of truth powering 20+ product modules — adopted by engineering and PM teams.',
-    contributions: [
-      'Built and maintained a Figma component library covering all 20+ ObserveOps product modules',
-      'Defined design tokens for color, spacing, typography, elevation, and animation timing values',
-      'Created motion & animation guidelines covering micro-interactions and state transition patterns',
-      'Owned documentation: style guide, usage notes, and component changelog for engineering alignment',
-    ],
-    tags: ['Design System', 'Tokens', 'Component Library', 'Documentation'],
-  },
-]
-
-const PROC_LABELS = ['Research', 'Wireframe', 'Design', 'Ship']
+// Work slide body (project list, case study, mockups) lives in components/WorkShowcase.tsx
 
 function SlideWork() {
-  const [active, setActive] = useState(0)
-  const proj = WORK_PROJECTS[active]
-
   return (
     <div style={{ width: '100%', height: '100%', padding: SP, display: 'flex', flexDirection: 'column', position: 'relative', overflow: 'hidden' }}>
       <BgNum n="02" />
@@ -680,131 +443,13 @@ function SlideWork() {
           href="https://www.behance.net/kishanspatel" target="_blank" rel="noopener noreferrer"
           initial={{ opacity: 0 }} animate={{ opacity: 1 }}
           transition={{ duration: 0.4, delay: 0.3 }}
-          whileHover={{ color: '#c8a96e' }}
-          style={{ fontSize: 11, color: '#333', letterSpacing: '0.08em', textDecoration: 'none', textTransform: 'uppercase', marginBottom: 28, transition: 'color 0.2s', flexShrink: 0 }}
+          whileHover={{ color: 'var(--c-c8a96e)' }}
+          style={{ fontSize: 11, color: 'var(--t-333333)', letterSpacing: '0.08em', textDecoration: 'none', textTransform: 'uppercase', marginBottom: 28, transition: 'color 0.2s', flexShrink: 0 }}
         >Full portfolio ↗</motion.a>
       </div>
 
-      <div style={{ flex: 1, display: 'flex', gap: 'clamp(24px, 3vw, 48px)', minHeight: 0, position: 'relative', zIndex: 2 }}>
-        {/* Left: project selector */}
-        <div style={{ width: 'clamp(180px, 20vw, 240px)', flexShrink: 0, display: 'flex', flexDirection: 'column', gap: 3 }}>
-          {WORK_PROJECTS.map((p, i) => (
-            <motion.button
-              key={p.id}
-              initial={{ opacity: 0, x: -10 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.4, delay: 0.2 + i * 0.1 }}
-              onClick={() => setActive(i)}
-              whileHover={{ x: 3 }}
-              style={{
-                display: 'flex', flexDirection: 'column', gap: 3,
-                padding: '12px 14px', borderRadius: 6, border: 'none',
-                background: active === i ? 'rgba(200,169,110,0.07)' : 'transparent',
-                borderLeft: `2px solid ${active === i ? '#c8a96e' : 'transparent'}`,
-                cursor: 'pointer', textAlign: 'left', transition: 'background 0.2s, border-color 0.2s',
-              }}
-            >
-              <span style={{ fontSize: 9, color: '#c8a96e', letterSpacing: '0.14em', textTransform: 'uppercase', fontWeight: 700 }}>{p.year} · {p.type}</span>
-              <motion.span
-                animate={{ color: active === i ? '#f2ede6' : '#686460' }}
-                style={{ fontSize: 14, fontWeight: 600, letterSpacing: '0.02em', transition: 'color 0.2s' }}
-              >{p.title}</motion.span>
-              <span style={{ fontSize: 11, color: active === i ? '#7a766f' : '#333', transition: 'color 0.2s', lineHeight: 1.4 }}>{p.subtitle}</span>
-            </motion.button>
-          ))}
-        </div>
-
-        {/* Right: project detail */}
-        <div style={{ flex: 1, overflow: 'hidden', display: 'flex', flexDirection: 'column', minHeight: 0 }}>
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={proj.id}
-              initial={{ opacity: 0, y: 14, filter: 'blur(4px)' }}
-              animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-              exit={{ opacity: 0, y: -10, filter: 'blur(4px)' }}
-              transition={{ duration: 0.38, ease: [0.16, 1, 0.3, 1] }}
-              style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 18, overflow: 'hidden' }}
-            >
-              {/* Header */}
-              <div style={{ display: 'flex', gap: 16, alignItems: 'flex-start' }}>
-                <div style={{ flex: 1, minWidth: 0 }}>
-                  <div style={{ display: 'flex', gap: 8, marginBottom: 10 }}>
-                    <span style={{ fontSize: 11, color: '#c8a96e', border: '1px solid rgba(200,169,110,0.28)', borderRadius: 3, padding: '3px 10px', letterSpacing: '0.06em' }}>{proj.year}</span>
-                    <span style={{ fontSize: 11, color: '#484541', border: '1px solid rgba(255,255,255,0.07)', borderRadius: 3, padding: '3px 10px', letterSpacing: '0.04em' }}>{proj.scope}</span>
-                  </div>
-                  <h3 style={{ fontSize: 'clamp(20px, 2.5vw, 34px)', fontFamily: 'var(--font-display)', fontWeight: 700, color: '#f2ede6', textTransform: 'uppercase', letterSpacing: '0.04em', lineHeight: 1, marginBottom: 6 }}>
-                    {proj.title}
-                  </h3>
-                  <p style={{ fontSize: 13, color: '#686460', lineHeight: 1.5 }}>{proj.subtitle}</p>
-                </div>
-                {/* CSS mockup preview */}
-                <motion.div
-                  key={proj.id + '-mockup'}
-                  initial={{ opacity: 0, scale: 0.94 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0 }}
-                  transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-                  style={{ width: 'clamp(110px, 14vw, 170px)', height: 'clamp(80px, 10vw, 120px)', flexShrink: 0 }}
-                >
-                  <ProjectMockup id={proj.id} />
-                </motion.div>
-              </div>
-
-              {/* Process bars */}
-              <div>
-                <p style={{ fontSize: 10, color: '#252320', letterSpacing: '0.12em', textTransform: 'uppercase', marginBottom: 8 }}>Process Coverage</p>
-                <div style={{ display: 'flex', gap: 6 }}>
-                  {PROC_LABELS.map((label, i) => (
-                    <div key={label} style={{ flex: 1 }}>
-                      <div style={{ height: 4, borderRadius: 2, background: '#171717', overflow: 'hidden', marginBottom: 5 }}>
-                        {proj.process[i] && (
-                          <motion.div
-                            initial={{ scaleX: 0 }} animate={{ scaleX: 1 }}
-                            transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1], delay: i * 0.1 }}
-                            style={{ height: '100%', background: '#c8a96e', borderRadius: 2, transformOrigin: 'left' }}
-                          />
-                        )}
-                      </div>
-                      <p style={{ fontSize: 9, color: proj.process[i] ? '#585450' : '#1e1e1e', letterSpacing: '0.04em' }}>{label}</p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* Contributions */}
-              <div style={{ flex: 1, overflow: 'auto', scrollbarWidth: 'none' }}>
-                <p style={{ fontSize: 10, color: '#252320', letterSpacing: '0.12em', textTransform: 'uppercase', marginBottom: 12 }}>Contributions</p>
-                <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-                  {proj.contributions.map((c, i) => (
-                    <motion.div
-                      key={i}
-                      initial={{ opacity: 0, x: -12 }} animate={{ opacity: 1, x: 0 }}
-                      transition={{ duration: 0.4, delay: 0.08 + i * 0.08 }}
-                      style={{ display: 'flex', gap: 12 }}
-                    >
-                      <span style={{ flexShrink: 0, width: 22, height: 22, border: '1px solid rgba(200,169,110,0.22)', borderRadius: 3, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 10, color: '#c8a96e', marginTop: 2 }}>{i + 1}</span>
-                      <p style={{ fontSize: 'clamp(13px, 1.05vw, 15px)', color: '#686460', lineHeight: 1.72 }}>{c}</p>
-                    </motion.div>
-                  ))}
-                </div>
-              </div>
-
-              {/* Outcome + tags */}
-              <div style={{ paddingTop: 14, borderTop: '1px solid rgba(255,255,255,0.05)', flexShrink: 0 }}>
-                <p style={{ fontSize: 12, color: '#585450', lineHeight: 1.65, fontStyle: 'italic', marginBottom: 10 }}>
-                  <span style={{ color: '#c8a96e', fontStyle: 'normal', fontWeight: 700, marginRight: 7 }}>↳</span>
-                  {proj.outcome}
-                </p>
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 5 }}>
-                  {proj.tags.map(tag => (
-                    <span key={tag} style={{ fontSize: 11, color: '#383330', border: '1px solid rgba(255,255,255,0.05)', borderRadius: 3, padding: '3px 9px' }}>{tag}</span>
-                  ))}
-                </div>
-              </div>
-            </motion.div>
-          </AnimatePresence>
-        </div>
-      </div>
+      {/* Shared with the canvas Work frame — data lives in lib/content.ts (PROJECTS) */}
+      <WorkShowcase />
     </div>
   )
 }
@@ -822,10 +467,10 @@ const SVCS = [
     deliverables: ['Stakeholder interviews', 'Heuristic audits', 'Competitive analysis', 'User flow mapping'],
     icon: (active: boolean) => (
       <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
-        <circle cx="14" cy="14" r="8" stroke={active ? '#7eb8e8' : 'rgba(126,184,232,0.25)'} strokeWidth="1.5"/>
-        <circle cx="14" cy="14" r="4" stroke={active ? '#7eb8e8' : 'rgba(126,184,232,0.15)'} strokeWidth="1"/>
-        <line x1="20" y1="20" x2="28" y2="28" stroke={active ? '#7eb8e8' : 'rgba(126,184,232,0.25)'} strokeWidth="1.5" strokeLinecap="round"/>
-        <circle cx="14" cy="14" r="1.5" fill={active ? '#7eb8e8' : 'rgba(126,184,232,0.3)'}/>
+        <circle cx="14" cy="14" r="8" stroke={active ? 'var(--c-7eb8e8)' : 'rgba(var(--rgb-7eb8e8), 0.25)'} strokeWidth="1.5"/>
+        <circle cx="14" cy="14" r="4" stroke={active ? 'var(--c-7eb8e8)' : 'rgba(var(--rgb-7eb8e8), 0.15)'} strokeWidth="1"/>
+        <line x1="20" y1="20" x2="28" y2="28" stroke={active ? 'var(--c-7eb8e8)' : 'rgba(var(--rgb-7eb8e8), 0.25)'} strokeWidth="1.5" strokeLinecap="round"/>
+        <circle cx="14" cy="14" r="1.5" fill={active ? 'var(--c-7eb8e8)' : 'rgba(var(--rgb-7eb8e8), 0.3)'}/>
       </svg>
     ),
   },
@@ -837,11 +482,11 @@ const SVCS = [
     deliverables: ['High-fi Figma screens', 'Design systems', 'Dev-ready handoff', 'Responsive layouts'],
     icon: (active: boolean) => (
       <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
-        <rect x="4" y="6" width="24" height="20" rx="2" stroke={active ? '#c8a96e' : 'rgba(200,169,110,0.25)'} strokeWidth="1.5"/>
-        <line x1="4" y1="12" x2="28" y2="12" stroke={active ? '#c8a96e' : 'rgba(200,169,110,0.2)'} strokeWidth="1"/>
-        <rect x="8" y="16" width="6" height="6" rx="1" fill={active ? 'rgba(200,169,110,0.25)' : 'rgba(200,169,110,0.08)'}/>
-        <line x1="18" y1="17" x2="24" y2="17" stroke={active ? '#c8a96e' : 'rgba(200,169,110,0.2)'} strokeWidth="1" strokeLinecap="round"/>
-        <line x1="18" y1="20" x2="22" y2="20" stroke={active ? '#c8a96e' : 'rgba(200,169,110,0.12)'} strokeWidth="1" strokeLinecap="round"/>
+        <rect x="4" y="6" width="24" height="20" rx="2" stroke={active ? 'var(--c-c8a96e)' : 'rgba(var(--rgb-c8a96e), 0.25)'} strokeWidth="1.5"/>
+        <line x1="4" y1="12" x2="28" y2="12" stroke={active ? 'var(--c-c8a96e)' : 'rgba(var(--rgb-c8a96e), 0.2)'} strokeWidth="1"/>
+        <rect x="8" y="16" width="6" height="6" rx="1" fill={active ? 'rgba(var(--rgb-c8a96e), 0.25)' : 'rgba(var(--rgb-c8a96e), 0.08)'}/>
+        <line x1="18" y1="17" x2="24" y2="17" stroke={active ? 'var(--c-c8a96e)' : 'rgba(var(--rgb-c8a96e), 0.2)'} strokeWidth="1" strokeLinecap="round"/>
+        <line x1="18" y1="20" x2="22" y2="20" stroke={active ? 'var(--c-c8a96e)' : 'rgba(var(--rgb-c8a96e), 0.12)'} strokeWidth="1" strokeLinecap="round"/>
       </svg>
     ),
   },
@@ -853,10 +498,10 @@ const SVCS = [
     deliverables: ['Interactive Figma flows', 'Micro-interaction design', 'After Effects motion', 'Clickable prototypes'],
     icon: (active: boolean) => (
       <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
-        <polygon points="11,8 25,16 11,24" fill={active ? 'rgba(126,232,168,0.25)' : 'rgba(126,232,168,0.08)'} stroke={active ? '#7ee8a8' : 'rgba(126,232,168,0.25)'} strokeWidth="1.5" strokeLinejoin="round"/>
-        <circle cx="7" cy="8" r="2" fill={active ? '#7ee8a8' : 'rgba(126,232,168,0.2)'}/>
-        <circle cx="7" cy="16" r="2" fill={active ? 'rgba(126,232,168,0.5)' : 'rgba(126,232,168,0.1)'}/>
-        <circle cx="7" cy="24" r="2" fill={active ? 'rgba(126,232,168,0.3)' : 'rgba(126,232,168,0.08)'}/>
+        <polygon points="11,8 25,16 11,24" fill={active ? 'rgba(var(--rgb-7ee8a8), 0.25)' : 'rgba(var(--rgb-7ee8a8), 0.08)'} stroke={active ? 'var(--c-7ee8a8)' : 'rgba(var(--rgb-7ee8a8), 0.25)'} strokeWidth="1.5" strokeLinejoin="round"/>
+        <circle cx="7" cy="8" r="2" fill={active ? 'var(--c-7ee8a8)' : 'rgba(var(--rgb-7ee8a8), 0.2)'}/>
+        <circle cx="7" cy="16" r="2" fill={active ? 'rgba(var(--rgb-7ee8a8), 0.5)' : 'rgba(var(--rgb-7ee8a8), 0.1)'}/>
+        <circle cx="7" cy="24" r="2" fill={active ? 'rgba(var(--rgb-7ee8a8), 0.3)' : 'rgba(var(--rgb-7ee8a8), 0.08)'}/>
       </svg>
     ),
   },
@@ -868,9 +513,9 @@ const SVCS = [
     deliverables: ['Logo & mark design', 'Brand guidelines', 'Vector illustration (Ai)', 'Social & print assets'],
     icon: (active: boolean) => (
       <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
-        <path d="M16 6 L26 26 L6 26 Z" stroke={active ? '#e87eb8' : 'rgba(232,126,184,0.25)'} strokeWidth="1.5" strokeLinejoin="round" fill={active ? 'rgba(232,126,184,0.1)' : 'none'}/>
-        <circle cx="16" cy="15" r="4" stroke={active ? '#e87eb8' : 'rgba(232,126,184,0.2)'} strokeWidth="1"/>
-        <circle cx="16" cy="15" r="1.5" fill={active ? '#e87eb8' : 'rgba(232,126,184,0.3)'}/>
+        <path d="M16 6 L26 26 L6 26 Z" stroke={active ? 'var(--c-e87eb8)' : 'rgba(var(--rgb-e87eb8), 0.25)'} strokeWidth="1.5" strokeLinejoin="round" fill={active ? 'rgba(var(--rgb-e87eb8), 0.1)' : 'none'}/>
+        <circle cx="16" cy="15" r="4" stroke={active ? 'var(--c-e87eb8)' : 'rgba(var(--rgb-e87eb8), 0.2)'} strokeWidth="1"/>
+        <circle cx="16" cy="15" r="1.5" fill={active ? 'var(--c-e87eb8)' : 'rgba(var(--rgb-e87eb8), 0.3)'}/>
       </svg>
     ),
   },
@@ -881,7 +526,7 @@ function SlideServices() {
 
   return (
     <div style={{ width: '100%', height: '100%', padding: SP, display: 'flex', flexDirection: 'column', position: 'relative', overflow: 'hidden' }}>
-      <ScanLine color="rgba(200,169,110,0.035)" duration={11} />
+      <ScanLine color="rgba(var(--rgb-c8a96e), 0.035)" duration={11} />
       <BgNum n="03" />
       <SlideHeader num="03 / 07" title="Services" />
 
@@ -904,8 +549,8 @@ function SlideServices() {
               onHoverStart={() => setHovered(svc.num)}
               onHoverEnd={() => setHovered(null)}
               style={{
-                border: `1px solid ${isHov ? `${svc.accentColor}38` : 'rgba(255,255,255,0.06)'}`,
-                background: isHov ? `${svc.accentColor}07` : 'rgba(255,255,255,0.02)',
+                border: `1px solid ${isHov ? `${svc.accentColor}38` : 'rgba(var(--rgb-ffffff), calc(0.06 * var(--ink-a)))'}`,
+                background: isHov ? `${svc.accentColor}07` : 'rgba(var(--rgb-ffffff), calc(0.02 * var(--ink-a)))',
                 borderRadius: 10,
                 padding: 'clamp(14px, 2vh, 22px) clamp(16px, 2vw, 24px)',
                 display: 'flex', flexDirection: 'column', gap: 10,
@@ -921,28 +566,28 @@ function SlideServices() {
                   </motion.div>
                   <h3 style={{
                     fontSize: 'clamp(13px, 1.2vw, 16px)', fontWeight: 700,
-                    color: isHov ? '#f2ede6' : '#d8d2c8',
+                    color: isHov ? 'var(--c-f2ede6)' : 'var(--c-d8d2c8)',
                     letterSpacing: '0.01em', lineHeight: 1.3, transition: 'color 0.22s',
                   }}>{svc.title}</h3>
                 </div>
                 {/* Stat */}
                 <div style={{ flexShrink: 0, textAlign: 'right' }}>
-                  <div style={{ fontSize: 'clamp(18px, 2vw, 26px)', fontFamily: 'var(--font-display)', fontWeight: 700, color: isHov ? svc.accentColor : 'rgba(200,169,110,0.18)', lineHeight: 1, transition: 'color 0.25s' }}>{svc.stat}</div>
-                  <div style={{ fontSize: 9, color: '#282420', letterSpacing: '0.1em', textTransform: 'uppercase' }}>{svc.statLabel}</div>
+                  <div style={{ fontSize: 'clamp(18px, 2vw, 26px)', fontFamily: 'var(--font-display)', fontWeight: 700, color: isHov ? svc.accentColor : 'rgba(var(--rgb-c8a96e), 0.18)', lineHeight: 1, transition: 'color 0.25s' }}>{svc.stat}</div>
+                  <div style={{ fontSize: 9, color: 'var(--t-282420)', letterSpacing: '0.1em', textTransform: 'uppercase' }}>{svc.statLabel}</div>
                 </div>
               </div>
 
               {/* Hook paragraph */}
-              <p style={{ fontSize: 'clamp(11px, 0.95vw, 13px)', color: '#686460', lineHeight: 1.78, flex: 1 }}>{svc.hook}</p>
+              <p style={{ fontSize: 'clamp(11px, 0.95vw, 13px)', color: 'var(--c-686460)', lineHeight: 1.78, flex: 1 }}>{svc.hook}</p>
 
               {/* Proof + deliverables */}
-              <div style={{ paddingTop: 8, borderTop: `1px solid ${isHov ? `${svc.accentColor}18` : 'rgba(255,255,255,0.04)'}`, display: 'flex', flexDirection: 'column', gap: 7, transition: 'border-color 0.22s' }}>
-                <p style={{ fontSize: 10, color: isHov ? `${svc.accentColor}bb` : '#2a2420', letterSpacing: '0.04em', transition: 'color 0.22s' }}>{svc.proof}</p>
+              <div style={{ paddingTop: 8, borderTop: `1px solid ${isHov ? `${svc.accentColor}18` : 'rgba(var(--rgb-ffffff), calc(0.04 * var(--ink-a)))'}`, display: 'flex', flexDirection: 'column', gap: 7, transition: 'border-color 0.22s' }}>
+                <p style={{ fontSize: 10, color: isHov ? `${svc.accentColor}bb` : 'var(--c-2a2420)', letterSpacing: '0.04em', transition: 'color 0.22s' }}>{svc.proof}</p>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: 5 }}>
                   {svc.deliverables.map(d => (
                     <span key={d} style={{
-                      fontSize: 10, color: '#484541',
-                      border: `1px solid ${isHov ? `${svc.accentColor}28` : 'rgba(255,255,255,0.06)'}`,
+                      fontSize: 10, color: 'var(--c-484541)',
+                      border: `1px solid ${isHov ? `${svc.accentColor}28` : 'rgba(var(--rgb-ffffff), calc(0.06 * var(--ink-a)))'}`,
                       borderRadius: 3, padding: '2px 8px', letterSpacing: '0.03em',
                       transition: 'border-color 0.22s',
                     }}>{d}</span>
@@ -1010,7 +655,7 @@ function SlideProcess() {
 
   return (
     <div style={{ width: '100%', height: '100%', padding: SP, display: 'flex', flexDirection: 'column', position: 'relative', overflow: 'hidden' }}>
-      <ScanLine color="rgba(200,169,110,0.04)" duration={10} />
+      <ScanLine color="rgba(var(--rgb-c8a96e), 0.04)" duration={10} />
       <BgNum n="04" />
 
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', position: 'relative', zIndex: 2 }}>
@@ -1020,7 +665,7 @@ function SlideProcess() {
           style={{ marginBottom: 28, display: 'flex', gap: 8, alignItems: 'center', flexShrink: 0 }}
         >
           {PROC_STEPS.map((s, i) => (
-            <motion.div key={s.num} animate={{ background: active === i ? '#c8a96e' : 'rgba(255,255,255,0.08)' }} transition={{ duration: 0.3 }}
+            <motion.div key={s.num} animate={{ background: active === i ? 'var(--c-c8a96e)' : 'rgba(var(--rgb-ffffff), calc(0.08 * var(--ink-a)))' }} transition={{ duration: 0.3 }}
               style={{ width: active === i ? 24 : 8, height: 4, borderRadius: 2, cursor: 'pointer', transition: 'width 0.3s' }}
               onClick={() => setActive(i)}
             />
@@ -1039,12 +684,12 @@ function SlideProcess() {
             animate={{
               opacity: 1, y: 0,
               flex: active === i ? 2.6 : 0.55,
-              borderColor: active === i ? 'rgba(200,169,110,0.35)' : 'rgba(255,255,255,0.06)',
-              background: active === i ? 'rgba(200,169,110,0.05)' : 'rgba(255,255,255,0.02)',
+              borderColor: active === i ? 'rgba(var(--rgb-c8a96e), 0.35)' : 'rgba(var(--rgb-ffffff), calc(0.06 * var(--ink-a)))',
+              background: active === i ? 'rgba(var(--rgb-c8a96e), 0.05)' : 'rgba(var(--rgb-ffffff), calc(0.02 * var(--ink-a)))',
             }}
             transition={{ duration: 0.48, ease: [0.16, 1, 0.3, 1], delay: active === i ? 0 : 0 }}
             style={{
-              border: '1px solid rgba(255,255,255,0.06)',
+              border: '1px solid rgba(var(--rgb-ffffff), calc(0.06 * var(--ink-a)))',
               borderRadius: 10, overflow: 'hidden',
               cursor: active === i ? 'default' : 'pointer',
               position: 'relative', minWidth: 0,
@@ -1065,15 +710,15 @@ function SlideProcess() {
                 >
                   <span style={{
                     fontSize: 'clamp(28px, 3vw, 44px)', fontFamily: 'var(--font-display)',
-                    color: 'rgba(200,169,110,0.2)', fontWeight: 700, lineHeight: 1,
+                    color: 'rgba(var(--rgb-c8a96e), 0.2)', fontWeight: 700, lineHeight: 1,
                   }}>{s.num}</span>
                   <span style={{
-                    fontSize: 10, color: '#383430', letterSpacing: '0.08em',
+                    fontSize: 10, color: 'var(--t-383430)', letterSpacing: '0.08em',
                     textTransform: 'uppercase', fontWeight: 600,
                     writingMode: 'vertical-rl', textOrientation: 'mixed',
                     transform: 'rotate(180deg)',
                   }}>{s.label}</span>
-                  <span style={{ fontSize: 14, color: 'rgba(200,169,110,0.15)' }}>{s.icon}</span>
+                  <span style={{ fontSize: 14, color: 'rgba(var(--rgb-c8a96e), 0.15)' }}>{s.icon}</span>
                 </motion.div>
               )}
             </AnimatePresence>
@@ -1089,23 +734,23 @@ function SlideProcess() {
                   {/* Header */}
                   <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between' }}>
                     <div>
-                      <p style={{ fontSize: 10, color: '#c8a96e', letterSpacing: '0.2em', fontWeight: 700, textTransform: 'uppercase', marginBottom: 6 }}>Step {s.num}</p>
+                      <p style={{ fontSize: 10, color: 'var(--c-c8a96e)', letterSpacing: '0.2em', fontWeight: 700, textTransform: 'uppercase', marginBottom: 6 }}>Step {s.num}</p>
                       <h3 style={{
                         fontSize: 'clamp(28px, 4vw, 56px)',
                         fontFamily: 'var(--font-display)', fontWeight: 700,
-                        color: '#f2ede6', textTransform: 'uppercase',
+                        color: 'var(--c-f2ede6)', textTransform: 'uppercase',
                         letterSpacing: '0.04em', lineHeight: 0.95,
                       }}>{s.label}</h3>
                     </div>
-                    <span style={{ fontSize: 22, color: 'rgba(200,169,110,0.25)', marginTop: 4, flexShrink: 0 }}>{s.icon}</span>
+                    <span style={{ fontSize: 22, color: 'rgba(var(--rgb-c8a96e), 0.25)', marginTop: 4, flexShrink: 0 }}>{s.icon}</span>
                   </div>
 
                   {/* Description */}
-                  <p style={{ fontSize: 'clamp(13px, 1.1vw, 15px)', color: '#7a766f', lineHeight: 1.82 }}>{s.desc}</p>
+                  <p style={{ fontSize: 'clamp(13px, 1.1vw, 15px)', color: 'var(--c-7a766f)', lineHeight: 1.82 }}>{s.desc}</p>
 
                   {/* Activities */}
                   <div style={{ flex: 1 }}>
-                    <p style={{ fontSize: 9, color: '#2a2a2a', letterSpacing: '0.14em', textTransform: 'uppercase', marginBottom: 10 }}>Key Activities</p>
+                    <p style={{ fontSize: 9, color: 'var(--t-2a2a2a)', letterSpacing: '0.14em', textTransform: 'uppercase', marginBottom: 10 }}>Key Activities</p>
                     <div style={{ display: 'flex', flexWrap: 'wrap', gap: 7 }}>
                       {s.activities.map((a, ai) => (
                         <motion.span
@@ -1113,7 +758,7 @@ function SlideProcess() {
                           initial={{ opacity: 0, y: 6 }}
                           animate={{ opacity: 1, y: 0 }}
                           transition={{ duration: 0.28, delay: 0.2 + ai * 0.06 }}
-                          style={{ fontSize: 12, color: '#686460', border: '1px solid rgba(255,255,255,0.07)', borderRadius: 4, padding: '6px 13px', letterSpacing: '0.03em' }}
+                          style={{ fontSize: 12, color: 'var(--c-686460)', border: '1px solid rgba(var(--rgb-ffffff), calc(0.07 * var(--ink-a)))', borderRadius: 4, padding: '6px 13px', letterSpacing: '0.03em' }}
                         >{a}</motion.span>
                       ))}
                     </div>
@@ -1121,18 +766,18 @@ function SlideProcess() {
 
                   {/* Proof + deliverable row */}
                   <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-                    <div style={{ padding: '8px 12px', background: 'rgba(126,184,232,0.05)', border: '1px solid rgba(126,184,232,0.12)', borderRadius: 4, display: 'flex', alignItems: 'center', gap: 8 }}>
-                      <span style={{ fontSize: 10, color: 'rgba(126,184,232,0.6)', flexShrink: 0, letterSpacing: '0.06em' }}>↳ Real example:</span>
-                      <span style={{ fontSize: 11, color: '#585450', fontStyle: 'italic' }}>{s.proof}</span>
+                    <div style={{ padding: '8px 12px', background: 'rgba(var(--rgb-7eb8e8), 0.05)', border: '1px solid rgba(var(--rgb-7eb8e8), 0.12)', borderRadius: 4, display: 'flex', alignItems: 'center', gap: 8 }}>
+                      <span style={{ fontSize: 10, color: 'rgba(var(--rgb-7eb8e8), 0.6)', flexShrink: 0, letterSpacing: '0.06em' }}>↳ Real example:</span>
+                      <span style={{ fontSize: 11, color: 'var(--c-585450)', fontStyle: 'italic' }}>{s.proof}</span>
                     </div>
                     <div style={{
                       padding: '10px 14px',
-                      background: 'rgba(200,169,110,0.07)', border: '1px solid rgba(200,169,110,0.18)',
+                      background: 'rgba(var(--rgb-c8a96e), 0.07)', border: '1px solid rgba(var(--rgb-c8a96e), 0.18)',
                       borderRadius: 5, display: 'flex', alignItems: 'center', gap: 10,
                     }}>
-                      <span style={{ fontSize: 9, color: '#c8a96e', letterSpacing: '0.14em', textTransform: 'uppercase', fontWeight: 700, flexShrink: 0 }}>Deliverable</span>
-                      <span style={{ width: 1, height: 10, background: 'rgba(200,169,110,0.3)', flexShrink: 0 }} />
-                      <span style={{ fontSize: 12, color: '#a09b93' }}>{s.deliverable}</span>
+                      <span style={{ fontSize: 9, color: 'var(--c-c8a96e)', letterSpacing: '0.14em', textTransform: 'uppercase', fontWeight: 700, flexShrink: 0 }}>Deliverable</span>
+                      <span style={{ width: 1, height: 10, background: 'rgba(var(--rgb-c8a96e), 0.3)', flexShrink: 0 }} />
+                      <span style={{ fontSize: 12, color: 'var(--c-a09b93)' }}>{s.deliverable}</span>
                     </div>
                   </div>
                 </motion.div>
@@ -1152,28 +797,28 @@ function SlideProcess() {
 const SKILL_DOMAINS = [
   {
     area: 'Research & Strategy',
-    color: '#7ee8a8',
+    color: 'var(--c-7ee8a8)',
     icon: '◎',
     note: 'How I define the problem',
     skills: ['Stakeholder Interviews', 'Heuristic Audits', 'Competitive Analysis', 'Journey Mapping', 'Usability Testing', 'Scope Definition'],
   },
   {
     area: 'UI & Visual Design',
-    color: '#c8a96e',
+    color: 'var(--c-c8a96e)',
     icon: '◆',
     note: 'How I build the interface',
     skills: ['High-fidelity Screens', 'Data Visualisation', 'Dashboard Layouts', 'Typography', 'Icon Design', 'Responsive UI'],
   },
   {
     area: 'Systems & Craft',
-    color: '#7eb8e8',
+    color: 'var(--c-7eb8e8)',
     icon: '▣',
     note: 'How I scale design',
     skills: ['Component Libraries', 'Design Tokens', 'Style Guides', 'Dev Handoff', 'Motion Guidelines', 'Documentation'],
   },
   {
     area: 'Prototyping & Motion',
-    color: '#b87ee8',
+    color: 'var(--c-b87ee8)',
     icon: '▶',
     note: 'How I communicate intent',
     skills: ['Interactive Figma Flows', 'Micro-interactions', 'After Effects', 'Clickable Prototypes', 'Annotated Specs'],
@@ -1213,7 +858,7 @@ function SlideToolkit() {
           style={{ marginBottom: 28, display: 'flex', alignItems: 'center', gap: 8, flexShrink: 0 }}
         >
           <span className="live-dot" style={{ width: 5, height: 5 }} />
-          <span style={{ fontSize: 10, color: '#2a2520', letterSpacing: '0.14em', textTransform: 'uppercase' }}>4 years of craft</span>
+          <span style={{ fontSize: 10, color: 'var(--t-2a2520)', letterSpacing: '0.14em', textTransform: 'uppercase' }}>4 years of craft</span>
         </motion.div>
       </div>
 
@@ -1235,7 +880,7 @@ function SlideToolkit() {
               position: 'relative',
               cursor: 'default',
               background: hoveredRow === i ? `${d.color}07` : 'transparent',
-              borderBottom: i < SKILL_DOMAINS.length - 1 ? '1px solid rgba(255,255,255,0.04)' : 'none',
+              borderBottom: i < SKILL_DOMAINS.length - 1 ? '1px solid rgba(var(--rgb-ffffff), calc(0.04 * var(--ink-a)))' : 'none',
               transition: 'background 0.28s',
               overflow: 'hidden',
             }}
@@ -1259,12 +904,12 @@ function SlideToolkit() {
               >{d.icon}</motion.span>
               <div>
                 <motion.p
-                  animate={{ color: hoveredRow === i ? '#ede8e0' : '#5a5550' }}
+                  animate={{ color: hoveredRow === i ? 'var(--c-ede8e0)' : 'var(--c-5a5550)' }}
                   transition={{ duration: 0.22 }}
                   style={{ fontSize: 'clamp(11px, 1.05vw, 13px)', fontWeight: 700, letterSpacing: '0.02em', lineHeight: 1.2 }}
                 >{d.area}</motion.p>
                 <motion.p
-                  animate={{ color: hoveredRow === i ? `${d.color}88` : '#1a1714' }}
+                  animate={{ color: hoveredRow === i ? d.color : 'var(--c-484541)' }}
                   transition={{ duration: 0.22 }}
                   style={{ fontSize: 9, letterSpacing: '0.07em', marginTop: 2 }}
                 >{d.note}</motion.p>
@@ -1272,7 +917,7 @@ function SlideToolkit() {
             </div>
 
             {/* Tick separator */}
-            <div style={{ width: 1, height: 32, background: 'rgba(255,255,255,0.05)', flexShrink: 0, margin: '0 20px' }} />
+            <div style={{ width: 1, height: 32, background: 'rgba(var(--rgb-ffffff), calc(0.05 * var(--ink-a)))', flexShrink: 0, margin: '0 20px' }} />
 
             {/* Skill tags — flow freely */}
             <div style={{ flex: 1, display: 'flex', flexWrap: 'wrap', gap: 6, alignItems: 'center', minWidth: 0 }}>
@@ -1284,9 +929,9 @@ function SlideToolkit() {
                   transition={{ duration: 0.3, delay: 0.32 + i * 0.1 + si * 0.04 }}
                   style={{
                     fontSize: 11,
-                    color: hoveredRow === i ? '#807a74' : '#363230',
+                    color: hoveredRow === i ? 'var(--c-807a74)' : 'var(--c-363230)',
                     background: hoveredRow === i ? `${d.color}0d` : 'transparent',
-                    border: `1px solid ${hoveredRow === i ? `${d.color}2a` : 'rgba(255,255,255,0.05)'}`,
+                    border: `1px solid ${hoveredRow === i ? `${d.color}2a` : 'rgba(var(--rgb-ffffff), calc(0.05 * var(--ink-a)))'}`,
                     borderRadius: 4, padding: '4px 11px',
                     letterSpacing: '0.025em',
                     transition: 'color 0.22s, background 0.22s, border-color 0.22s',
@@ -1316,36 +961,36 @@ function SlideToolkit() {
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.85 }}
         style={{
-          paddingTop: 10, borderTop: '1px solid rgba(255,255,255,0.06)',
+          paddingTop: 10, borderTop: '1px solid rgba(var(--rgb-ffffff), calc(0.06 * var(--ink-a)))',
           display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: 0, rowGap: 5,
           position: 'relative', zIndex: 2,
         }}
       >
         {/* Tools */}
-        <span style={{ fontSize: 8, color: '#2e2e2e', letterSpacing: '0.16em', textTransform: 'uppercase', marginRight: 12, flexShrink: 0 }}>Tools</span>
+        <span style={{ fontSize: 8, color: 'var(--t-2e2e2e)', letterSpacing: '0.16em', textTransform: 'uppercase', marginRight: 12, flexShrink: 0 }}>Tools</span>
         {TOOL_ITEMS.map(t => (
-          <span key={t.name} style={{ fontSize: 10, color: '#404040', marginRight: 14, display: 'flex', alignItems: 'center', gap: 5 }}>
+          <span key={t.name} style={{ fontSize: 10, color: 'var(--c-404040)', marginRight: 14, display: 'flex', alignItems: 'center', gap: 5 }}>
             <span style={{ color: t.color, fontSize: 8 }}>▪</span>{t.name}
           </span>
         ))}
 
-        <span style={{ width: 1, height: 14, background: 'rgba(255,255,255,0.08)', display: 'inline-block', margin: '0 14px' }} />
+        <span style={{ width: 1, height: 14, background: 'rgba(var(--rgb-ffffff), calc(0.08 * var(--ink-a)))', display: 'inline-block', margin: '0 14px' }} />
 
         {/* Methods */}
-        <span style={{ fontSize: 8, color: '#2e2e2e', letterSpacing: '0.16em', textTransform: 'uppercase', marginRight: 12, flexShrink: 0 }}>Methods</span>
+        <span style={{ fontSize: 8, color: 'var(--t-2e2e2e)', letterSpacing: '0.16em', textTransform: 'uppercase', marginRight: 12, flexShrink: 0 }}>Methods</span>
         {METHOD_ITEMS.map((m, i) => (
-          <span key={m} style={{ fontSize: 10, color: '#383432', marginRight: 12 }}>
-            {i > 0 && <span style={{ color: '#252220', marginRight: 12 }}>·</span>}{m}
+          <span key={m} style={{ fontSize: 10, color: 'var(--c-383432)', marginRight: 12 }}>
+            {i > 0 && <span style={{ color: 'var(--t-252220)', marginRight: 12 }}>·</span>}{m}
           </span>
         ))}
 
-        <span style={{ width: 1, height: 14, background: 'rgba(255,255,255,0.08)', display: 'inline-block', margin: '0 14px' }} />
+        <span style={{ width: 1, height: 14, background: 'rgba(var(--rgb-ffffff), calc(0.08 * var(--ink-a)))', display: 'inline-block', margin: '0 14px' }} />
 
         {/* AI in Workflow */}
-        <span style={{ fontSize: 8, color: '#2e2e2e', letterSpacing: '0.16em', textTransform: 'uppercase', marginRight: 10, flexShrink: 0 }}>AI</span>
+        <span style={{ fontSize: 8, color: 'var(--t-2e2e2e)', letterSpacing: '0.16em', textTransform: 'uppercase', marginRight: 10, flexShrink: 0 }}>AI</span>
         {AI_TOOLS.map(a => (
           <span key={a.name} style={{
-            fontSize: 10, color: '#585450',
+            fontSize: 10, color: 'var(--c-585450)',
             border: `1px solid ${a.color}20`, borderLeft: `2px solid ${a.color}50`,
             borderRadius: 3, padding: '2px 8px', marginRight: 5,
             background: `${a.color}08`, letterSpacing: '0.02em',
@@ -1395,13 +1040,13 @@ const TIMELINE_ENTRIES = [
 ]
 
 const MODULES_GRID = [
-  { name: 'RUM', color: '#7eb8e8' }, { name: 'Metric Explorer', color: '#7ee8a8' },
-  { name: 'Dashboard', color: '#e87eb8' }, { name: 'Log Explorer', color: '#c8a96e' },
-  { name: 'Flow Explorer', color: '#7ee8a8' }, { name: 'NCCM', color: '#b87ee8' },
-  { name: 'Topology', color: '#7eb8e8' }, { name: 'APM Compare', color: '#e8c87e' },
-  { name: 'Alert Correl.', color: '#e87eb8' }, { name: 'Trap Explorer', color: '#c8a96e' },
-  { name: 'NetRoute', color: '#7eb8e8' }, { name: 'Design System', color: '#b87ee8' },
-  { name: 'Settings', color: '#686460' }, { name: 'Licence Mgmt', color: '#686460' },
+  { name: 'RUM', color: 'var(--c-7eb8e8)' }, { name: 'Metric Explorer', color: 'var(--c-7ee8a8)' },
+  { name: 'Dashboard', color: 'var(--c-e87eb8)' }, { name: 'Log Explorer', color: 'var(--c-c8a96e)' },
+  { name: 'Flow Explorer', color: 'var(--c-7ee8a8)' }, { name: 'NCCM', color: 'var(--c-b87ee8)' },
+  { name: 'Topology', color: 'var(--c-7eb8e8)' }, { name: 'APM Compare', color: 'var(--c-e8c87e)' },
+  { name: 'Alert Correl.', color: 'var(--c-e87eb8)' }, { name: 'Trap Explorer', color: 'var(--c-c8a96e)' },
+  { name: 'NetRoute', color: 'var(--c-7eb8e8)' }, { name: 'Design System', color: 'var(--c-b87ee8)' },
+  { name: 'Settings', color: 'var(--c-686460)' }, { name: 'Licence Mgmt', color: 'var(--c-686460)' },
 ]
 
 function SlideExperience() {
@@ -1432,11 +1077,11 @@ function SlideExperience() {
       <div style={{ flex: 1, display: 'flex', gap: 'clamp(24px, 3.5vw, 56px)', position: 'relative', zIndex: 2, minHeight: 0 }}>
         {/* Left: timeline */}
         <div style={{ width: 'clamp(190px, 20vw, 250px)', flexShrink: 0, display: 'flex', flexDirection: 'column', position: 'relative', overflow: 'hidden' }}>
-          <div style={{ position: 'absolute', left: 9, top: 12, bottom: 0, width: 1, background: 'rgba(255,255,255,0.04)' }}>
+          <div style={{ position: 'absolute', left: 9, top: 12, bottom: 0, width: 1, background: 'rgba(var(--rgb-ffffff), calc(0.04 * var(--ink-a)))' }}>
             <motion.div
               initial={{ scaleY: 0 }} animate={{ scaleY: 1 }}
               transition={{ duration: 1.2, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
-              style={{ width: '100%', height: '100%', background: 'linear-gradient(to bottom, #c8a96e, rgba(200,169,110,0.08))', transformOrigin: 'top' }}
+              style={{ width: '100%', height: '100%', background: 'linear-gradient(to bottom, var(--c-c8a96e), rgba(var(--rgb-c8a96e), 0.08))', transformOrigin: 'top' }}
             />
           </div>
 
@@ -1451,31 +1096,31 @@ function SlideExperience() {
             >
               <motion.div
                 animate={{
-                  background: selected === i ? '#c8a96e' : (e.current ? '#c8a96e' : '#1a1a1a'),
-                  borderColor: selected === i ? '#c8a96e' : (e.current ? '#c8a96e' : 'rgba(255,255,255,0.1)'),
+                  background: selected === i ? 'var(--c-c8a96e)' : (e.current ? 'var(--c-c8a96e)' : 'var(--c-1a1a1a)'),
+                  borderColor: selected === i ? 'var(--c-c8a96e)' : (e.current ? 'var(--c-c8a96e)' : 'rgba(var(--rgb-ffffff), calc(0.1 * var(--ink-a)))'),
                   scale: selected === i ? 1.15 : 1,
                 }}
                 transition={{ duration: 0.2 }}
-                style={{ position: 'absolute', left: 3, top: 5, width: 13, height: 13, borderRadius: '50%', border: '1px solid rgba(255,255,255,0.1)' }}
+                style={{ position: 'absolute', left: 3, top: 5, width: 13, height: 13, borderRadius: '50%', border: '1px solid rgba(var(--rgb-ffffff), calc(0.1 * var(--ink-a)))' }}
               >
                 {e.current && (
                   <motion.div
                     animate={{ scale: [1, 1.9, 1], opacity: [0.5, 0, 0.5] }}
                     transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
-                    style={{ position: 'absolute', inset: -4, borderRadius: '50%', background: 'rgba(200,169,110,0.28)' }}
+                    style={{ position: 'absolute', inset: -4, borderRadius: '50%', background: 'rgba(var(--rgb-c8a96e), 0.28)' }}
                   />
                 )}
               </motion.div>
 
               <div style={{ display: 'flex', alignItems: 'center', gap: 7, marginBottom: 3 }}>
                 <motion.p
-                  animate={{ color: selected === i ? '#f2ede6' : (e.current ? '#e8e2d8' : '#686460') }}
+                  animate={{ color: selected === i ? 'var(--c-f2ede6)' : (e.current ? 'var(--c-e8e2d8)' : 'var(--c-686460)') }}
                   style={{ fontSize: 13, fontWeight: 600, lineHeight: 1.2, transition: 'color 0.2s' }}
                 >{e.role}</motion.p>
                 {e.current && <span className="live-dot" style={{ width: 5, height: 5 }} />}
               </div>
-              <p style={{ fontSize: 11, color: '#c8a96e', letterSpacing: '0.05em', marginBottom: 2 }}>{e.company}</p>
-              <p style={{ fontSize: 11, color: '#3a3a3a', letterSpacing: '0.04em' }}>{e.period}</p>
+              <p style={{ fontSize: 11, color: 'var(--c-c8a96e)', letterSpacing: '0.05em', marginBottom: 2 }}>{e.company}</p>
+              <p style={{ fontSize: 11, color: 'var(--c-3a3a3a)', letterSpacing: '0.04em' }}>{e.period}</p>
             </motion.div>
           ))}
         </div>
@@ -1493,19 +1138,19 @@ function SlideExperience() {
             >
               <div style={{
                 padding: '18px 22px',
-                background: entry.current ? 'rgba(200,169,110,0.05)' : 'rgba(255,255,255,0.02)',
-                border: `1px solid ${entry.current ? 'rgba(200,169,110,0.14)' : 'rgba(255,255,255,0.07)'}`,
+                background: entry.current ? 'rgba(var(--rgb-c8a96e), 0.05)' : 'rgba(var(--rgb-ffffff), calc(0.02 * var(--ink-a)))',
+                border: `1px solid ${entry.current ? 'rgba(var(--rgb-c8a96e), 0.14)' : 'rgba(var(--rgb-ffffff), calc(0.07 * var(--ink-a)))'}`,
                 borderRadius: 8, position: 'relative', flexShrink: 0,
               }}>
                 {entry.current && <><Bracket pos="tl" /><Bracket pos="tr" /><Bracket pos="bl" /><Bracket pos="br" /></>}
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 8 }}>
                   <div>
-                    <p style={{ fontSize: 11, color: '#c8a96e', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', marginBottom: 4 }}>{entry.company}</p>
-                    <h3 style={{ fontSize: 'clamp(18px, 2vw, 26px)', fontFamily: 'var(--font-display)', fontWeight: 700, color: '#f2ede6', textTransform: 'uppercase', letterSpacing: '0.04em' }}>{entry.role}</h3>
+                    <p style={{ fontSize: 11, color: 'var(--c-c8a96e)', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', marginBottom: 4 }}>{entry.company}</p>
+                    <h3 style={{ fontSize: 'clamp(18px, 2vw, 26px)', fontFamily: 'var(--font-display)', fontWeight: 700, color: 'var(--c-f2ede6)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>{entry.role}</h3>
                   </div>
-                  <span style={{ fontSize: 11, color: '#3a3a3a', letterSpacing: '0.04em', marginTop: 4, flexShrink: 0, marginLeft: 12 }}>{entry.period}</span>
+                  <span style={{ fontSize: 11, color: 'var(--c-3a3a3a)', letterSpacing: '0.04em', marginTop: 4, flexShrink: 0, marginLeft: 12 }}>{entry.period}</span>
                 </div>
-                <p style={{ fontSize: 13, color: '#7a766f', lineHeight: 1.72, marginBottom: 12 }}>{entry.desc}</p>
+                <p style={{ fontSize: 13, color: 'var(--c-7a766f)', lineHeight: 1.72, marginBottom: 12 }}>{entry.desc}</p>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 8, overflow: 'auto', scrollbarWidth: 'none' }}>
                   {entry.bullets.map((b, i) => (
                     <motion.div key={i}
@@ -1513,8 +1158,8 @@ function SlideExperience() {
                       transition={{ duration: 0.35, delay: 0.05 + i * 0.07 }}
                       style={{ display: 'flex', gap: 10 }}
                     >
-                      <span style={{ width: 4, height: 4, borderRadius: '50%', background: '#c8a96e', flexShrink: 0, marginTop: 8 }} />
-                      <p style={{ fontSize: 13, color: '#686460', lineHeight: 1.7 }}>{b}</p>
+                      <span style={{ width: 4, height: 4, borderRadius: '50%', background: 'var(--c-c8a96e)', flexShrink: 0, marginTop: 8 }} />
+                      <p style={{ fontSize: 13, color: 'var(--c-686460)', lineHeight: 1.7 }}>{b}</p>
                     </motion.div>
                   ))}
                 </div>
@@ -1523,11 +1168,11 @@ function SlideExperience() {
               {/* Skills used */}
               {entry.skills.length > 0 && (
                 <div style={{ flexShrink: 0 }}>
-                  <p style={{ fontSize: 9, color: '#252320', letterSpacing: '0.14em', textTransform: 'uppercase', marginBottom: 8 }}>Skills Used</p>
+                  <p style={{ fontSize: 9, color: 'var(--t-252320)', letterSpacing: '0.14em', textTransform: 'uppercase', marginBottom: 8 }}>Skills Used</p>
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
                     {entry.skills.map(skill => (
-                      <motion.span key={skill} whileHover={{ borderColor: 'rgba(200,169,110,0.3)', color: '#c8a96e' }}
-                        style={{ fontSize: 11, color: '#585450', border: '1px solid rgba(255,255,255,0.07)', borderRadius: 4, padding: '4px 11px', cursor: 'default', transition: 'border-color 0.2s, color 0.2s' }}
+                      <motion.span key={skill} whileHover={{ borderColor: 'rgba(var(--rgb-c8a96e), 0.3)', color: 'var(--c-c8a96e)' }}
+                        style={{ fontSize: 11, color: 'var(--c-585450)', border: '1px solid rgba(var(--rgb-ffffff), calc(0.07 * var(--ink-a)))', borderRadius: 4, padding: '4px 11px', cursor: 'default', transition: 'border-color 0.2s, color 0.2s' }}
                       >{skill}</motion.span>
                     ))}
                   </div>
@@ -1537,7 +1182,7 @@ function SlideExperience() {
               {/* Module grid (only for Motadata entry) */}
               {entry.current && (
                 <div style={{ flexShrink: 0 }}>
-                  <p style={{ fontSize: 9, color: '#252320', letterSpacing: '0.14em', textTransform: 'uppercase', marginBottom: 8 }}>Modules Contributed To</p>
+                  <p style={{ fontSize: 9, color: 'var(--t-252320)', letterSpacing: '0.14em', textTransform: 'uppercase', marginBottom: 8 }}>Modules Contributed To</p>
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: 5 }}>
                     {MODULES_GRID.map((m, i) => (
                       <motion.div key={m.name}
@@ -1545,8 +1190,8 @@ function SlideExperience() {
                         transition={{ duration: 0.3, delay: 0.4 + i * 0.04 }}
                         whileHover={{ scale: 1.06, borderColor: `${m.color}55` }}
                         style={{
-                          fontSize: 10, color: '#484541',
-                          border: '1px solid rgba(255,255,255,0.07)',
+                          fontSize: 10, color: 'var(--c-484541)',
+                          border: '1px solid rgba(var(--rgb-ffffff), calc(0.07 * var(--ink-a)))',
                           borderRadius: 3, padding: '3px 9px',
                           borderLeft: `2px solid ${m.color}44`,
                           cursor: 'default', transition: 'border-color 0.2s',
@@ -1569,7 +1214,7 @@ function SlideExperience() {
 // ─────────────────────────────────────────────────────────────
 
 const CONTACT_CARDS = [
-  { label: 'Email', value: 'kishanspatel@gmail.com', href: 'mailto:kishanspatel@gmail.com', color: '#c8a96e', icon: '✉' },
+  { label: 'Email', value: 'kishanspatel@gmail.com', href: 'mailto:kishanspatel@gmail.com', color: 'var(--c-c8a96e)', icon: '✉' },
   { label: 'Behance', value: 'behance.net/kishanspatel', href: 'https://www.behance.net/kishanspatel', color: '#0057ff', icon: 'Be' },
   { label: 'LinkedIn', value: 'kishanspatel49', href: 'https://www.linkedin.com/in/kishanspatel49/', color: '#0a66c2', icon: 'in' },
   { label: 'Dribbble', value: 'dribbble.com/kishanspatel', href: 'https://dribbble.com/kishanspatel', color: '#ea4c89', icon: '◎' },
@@ -1589,9 +1234,7 @@ function SlideContact() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    try {
-      await fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(form) })
-    } catch { /* show success anyway */ }
+    try { sendViaEmail(form) } catch { /* show success anyway */ }
     setSent(true)
   }
 
@@ -1600,15 +1243,15 @@ function SlideContact() {
       {/* Animated orbital background — centered on right panel */}
       <div aria-hidden="true" style={{ position: 'absolute', right: '18%', top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none', zIndex: 0 }}>
         <div style={{ position: 'relative', width: 0, height: 0 }}>
-          <ConcentricRings radii={[90, 140, 195, 250, 310]} color="rgba(200,169,110,0.10)" />
-          <OrbDot radius={90} speed={10} color="#c8a96e" dotSize={5} />
-          <OrbDot radius={140} speed={16} color="#7eb8e8" dotSize={3.5} delay={3} reverse />
-          <OrbDot radius={195} speed={24} color="#c8a96e" dotSize={3} delay={6} />
-          <OrbDot radius={250} speed={34} color="#e87eb8" dotSize={2.5} delay={10} reverse />
-          <SpinArc size={180} speed={22} color="rgba(200,169,110,0.18)" thick={1} />
-          <SpinArc size={280} speed={36} color="rgba(126,184,232,0.1)" thick={1} reverse />
+          <ConcentricRings radii={[90, 140, 195, 250, 310]} color="rgba(var(--rgb-c8a96e), 0.10)" />
+          <OrbDot radius={90} speed={10} color="var(--c-c8a96e)" dotSize={5} />
+          <OrbDot radius={140} speed={16} color="var(--c-7eb8e8)" dotSize={3.5} delay={3} reverse />
+          <OrbDot radius={195} speed={24} color="var(--c-c8a96e)" dotSize={3} delay={6} />
+          <OrbDot radius={250} speed={34} color="var(--c-e87eb8)" dotSize={2.5} delay={10} reverse />
+          <SpinArc size={180} speed={22} color="rgba(var(--rgb-c8a96e), 0.18)" thick={1} />
+          <SpinArc size={280} speed={36} color="rgba(var(--rgb-7eb8e8), 0.1)" thick={1} reverse />
           {/* Center mark */}
-          <div style={{ position: 'absolute', width: 6, height: 6, borderRadius: '50%', background: 'rgba(200,169,110,0.35)', top: -3, left: -3 }} />
+          <div style={{ position: 'absolute', width: 6, height: 6, borderRadius: '50%', background: 'rgba(var(--rgb-c8a96e), 0.35)', top: -3, left: -3 }} />
         </div>
       </div>
 
@@ -1624,14 +1267,14 @@ function SlideContact() {
             initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.2 }}
           >
-            <p style={{ fontSize: 9, color: '#2a2520', letterSpacing: '0.16em', textTransform: 'uppercase', marginBottom: 10 }}>Primary Contact</p>
+            <p style={{ fontSize: 9, color: 'var(--t-2a2520)', letterSpacing: '0.16em', textTransform: 'uppercase', marginBottom: 10 }}>Primary Contact</p>
             <motion.button
               onClick={copyEmail}
-              whileHover={{ borderColor: 'rgba(200,169,110,0.4)', background: 'rgba(200,169,110,0.06)' }}
+              whileHover={{ borderColor: 'rgba(var(--rgb-c8a96e), 0.4)', background: 'rgba(var(--rgb-c8a96e), 0.06)' }}
               whileTap={{ scale: 0.98 }}
               style={{
                 width: '100%', textAlign: 'left', padding: '16px 18px',
-                background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.08)',
+                background: 'rgba(var(--rgb-ffffff), calc(0.02 * var(--ink-a)))', border: '1px solid rgba(var(--rgb-ffffff), calc(0.08 * var(--ink-a)))',
                 borderRadius: 8, cursor: 'pointer', position: 'relative', overflow: 'hidden',
                 transition: 'border-color 0.2s, background 0.2s',
               }}
@@ -1639,8 +1282,8 @@ function SlideContact() {
               <Bracket pos="tl" size={12} /><Bracket pos="br" size={12} />
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
                 <div>
-                  <p style={{ fontSize: 'clamp(12px, 1.1vw, 15px)', color: '#c8a96e', letterSpacing: '0.02em', lineHeight: 1.3, fontWeight: 600 }}>kishanspatel</p>
-                  <p style={{ fontSize: 'clamp(12px, 1.1vw, 15px)', color: '#c8a96e', letterSpacing: '0.02em', lineHeight: 1.3, fontWeight: 600 }}>@gmail.com</p>
+                  <p style={{ fontSize: 'clamp(12px, 1.1vw, 15px)', color: 'var(--c-c8a96e)', letterSpacing: '0.02em', lineHeight: 1.3, fontWeight: 600 }}>kishanspatel</p>
+                  <p style={{ fontSize: 'clamp(12px, 1.1vw, 15px)', color: 'var(--c-c8a96e)', letterSpacing: '0.02em', lineHeight: 1.3, fontWeight: 600 }}>@gmail.com</p>
                 </div>
                 <AnimatePresence mode="wait">
                   {copied ? (
@@ -1648,7 +1291,7 @@ function SlideContact() {
                       style={{ fontSize: 10, color: '#4ade80', letterSpacing: '0.08em', marginTop: 2, flexShrink: 0 }}>✓ Copied!</motion.span>
                   ) : (
                     <motion.span key="copy" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-                      style={{ fontSize: 9, color: '#2e2e2e', letterSpacing: '0.1em', textTransform: 'uppercase', marginTop: 2, flexShrink: 0 }}>Click to copy</motion.span>
+                      style={{ fontSize: 9, color: 'var(--t-2e2e2e)', letterSpacing: '0.1em', textTransform: 'uppercase', marginTop: 2, flexShrink: 0 }}>Click to copy</motion.span>
                   )}
                 </AnimatePresence>
               </div>
@@ -1657,7 +1300,7 @@ function SlideContact() {
 
           {/* Social link cards */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: 7 }}>
-            <p style={{ fontSize: 9, color: '#2a2520', letterSpacing: '0.16em', textTransform: 'uppercase', marginBottom: 4 }}>Find Me Online</p>
+            <p style={{ fontSize: 9, color: 'var(--t-2a2520)', letterSpacing: '0.16em', textTransform: 'uppercase', marginBottom: 4 }}>Find Me Online</p>
             {CONTACT_CARDS.slice(1).map((link, i) => (
               <motion.a
                 key={link.label}
@@ -1669,18 +1312,18 @@ function SlideContact() {
                 style={{
                   textDecoration: 'none', display: 'flex', alignItems: 'center', gap: 12,
                   padding: '11px 14px', borderRadius: 7,
-                  background: 'rgba(255,255,255,0.02)',
-                  border: `1px solid rgba(255,255,255,0.07)`,
+                  background: 'rgba(var(--rgb-ffffff), calc(0.02 * var(--ink-a)))',
+                  border: `1px solid rgba(var(--rgb-ffffff), calc(0.07 * var(--ink-a)))`,
                   borderLeft: `2px solid ${link.color}40`,
                   transition: 'border-color 0.2s, transform 0.2s',
                 }}
               >
                 <span style={{ width: 28, height: 28, borderRadius: 5, background: `${link.color}15`, border: `1px solid ${link.color}22`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 11, fontWeight: 700, color: link.color, flexShrink: 0, fontFamily: 'system-ui' }}>{link.icon}</span>
                 <div style={{ minWidth: 0 }}>
-                  <p style={{ fontSize: 10, color: '#686460', letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: 1 }}>{link.label}</p>
-                  <p style={{ fontSize: 11, color: '#3a3530', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{link.value}</p>
+                  <p style={{ fontSize: 10, color: 'var(--c-686460)', letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: 1 }}>{link.label}</p>
+                  <p style={{ fontSize: 11, color: 'var(--c-3a3530)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{link.value}</p>
                 </div>
-                <span style={{ fontSize: 11, color: '#2a2520', marginLeft: 'auto', flexShrink: 0 }}>↗</span>
+                <span style={{ fontSize: 11, color: 'var(--t-2a2520)', marginLeft: 'auto', flexShrink: 0 }}>↗</span>
               </motion.a>
             ))}
           </div>
@@ -1691,16 +1334,16 @@ function SlideContact() {
             transition={{ duration: 0.45, delay: 0.75 }}
             style={{ display: 'flex', gap: 8 }}
           >
-            <div style={{ flex: 1, padding: '11px 13px', background: 'rgba(74,222,128,0.05)', border: '1px solid rgba(74,222,128,0.14)', borderRadius: 7, display: 'flex', alignItems: 'center', gap: 8 }}>
+            <div style={{ flex: 1, padding: '11px 13px', background: 'rgba(var(--rgb-4ade80), 0.05)', border: '1px solid rgba(var(--rgb-4ade80), 0.14)', borderRadius: 7, display: 'flex', alignItems: 'center', gap: 8 }}>
               <span className="live-dot" />
               <div>
                 <p style={{ fontSize: 11, color: '#4ade80', fontWeight: 600 }}>Open to work</p>
-                <p style={{ fontSize: 9, color: '#2a2520', marginTop: 1 }}>Freelance & full-time</p>
+                <p style={{ fontSize: 9, color: 'var(--t-2a2520)', marginTop: 1 }}>Freelance & full-time</p>
               </div>
             </div>
-            <div style={{ padding: '11px 13px', background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.07)', borderRadius: 7, display: 'flex', flexDirection: 'column', gap: 2, justifyContent: 'center' }}>
-              <p style={{ fontSize: 9, color: '#2e2e2e', letterSpacing: '0.1em', textTransform: 'uppercase' }}>Location</p>
-              <p style={{ fontSize: 10, color: '#585450', whiteSpace: 'nowrap' }}>Ahmedabad · IST</p>
+            <div style={{ padding: '11px 13px', background: 'rgba(var(--rgb-ffffff), calc(0.02 * var(--ink-a)))', border: '1px solid rgba(var(--rgb-ffffff), calc(0.07 * var(--ink-a)))', borderRadius: 7, display: 'flex', flexDirection: 'column', gap: 2, justifyContent: 'center' }}>
+              <p style={{ fontSize: 9, color: 'var(--t-2e2e2e)', letterSpacing: '0.1em', textTransform: 'uppercase' }}>Location</p>
+              <p style={{ fontSize: 10, color: 'var(--c-585450)', whiteSpace: 'nowrap' }}>Ahmedabad · IST</p>
             </div>
           </motion.div>
 
@@ -1708,9 +1351,9 @@ function SlideContact() {
           <motion.div
             initial={{ opacity: 0 }} animate={{ opacity: 1 }}
             transition={{ duration: 0.5, delay: 0.9 }}
-            style={{ borderLeft: '2px solid rgba(200,169,110,0.2)', paddingLeft: 12 }}
+            style={{ borderLeft: '2px solid rgba(var(--rgb-c8a96e), 0.2)', paddingLeft: 12 }}
           >
-            <p style={{ fontSize: 'clamp(11px, 0.9vw, 13px)', color: '#3a3530', lineHeight: 1.75, fontStyle: 'italic' }}>
+            <p style={{ fontSize: 'clamp(11px, 0.9vw, 13px)', color: 'var(--c-3a3530)', lineHeight: 1.75, fontStyle: 'italic' }}>
               &ldquo;I design for the people who will use it — not the spec sheet.&rdquo;
             </p>
           </motion.div>
@@ -1725,15 +1368,15 @@ function SlideContact() {
               style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', flexDirection: 'column', gap: 16, textAlign: 'center', position: 'relative' }}
             >
               <div style={{ position: 'relative', width: 0, height: 0 }}>
-                <ConcentricRings radii={[30, 55, 80]} color="rgba(200,169,110,0.15)" />
-                <OrbDot radius={30} speed={4} color="#c8a96e" dotSize={4} />
+                <ConcentricRings radii={[30, 55, 80]} color="rgba(var(--rgb-c8a96e), 0.15)" />
+                <OrbDot radius={30} speed={4} color="var(--c-c8a96e)" dotSize={4} />
               </div>
               <motion.div
                 animate={{ scale: [1, 1.15, 1] }} transition={{ duration: 0.55, ease: 'easeOut' }}
-                style={{ fontSize: 44, color: '#c8a96e', marginTop: 20, lineHeight: 1 }}
+                style={{ fontSize: 44, color: 'var(--c-c8a96e)', marginTop: 20, lineHeight: 1 }}
               >✓</motion.div>
-              <p style={{ fontSize: 28, fontFamily: 'var(--font-display)', color: '#c8a96e', letterSpacing: '0.1em' }}>SENT.</p>
-              <p style={{ fontSize: 14, color: '#686460', lineHeight: 1.7, maxWidth: 320 }}>Thanks for reaching out. I respond within 24 hours.</p>
+              <p style={{ fontSize: 28, fontFamily: 'var(--font-display)', color: 'var(--c-c8a96e)', letterSpacing: '0.1em' }}>SENT.</p>
+              <p style={{ fontSize: 14, color: 'var(--c-686460)', lineHeight: 1.7, maxWidth: 320 }}>Thanks for reaching out. I respond within 24 hours.</p>
             </motion.div>
           ) : (
             <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 13, flex: 1, position: 'relative' }}>
@@ -1743,16 +1386,16 @@ function SlideContact() {
               <motion.div
                 initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.4, delay: 0.3 }}
-                style={{ padding: '10px 14px', background: 'rgba(200,169,110,0.04)', border: '1px solid rgba(200,169,110,0.1)', borderRadius: 5, marginBottom: 4 }}
+                style={{ padding: '10px 14px', background: 'rgba(var(--rgb-c8a96e), 0.04)', border: '1px solid rgba(var(--rgb-c8a96e), 0.1)', borderRadius: 5, marginBottom: 4 }}
               >
-                <p style={{ fontSize: 10, color: '#585450', lineHeight: 1.7 }}>
-                  Open to <span style={{ color: '#c8a96e' }}>freelance projects</span>, <span style={{ color: '#c8a96e' }}>product design roles</span>, and interesting design conversations. Usually responds within 24 hours.
+                <p style={{ fontSize: 10, color: 'var(--c-585450)', lineHeight: 1.7 }}>
+                  Open to <span style={{ color: 'var(--c-c8a96e)' }}>freelance projects</span>, <span style={{ color: 'var(--c-c8a96e)' }}>product design roles</span>, and interesting design conversations. Usually responds within 24 hours.
                 </p>
               </motion.div>
 
               {(['name', 'email'] as const).map((key, i) => (
                 <motion.div key={key} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: 0.38 + i * 0.1 }}>
-                  <label style={{ fontSize: 9, color: '#2e2e2e', letterSpacing: '0.14em', textTransform: 'uppercase', display: 'block', marginBottom: 6 }}>
+                  <label style={{ fontSize: 9, color: 'var(--t-2e2e2e)', letterSpacing: '0.14em', textTransform: 'uppercase', display: 'block', marginBottom: 6 }}>
                     {key === 'name' ? 'Name' : 'Email'}
                   </label>
                   <input
@@ -1761,31 +1404,31 @@ function SlideContact() {
                     value={form[key]}
                     onChange={e => setForm(p => ({ ...p, [key]: e.target.value }))}
                     required
-                    style={{ width: '100%', background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: 7, padding: '12px 15px', fontSize: 13, color: '#e8e2d8', outline: 'none', fontFamily: 'inherit', boxSizing: 'border-box' }}
-                    onFocus={e => { e.currentTarget.style.borderColor = 'rgba(200,169,110,0.42)'; e.currentTarget.style.background = 'rgba(200,169,110,0.03)' }}
-                    onBlur={e => { e.currentTarget.style.borderColor = 'rgba(255,255,255,0.08)'; e.currentTarget.style.background = 'rgba(255,255,255,0.03)' }}
+                    style={{ width: '100%', background: 'rgba(var(--rgb-ffffff), calc(0.03 * var(--ink-a)))', border: '1px solid rgba(var(--rgb-ffffff), calc(0.08 * var(--ink-a)))', borderRadius: 7, padding: '12px 15px', fontSize: 13, color: 'var(--c-e8e2d8)', outline: 'none', fontFamily: 'inherit', boxSizing: 'border-box' }}
+                    onFocus={e => { e.currentTarget.style.borderColor = 'rgba(var(--rgb-c8a96e), 0.42)'; e.currentTarget.style.background = 'rgba(var(--rgb-c8a96e), 0.03)' }}
+                    onBlur={e => { e.currentTarget.style.borderColor = 'rgba(var(--rgb-ffffff), calc(0.08 * var(--ink-a)))'; e.currentTarget.style.background = 'rgba(var(--rgb-ffffff), calc(0.03 * var(--ink-a)))' }}
                   />
                 </motion.div>
               ))}
 
               <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: 0.58 }} style={{ flex: 1, display: 'flex', flexDirection: 'column', minHeight: 0 }}>
-                <label style={{ fontSize: 9, color: '#2e2e2e', letterSpacing: '0.14em', textTransform: 'uppercase', display: 'block', marginBottom: 6 }}>Message</label>
+                <label style={{ fontSize: 9, color: 'var(--t-2e2e2e)', letterSpacing: '0.14em', textTransform: 'uppercase', display: 'block', marginBottom: 6 }}>Message</label>
                 <textarea
                   placeholder="Tell me about your project, opportunity, or just say hi."
                   value={form.message}
                   onChange={e => setForm(p => ({ ...p, message: e.target.value }))}
                   required
-                  style={{ flex: 1, background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: 7, padding: '12px 15px', fontSize: 13, color: '#e8e2d8', outline: 'none', resize: 'none', fontFamily: 'inherit', minHeight: 90, boxSizing: 'border-box' }}
-                  onFocus={e => { e.currentTarget.style.borderColor = 'rgba(200,169,110,0.42)'; e.currentTarget.style.background = 'rgba(200,169,110,0.03)' }}
-                  onBlur={e => { e.currentTarget.style.borderColor = 'rgba(255,255,255,0.08)'; e.currentTarget.style.background = 'rgba(255,255,255,0.03)' }}
+                  style={{ flex: 1, background: 'rgba(var(--rgb-ffffff), calc(0.03 * var(--ink-a)))', border: '1px solid rgba(var(--rgb-ffffff), calc(0.08 * var(--ink-a)))', borderRadius: 7, padding: '12px 15px', fontSize: 13, color: 'var(--c-e8e2d8)', outline: 'none', resize: 'none', fontFamily: 'inherit', minHeight: 90, boxSizing: 'border-box' }}
+                  onFocus={e => { e.currentTarget.style.borderColor = 'rgba(var(--rgb-c8a96e), 0.42)'; e.currentTarget.style.background = 'rgba(var(--rgb-c8a96e), 0.03)' }}
+                  onBlur={e => { e.currentTarget.style.borderColor = 'rgba(var(--rgb-ffffff), calc(0.08 * var(--ink-a)))'; e.currentTarget.style.background = 'rgba(var(--rgb-ffffff), calc(0.03 * var(--ink-a)))' }}
                 />
               </motion.div>
 
               <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: 0.68 }}>
                 <motion.button
                   type="submit"
-                  whileHover={{ scale: 1.025, backgroundColor: '#d4b878' }} whileTap={{ scale: 0.97 }}
-                  style={{ width: '100%', fontSize: 12, fontWeight: 700, color: '#080808', background: '#c8a96e', border: 'none', borderRadius: 7, padding: '14px', cursor: 'pointer', letterSpacing: '0.12em', textTransform: 'uppercase', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8 }}
+                  whileHover={{ scale: 1.025, backgroundColor: 'var(--c-d4b878)' }} whileTap={{ scale: 0.97 }}
+                  style={{ width: '100%', fontSize: 12, fontWeight: 700, color: 'var(--t-080808)', background: 'var(--c-c8a96e)', border: 'none', borderRadius: 7, padding: '14px', cursor: 'pointer', letterSpacing: '0.12em', textTransform: 'uppercase', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8 }}
                 >
                   <span>Send Message</span>
                   <motion.span animate={{ x: [0, 4, 0] }} transition={{ duration: 1.2, repeat: Infinity, ease: 'easeInOut' }}>→</motion.span>
@@ -1867,7 +1510,7 @@ export default function PresentationSlides({ currentIndex: externalIndex, onGoTo
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.38 }}
-      style={{ position: 'fixed', inset: 0, zIndex: 40, background: '#080808', overflow: 'hidden' }}
+      style={{ position: 'fixed', inset: 0, zIndex: 40, background: 'var(--c-080808)', overflow: 'hidden' }}
     >
       <div aria-hidden="true" className="slide-grain" />
 
@@ -1892,16 +1535,16 @@ export default function PresentationSlides({ currentIndex: externalIndex, onGoTo
         initial={{ opacity: 0, x: -16 }}
         animate={{ opacity: 1, x: 0 }}
         transition={{ duration: 0.3 }}
-        whileHover={{ backgroundColor: 'rgba(0,0,0,0.55)' }}
+        whileHover={{ backgroundColor: 'rgba(var(--rgb-080808), 0.55)' }}
         whileTap={{ scale: 0.95 }}
         style={{
           position: 'absolute', left: 0, top: '50%', transform: 'translateY(-50%)',
-          height: 130, width: 60, background: 'rgba(0,0,0,0.22)', border: 'none', cursor: 'pointer',
+          height: 130, width: 60, background: 'rgba(var(--rgb-080808), 0.22)', border: 'none', cursor: 'pointer',
           display: 'flex', alignItems: 'center', justifyContent: 'center',
           borderRadius: '0 8px 8px 0', zIndex: 10,
         }}
       >
-        <motion.span whileHover={{ x: -2 }} style={{ fontSize: 32, color: 'rgba(242,237,230,0.38)', fontFamily: 'var(--font-display)', lineHeight: 1 }}>‹</motion.span>
+        <motion.span whileHover={{ x: -2 }} style={{ fontSize: 32, color: 'rgba(var(--rgb-f2ede6), 0.38)', fontFamily: 'var(--font-display)', lineHeight: 1 }}>‹</motion.span>
       </motion.button>
 
       {/* Right arrow */}
@@ -1911,16 +1554,16 @@ export default function PresentationSlides({ currentIndex: externalIndex, onGoTo
         initial={{ opacity: 0, x: 16 }}
         animate={{ opacity: 1, x: 0 }}
         transition={{ duration: 0.3 }}
-        whileHover={{ backgroundColor: 'rgba(0,0,0,0.55)' }}
+        whileHover={{ backgroundColor: 'rgba(var(--rgb-080808), 0.55)' }}
         whileTap={{ scale: 0.95 }}
         style={{
           position: 'absolute', right: 0, top: '50%', transform: 'translateY(-50%)',
-          height: 130, width: 60, background: 'rgba(0,0,0,0.22)', border: 'none', cursor: 'pointer',
+          height: 130, width: 60, background: 'rgba(var(--rgb-080808), 0.22)', border: 'none', cursor: 'pointer',
           display: 'flex', alignItems: 'center', justifyContent: 'center',
           borderRadius: '8px 0 0 8px', zIndex: 10,
         }}
       >
-        <motion.span whileHover={{ x: 2 }} style={{ fontSize: 32, color: 'rgba(242,237,230,0.38)', fontFamily: 'var(--font-display)', lineHeight: 1 }}>›</motion.span>
+        <motion.span whileHover={{ x: 2 }} style={{ fontSize: 32, color: 'rgba(var(--rgb-f2ede6), 0.38)', fontFamily: 'var(--font-display)', lineHeight: 1 }}>›</motion.span>
       </motion.button>
 
       {/* Top bar */}
@@ -1930,25 +1573,29 @@ export default function PresentationSlides({ currentIndex: externalIndex, onGoTo
         style={{
           position: 'absolute', top: 0, left: 0, right: 0, zIndex: 20,
           padding: '18px 80px', display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-          background: 'linear-gradient(to bottom, rgba(0,0,0,0.52), transparent)',
+          background: 'linear-gradient(to bottom, rgba(var(--rgb-080808), 0.52), transparent)',
           pointerEvents: 'none',
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-          <span style={{ fontSize: 10, color: '#c8a96e', letterSpacing: '0.2em', fontWeight: 700, textTransform: 'uppercase' }}>{frame?.number}</span>
-          <span style={{ width: 1, height: 10, background: 'rgba(255,255,255,0.12)' }} />
-          <span style={{ fontSize: 12, color: 'rgba(255,255,255,0.35)', letterSpacing: '0.1em', textTransform: 'uppercase' }}>{frame?.label}</span>
+          <span style={{ fontSize: 10, color: 'var(--c-c8a96e)', letterSpacing: '0.2em', fontWeight: 700, textTransform: 'uppercase' }}>{frame?.number}</span>
+          <span style={{ width: 1, height: 10, background: 'rgba(var(--rgb-ffffff), calc(0.12 * var(--ink-a)))' }} />
+          <span style={{ fontSize: 12, color: 'rgba(var(--rgb-ffffff), calc(0.35 * var(--ink-a)))', letterSpacing: '0.1em', textTransform: 'uppercase' }}>{frame?.label}</span>
         </div>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 10, pointerEvents: 'all' }}>
+        <SkinToggle />
+        <ThemeToggle size={28} />
         <motion.button
           style={{
-            fontSize: 11, color: 'rgba(255,255,255,0.3)', background: 'rgba(255,255,255,0.05)',
-            border: '1px solid rgba(255,255,255,0.08)', borderRadius: 4, padding: '5px 14px',
+            fontSize: 11, color: 'rgba(var(--rgb-ffffff), calc(0.3 * var(--ink-a)))', background: 'rgba(var(--rgb-ffffff), calc(0.05 * var(--ink-a)))',
+            border: '1px solid rgba(var(--rgb-ffffff), calc(0.08 * var(--ink-a)))', borderRadius: 4, padding: '5px 14px',
             cursor: 'pointer', letterSpacing: '0.08em', textTransform: 'uppercase', pointerEvents: 'all',
           }}
-          whileHover={{ color: 'rgba(255,255,255,0.7)', borderColor: 'rgba(255,255,255,0.2)' }}
+          whileHover={{ color: 'rgba(var(--rgb-ffffff), calc(0.7 * var(--ink-a)))', borderColor: 'rgba(var(--rgb-ffffff), calc(0.2 * var(--ink-a)))' }}
           whileTap={{ scale: 0.95 }}
           onClick={onExit}
         >Exit · Esc</motion.button>
+        </div>
       </motion.div>
 
       {/* Bottom dots */}
@@ -1969,7 +1616,7 @@ export default function PresentationSlides({ currentIndex: externalIndex, onGoTo
               animate={{
                 width: i === idx ? 28 : 6,
                 opacity: i === idx ? 1 : 0.22,
-                backgroundColor: i === idx ? '#c8a96e' : 'rgba(255,255,255,0.55)',
+                backgroundColor: i === idx ? 'var(--c-c8a96e)' : 'rgba(var(--rgb-ffffff), calc(0.55 * var(--ink-a)))',
               }}
               transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
               style={{ height: 6, borderRadius: 3, border: 'none', cursor: 'pointer', padding: 0 }}
@@ -1977,9 +1624,9 @@ export default function PresentationSlides({ currentIndex: externalIndex, onGoTo
           ))}
         </div>
         <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
-          <kbd style={{ fontSize: 9, color: 'rgba(255,255,255,0.18)', background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.07)', borderRadius: 3, padding: '1px 6px' }}>←</kbd>
-          <kbd style={{ fontSize: 9, color: 'rgba(255,255,255,0.18)', background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.07)', borderRadius: 3, padding: '1px 6px' }}>→</kbd>
-          <span style={{ fontSize: 9, color: 'rgba(255,255,255,0.12)', letterSpacing: '0.06em' }}>navigate</span>
+          <kbd style={{ fontSize: 9, color: 'rgba(var(--rgb-ffffff), calc(0.18 * var(--ink-a)))', background: 'rgba(var(--rgb-ffffff), calc(0.04 * var(--ink-a)))', border: '1px solid rgba(var(--rgb-ffffff), calc(0.07 * var(--ink-a)))', borderRadius: 3, padding: '1px 6px' }}>←</kbd>
+          <kbd style={{ fontSize: 9, color: 'rgba(var(--rgb-ffffff), calc(0.18 * var(--ink-a)))', background: 'rgba(var(--rgb-ffffff), calc(0.04 * var(--ink-a)))', border: '1px solid rgba(var(--rgb-ffffff), calc(0.07 * var(--ink-a)))', borderRadius: 3, padding: '1px 6px' }}>→</kbd>
+          <span style={{ fontSize: 9, color: 'rgba(var(--rgb-ffffff), calc(0.12 * var(--ink-a)))', letterSpacing: '0.06em' }}>navigate</span>
         </div>
       </motion.div>
     </motion.div>

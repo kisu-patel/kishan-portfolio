@@ -1,4 +1,4 @@
-in my collage last semester i deside the i will go to the uiux design 
+](image.png)in my collage last semester i deside the i will go to the uiux design 
 but i don't undrstand where to start so first i learning the adobe photoshop ,& illustartion, 
 the both tools was learning in my MSC(ca& it) 5 year intergration coures at gujarati univericity from k s school of business management in my course i learnig html,java,php, c language , but i con't understand thoses language so i deside the go to ui/ux design side so i learning Adobe photoshop & illustartion >then i self lesarning Adobe xd, figma, from youtube.
 finely i statrt the intership for ui designer at ahmedabad from (21/02/2022_20/04/2022) i complate the 2.5 month intership ,(but i don't show this intership)

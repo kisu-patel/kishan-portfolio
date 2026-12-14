@@ -109,6 +109,16 @@ export function useCanvas(viewportRef: React.RefObject<HTMLDivElement | null>) {
     if (!vp) return
     const onWheel = (e: WheelEvent) => {
       if (lockedRef.current) return
+      // Opt-in inner scrolling: an element marked [data-canvas-scroll] scrolls natively
+      // while it still has room in the wheel's direction; otherwise the canvas pans.
+      if (!e.ctrlKey && !e.metaKey && Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+        const box = (e.target as Element | null)?.closest?.('[data-canvas-scroll]') as HTMLElement | null
+        if (box) {
+          const canDown = box.scrollTop + box.clientHeight < box.scrollHeight - 1
+          const canUp = box.scrollTop > 0
+          if ((e.deltaY > 0 && canDown) || (e.deltaY < 0 && canUp)) return
+        }
+      }
       e.preventDefault()
       if (e.ctrlKey || e.metaKey) {
         zoomAt(e.deltaY, e.clientX, e.clientY)

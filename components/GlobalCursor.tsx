@@ -75,7 +75,7 @@ export default function GlobalCursor() {
             onAnimationComplete={() => setRipples(p => p.filter(x => x.id !== r.id))}
             style={{
               position: 'fixed', left: r.x, top: r.y,
-              borderRadius: '50%', border: '1px solid rgba(200,169,110,0.6)',
+              borderRadius: '50%', border: '1px solid rgba(var(--rgb-c8a96e), 0.6)',
               pointerEvents: 'none', zIndex: 9995,
               translateX: '-50%', translateY: '-50%',
             }}
@@ -90,14 +90,14 @@ export default function GlobalCursor() {
           left: rx, top: ry,
           translateX: '-50%', translateY: '-50%',
           borderRadius: '50%',
-          border: '1.5px solid rgba(200,169,110,0.46)',
+          border: '1.5px solid rgba(var(--rgb-c8a96e), 0.46)',
           pointerEvents: 'none', zIndex: 9996,
         }}
         animate={{
           width: grabbing ? 52 : hovering ? 46 : 30,
           height: grabbing ? 52 : hovering ? 46 : 30,
           opacity: grabbing ? 0.65 : hovering ? 0.9 : 0.52,
-          borderColor: grabbing ? 'rgba(200,169,110,0.28)' : hovering ? 'rgba(200,169,110,0.75)' : 'rgba(200,169,110,0.42)',
+          borderColor: grabbing ? 'rgba(var(--rgb-c8a96e), 0.28)' : hovering ? 'rgba(var(--rgb-c8a96e), 0.75)' : 'rgba(var(--rgb-c8a96e), 0.42)',
           borderWidth: grabbing ? '1px' : '1.5px',
           scale: clicking && !grabbing ? 0.72 : 1,
         }}
@@ -118,14 +118,14 @@ export default function GlobalCursor() {
           left: dx, top: dy,
           translateX: '-50%', translateY: '-50%',
           width: 5, height: 5,
-          background: '#c8a96e',
+          background: 'var(--c-c8a96e)',
           borderRadius: '50%',
           pointerEvents: 'none', zIndex: 9997,
         }}
         animate={{
           scale: grabbing ? 2.4 : clicking ? 1.7 : hovering ? 0.35 : 1,
           opacity: grabbing ? 0.25 : hovering ? 0.55 : 1,
-          background: grabbing ? 'rgba(200,169,110,0.4)' : hovering ? '#d4b878' : '#c8a96e',
+          background: grabbing ? 'rgba(var(--rgb-c8a96e), 0.4)' : hovering ? 'var(--c-d4b878)' : 'var(--c-c8a96e)',
         }}
         transition={{ duration: 0.12 }}
       />

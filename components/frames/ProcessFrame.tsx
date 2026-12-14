@@ -14,10 +14,10 @@ export default function ProcessFrame() {
         style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', marginBottom: 20 }}
       >
         <div>
-          <p className="frame-number">04 / 06</p>
+          <p className="frame-number">04 / 07</p>
           <h2 className="frame-title" style={{ marginBottom: 0 }}>Process</h2>
         </div>
-        <p style={{ fontSize: 9, color: '#252320', letterSpacing: '0.14em', textTransform: 'uppercase', lineHeight: 1.9, textAlign: 'right' }}>
+        <p style={{ fontSize: 9, color: 'var(--t-252320)', letterSpacing: '0.14em', textTransform: 'uppercase', lineHeight: 1.9, textAlign: 'right' }}>
           5 STAGES<br />END-TO-END
         </p>
       </motion.div>
@@ -38,15 +38,15 @@ export default function ProcessFrame() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.25 + i * 0.09, ease: [0.16, 1, 0.3, 1] }}
               whileHover={{
-                borderColor: 'rgba(200,169,110,0.28)',
-                background: 'rgba(200,169,110,0.04)',
+                borderColor: 'rgba(var(--rgb-c8a96e), 0.28)',
+                background: 'rgba(var(--rgb-c8a96e), 0.04)',
                 y: -3,
                 transition: { duration: 0.2 },
               }}
               style={{
                 flex: 1,
-                background: 'rgba(255,255,255,0.018)',
-                border: '1px solid rgba(255,255,255,0.05)',
+                background: 'rgba(var(--rgb-ffffff), calc(0.018 * var(--ink-a)))',
+                border: '1px solid rgba(var(--rgb-ffffff), calc(0.05 * var(--ink-a)))',
                 borderRadius: 4,
                 padding: '18px 16px',
                 display: 'flex',
@@ -60,7 +60,7 @@ export default function ProcessFrame() {
               {/* Watermark */}
               <span style={{
                 position: 'absolute', bottom: -10, right: 8,
-                fontSize: 60, fontWeight: 800, color: '#131210',
+                fontSize: 60, fontWeight: 800, color: 'var(--t-131210)',
                 fontFamily: 'var(--font-display)', lineHeight: 1,
                 pointerEvents: 'none', userSelect: 'none',
                 fontVariantNumeric: 'tabular-nums',
@@ -69,23 +69,23 @@ export default function ProcessFrame() {
               </span>
 
               <div>
-                <p style={{ fontSize: 9, color: '#c8a96e', letterSpacing: '0.12em', textTransform: 'uppercase', marginBottom: 5 }}>
+                <p style={{ fontSize: 9, color: 'var(--c-c8a96e)', letterSpacing: '0.12em', textTransform: 'uppercase', marginBottom: 5 }}>
                   {step.focus}
                 </p>
-                <h3 style={{ fontSize: 13, fontWeight: 700, color: '#e8e2d8', lineHeight: 1.25, letterSpacing: '-0.01em' }}>
+                <h3 style={{ fontSize: 13, fontWeight: 700, color: 'var(--c-e8e2d8)', lineHeight: 1.25, letterSpacing: '-0.01em' }}>
                   {step.label}
                 </h3>
               </div>
 
-              <p style={{ fontSize: 11, color: '#686460', lineHeight: 1.65, flex: 1 }}>
+              <p style={{ fontSize: 11, color: 'var(--c-686460)', lineHeight: 1.65, flex: 1 }}>
                 {step.description}
               </p>
 
-              <div style={{ borderTop: '1px solid rgba(255,255,255,0.04)', paddingTop: 10 }}>
-                <p style={{ fontSize: 9, color: '#252320', letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: 4 }}>
+              <div style={{ borderTop: '1px solid rgba(var(--rgb-ffffff), calc(0.04 * var(--ink-a)))', paddingTop: 10 }}>
+                <p style={{ fontSize: 9, color: 'var(--t-252320)', letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: 4 }}>
                   OUTPUT
                 </p>
-                <p style={{ fontSize: 10, color: '#484541', lineHeight: 1.5 }}>
+                <p style={{ fontSize: 10, color: 'var(--c-484541)', lineHeight: 1.5 }}>
                   {step.output}
                 </p>
               </div>
@@ -99,7 +99,7 @@ export default function ProcessFrame() {
                 transition={{ duration: 0.3, delay: 0.4 + i * 0.09 }}
                 style={{
                   display: 'flex', alignItems: 'center',
-                  padding: '0 5px', color: '#1e1e1e',
+                  padding: '0 5px', color: 'var(--t-1e1e1e)',
                   fontSize: 14, flexShrink: 0,
                 }}
               >

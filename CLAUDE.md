@@ -21,14 +21,15 @@ The old static site (`index.html`, `styles.css`, `script.js`) remains in the rep
 ```bash
 npm run dev        # http://localhost:3000 (Turbopack)
 npm run build      # production build + type-check
-npm run start      # serve production build
 ```
+
+**Static export:** `next.config.mjs` sets `output: 'export'` + `trailingSlash: true`, so `npm run build` writes a static site to `out/` (there is no `next start` server and **no API routes**). `basePath` comes from `NEXT_PUBLIC_BASE_PATH` (`/kishan-portfolio` in the Pages workflow, empty locally). `next/link` adds it automatically; plain `<img src>` / `<a href>` to `public/` files must use `asset()` from `lib/site.ts`. Don't run `npm run build` while `npm run dev` is running: both use `.next/`, and the dev server breaks (fix: stop it, `rm -rf .next`, restart).
 
 `npm run build` (`next build`, which runs `tsc` across all routes) is the **only** automated correctness gate — there is **no test runner and no lint/ESLint setup** (`npm run lint` does not exist). Don't suggest it.
 
 **Config conventions:**
 - `@/*` is aliased to the project root in `tsconfig.json` — import via `@/components/...`, `@/lib/...`. `strict` mode is on; new code must be fully typed.
-- `next.config.mjs` sets `images: { unoptimized: true }` (no Next image optimization — relevant given the many large `public/work/**` images). There is no `output: 'export'`, so `/api/contact` and `generateStaticParams` rely on a Node server (`next start`).
+- `next.config.mjs` sets `images: { unoptimized: true }` (no Next image optimization — relevant given the many large `public/work/**` images). The site is a static export (see Commands).
 
 ## Critical architecture: THREE separate render paths
 
@@ -42,7 +43,9 @@ npm run start      # serve production build
 
 **Editing one path does NOT update the others.** When content changes (a stat, a project, contact info), update all three. The canonical facts (employer, dates, email, project copy) are duplicated across `components/frames/*`, `PresentationSlides.tsx`, `lib/mobileContent.ts`, and `app/resume/page.tsx` — a shared content layer would be a worthwhile future refactor.
 
-`PresentationSlides.tsx` holds its own data arrays at the top of the file: `SVCS`, `PROC_STEPS`, `SKILL_DOMAINS`, `TIMELINE_ENTRIES`, `CONTACT_CARDS`, `TOOL_ITEMS`, `METHOD_ITEMS`, `AI_TOOLS`, `MODULES_GRID` — **plus** `WORK_PROJECTS` (the 4 Work case studies, the largest content block), `PROC_LABELS`, `SPECS` and `TOOLS_LIST` (About slide), and the `ProjectMockup` CSS-mockup component. Each `Slide*` function reads from these; `SLIDE_MAP` at the bottom wires them to frame IDs. Note the deck is **hardcoded to 7 slides** — `SlideHeader` "NN / 07" strings and per-slide `BgNum` digits are literals, not derived from `FRAMES.length`, so adding/removing a slide means editing each by hand.
+`PresentationSlides.tsx` holds its own data arrays at the top of the file: `SVCS`, `PROC_STEPS`, `SKILL_DOMAINS`, `TIMELINE_ENTRIES`, `CONTACT_CARDS`, `TOOL_ITEMS`, `METHOD_ITEMS`, `AI_TOOLS`, `MODULES_GRID` — **plus** `SPECS` and `TOOLS_LIST` (About slide).
+
+**Exception — Work is shared, not duplicated:** the Work body (project list, process bars, `CaseStudyBlock` problem→solution + light/dark screenshot viewer, contributions, outcome, `ProjectMockup`) lives in [components/WorkShowcase.tsx](components/WorkShowcase.tsx) and is rendered by BOTH `SlideWork` and the canvas `WorkFrame`. All three paths (slide, canvas, mobile Work scene) read `PROJECTS` from `lib/content.ts` — the 4 projects `rum`, `dashboard` (AI Dashboards), `metric`, `elements`; screenshots in `public/work/rum/`, `public/work/dashboard-ai/` and `public/work/design-system/` (all sanitized: no Motadata/ObserveOps/Mira/customer names in the images). Edit Work content there, once. The showcase's scroll area carries `data-canvas-scroll`, which `useCanvas.ts`'s wheel handler honours (native inner scroll while it has room, otherwise the canvas pans). Each `Slide*` function reads from these; `SLIDE_MAP` at the bottom wires them to frame IDs. Note the deck is **hardcoded to 7 slides** — `SlideHeader` "NN / 07" strings and per-slide `BgNum` digits are literals, not derived from `FRAMES.length`, so adding/removing a slide means editing each by hand.
 
 ### State flow
 
@@ -50,6 +53,10 @@ npm run start      # serve production build
 - `canvasState` `{ tool, displayScale, selectedId }` flows **UP** from `useCanvas.ts` via `Canvas.onStateChange` (the canvas transform lives in DOM mutation, mirrored to React only for display).
 - `presentationMode` is owned by `page.tsx` and flows **DOWN** to `Canvas` (lock + navigate) and `BottomNav` (hides itself).
 - **Slide↔frame sync is by side-effect, not shared state**: advancing a slide calls `flyTo` on the locked, hidden canvas, which updates `selectedId`, which flows back up. The current frame index is derived **independently in both `page.tsx` and `Canvas.tsx`** — changing `FRAMES` ordering can desync them.
+
+## Blueprint layout (Nebula skin, desktop)
+
+When the skin is `nebula` on desktop, `page.tsx` renders **`components/blueprint/BlueprintSite.tsx`** instead of the canvas: one long-scroll "technical drawing sheet" (sticky mono nav with scroll-position section tracking + progress, fixed edge rulers A–G / 1–8, rotated sheet label, grid-paper background, oversized Archivo headlines with the accent square, outlined "UX" letters, clipped photo + "query" stat readout, scroll-driven horizontal Experience timeline (`Journey`: a tall wrapper with a sticky viewport; `useScroll` on the page's own scroll container — passed down via `ScrollRootCtx` — maps vertical scroll to the track's `x`, `STEP_VH` per stop; the big year / flag / counter follow the card nearest the fixed marker; ←/→ and node clicks scroll the page to that stop), Services/Process/Toolkit/Contact sheets, `← Canvas view` button that switches the skin back to Figma). It is effectively a **fourth render path**, but it reads `lib/content.ts` (like mobile) and embeds `WorkShowcase` for Work, so content edits there flow through; only its own headline copy ("Designing clarity for complex data.", "What I design", etc.) lives in the file. Colours are theme variables only. Mobile is unaffected (always `MobileApp`).
 
 ## UI chrome: live vs dead components
 
@@ -99,6 +106,15 @@ Decorative primitives (autonomous, not exported): `SpinArc`, `OrbDot`, `Concentr
 
 The actual building blocks for composing a new slide also live here: `SlideHeader` (top label + "NN / 07"), `BgNum` (giant background slide number), the `SP` padding const, `SplitText`, `AnimCount` (animated counter), `TiltPhoto` (3D tilt), `Particles`, and the `useMouseSpring` parallax hook.
 
+## Light / dark theme
+
+The whole site (canvas, presentation, mobile) has a **dark (default) and light theme**, toggled by `ThemeToggle` (sun/moon) in `BottomNav`, the presentation top bar, and the mobile bottom nav.
+- **Every colour is a CSS variable.** Inline styles use `var(--c-686460)` / `rgba(var(--rgb-ffffff), 0.05)` instead of literals. The palette lives in **`app/theme.css`, which is GENERATED** by `scripts/themeify.py`: `:root` = original dark value, `[data-theme='light']` = derived light value. Near-black shades used as *text* (`color:`) get a separate `--t-*` variable so faint labels become readable grey in light mode instead of the paper colour; white hairlines scale their alpha by `--ink-a` (1 dark / 1.8 light). Light-only surface tweaks (frame shadows, nav shadow) are in `LIGHT_EXTRAS` in the script.
+- **Adding a colour:** write a plain hex / `rgba()` literal, then run `python3 scripts/themeify.py` — it converts new literals and rebuilds `theme.css` (re-runnable; tune the light mapping in `light_of()`). Deliberately left as literals: brand/tool logo colours, screenshot-frame backgrounds, `rgba(0,0,0,…)` shadows, and `accentColor:` data values (code appends hex alpha to them, e.g. `` `${svc.accentColor}38` ``). For a *themed* dark overlay use `rgba(var(--rgb-080808), a)`, not `rgba(0,0,0,a)`.
+- **Mechanics:** `hooks/useTheme.ts` flips `<html data-theme>`, persists to `localStorage.theme`, and syncs callers via a `themechange` event; `THEME_BOOT_SCRIPT` (inlined in `app/layout.tsx` `<head>`) applies the saved / OS-preferred theme before first paint. The Work showcase screenshots follow the site theme by default (its own Dark/Light switch still works).
+- **Skins (Figma / Nebula / Washi):** independent of light/dark, `SkinToggle` (pill next to every `ThemeToggle`, cycles the three) sets `<html data-skin>` via `useSkin()` / `SKINS` in `hooks/useTheme.ts` (persisted as `localStorage.skin`, applied by `THEME_BOOT_SCRIPT`). `figma` = the original warm grey + gold. `nebula` ("technical") = ink-violet surfaces, lavender paper, electric-violet accent, blueprint grid on canvas + frames, Archivo (display + body), JetBrains Mono frame numbers. `washi` ("creative") = paper-grey + charcoal ink, vermilion seal accent, paper grain, Shippori Mincho serif titles (not uppercased), Zen Kaku Gothic New body, Newsreader italic frame numbers. Each skin's palette is a re-tint generated by `skin_of()` / the `SKINS` dict in `themeify.py` as `[data-skin=X]` and `[data-skin=X][data-theme='light']` blocks; skin fonts, grids and shadows are in `LIGHT_EXTRAS`. Fonts are loaded in `app/layout.tsx` (`--font-archivo`, `--font-jetbrains`, `--font-mincho`, `--font-kaku`, `--font-newsreader`). To add a skin: add it to `SKINS` in both `themeify.py` and `useTheme.ts`, the boot-script whitelist, and any fonts/extras.
+- **Not themed:** `/resume` (own dark + print styles), `opengraph-image.tsx`, and the dead `Toolbar` / `LayersPanel`.
+
 ## Design tokens & fonts
 
 Two parallel token systems exist — keep them in sync (`accent #c8a96e` is duplicated in both):
@@ -117,9 +133,7 @@ Two parallel token systems exist — keep them in sync (`accent #c8a96e` is dupl
 
 ## Contact form
 
-`POST /api/contact` accepts JSON `{ name, email, message }`. Missing any field → `400 { error: 'Missing fields' }`; success → `200 { success: true }`; thrown error → `500 { error: 'Server error' }`. It currently only `console.log`s the message. The presentation Contact slide and `ContactFrame.tsx` both POST here (and only check `res.ok`), so editing contact behavior touches `route.ts`, `ContactFrame.tsx`, **and** `PresentationSlides.tsx`. The TODO placeholder addresses in the route (`portfolio@yourdomain.com` / `kishanspatel@email.com`) are **not real** — the real address is `kishanpatel4999@gmail.com`.
-
-To wire email: `npm install resend` → add `RESEND_API_KEY` to `.env.local` → call `resend.emails.send(...)` inside the route handler (preserve the response shape above).
+There is no server (static export), so all three contact forms (`ContactFrame.tsx`, the presentation Contact slide in `PresentationSlides.tsx`, and `ContactScene` in `components/mobile/scenes.tsx`) call `sendViaEmail()` from `lib/site.ts`, which opens the visitor's mail app with a pre-filled `mailto:` to `CONTACT_EMAIL` (`kishanpatel4999@gmail.com`). The old `/api/contact` route was removed. To get real form submissions, point the forms at a hosted form service (e.g. Formspree) instead.
 
 ## Adding a new frame
 
@@ -154,3 +168,8 @@ Static assets live in `public/` and are referenced as `/filename`. `app/opengrap
 - `public/work/freelance/` — `web-1…59.jpg`, `web-60…71.png` (website designs)
 
 `me/details.md` contains Kishan's raw biographical notes used as source of truth for resume and bio copy.
+
+## Deployment
+Repo: https://github.com/kisu-patel/kishan-portfolio
+Live URL: https://kisu-patel.github.io/kishan-portfolio/
+Deployed by `.github/workflows/deploy.yml` (GitHub Actions → Pages) on every push to `main`.

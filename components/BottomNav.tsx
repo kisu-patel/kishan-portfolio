@@ -3,6 +3,8 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { FRAMES } from '@/lib/frames'
+import ThemeToggle from '@/components/ThemeToggle'
+import SkinToggle from '@/components/SkinToggle'
 
 let _navMountCount = 0
 
@@ -70,12 +72,15 @@ export default function BottomNav({ selectedId, presentationMode, onSelect, onFi
                 <span>{frame.label}</span>
               </motion.button>
               {i < FRAMES.length - 1 && (
-                <span aria-hidden="true" style={{ color: '#1e1e1e', fontSize: 10, userSelect: 'none', padding: '0 1px' }}>·</span>
+                <span aria-hidden="true" style={{ color: 'var(--t-1e1e1e)', fontSize: 10, userSelect: 'none', padding: '0 1px' }}>·</span>
               )}
             </React.Fragment>
           ))}
 
           <div className="nav-divider" />
+
+          <SkinToggle style={{ margin: '0 0 0 4px' }} />
+          <ThemeToggle size={28} style={{ margin: '0 8px 0 6px' }} />
 
           {/* Present button — distinct CTA pill */}
           <motion.button
@@ -92,8 +97,8 @@ export default function BottomNav({ selectedId, presentationMode, onSelect, onFi
             <PlayIcon />
             <span>Present</span>
             <span style={{
-              fontSize: 8, color: 'rgba(200,169,110,0.5)',
-              border: '1px solid rgba(200,169,110,0.2)',
+              fontSize: 8, color: 'rgba(var(--rgb-c8a96e), 0.5)',
+              border: '1px solid rgba(var(--rgb-c8a96e), 0.2)',
               borderRadius: 3, padding: '1px 5px', letterSpacing: '0.06em',
             }}>NEW</span>
           </motion.button>
