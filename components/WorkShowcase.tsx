@@ -131,6 +131,13 @@ function ProjectMockup({ id }: { id: string }) {
     </div>
   )
 
+  if (id === 'medsurg') return (
+    <div style={base}>
+      <img src={asset('/work/medsurg/admin-dashboard.jpg')} alt="" aria-hidden
+        style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'top left', display: 'block' }} />
+    </div>
+  )
+
   // default ('elements') — design system preview
   return (
     <div style={base}>
@@ -321,6 +328,12 @@ export default function WorkShowcase() {
                 <div style={{ display: 'flex', gap: 8, marginBottom: 10 }}>
                   <span style={{ fontSize: 11, color: 'var(--c-c8a96e)', border: '1px solid rgba(var(--rgb-c8a96e), 0.28)', borderRadius: 3, padding: '3px 10px', letterSpacing: '0.06em' }}>{proj.year}</span>
                   <span style={{ fontSize: 11, color: 'var(--c-484541)', border: '1px solid rgba(var(--rgb-ffffff), calc(0.07 * var(--ink-a)))', borderRadius: 3, padding: '3px 10px', letterSpacing: '0.04em' }}>{proj.scope}</span>
+                  {proj.link && (
+                    <a href={proj.link.href} target="_blank" rel="noopener noreferrer"
+                      style={{ fontSize: 11, color: 'var(--t-0d0d0d)', background: 'var(--c-c8a96e)', borderRadius: 3, padding: '3px 10px', letterSpacing: '0.04em', textDecoration: 'none', fontWeight: 600 }}>
+                      {proj.link.label} ↗
+                    </a>
+                  )}
                 </div>
                 <h3 style={{ fontSize: 'clamp(20px, 2.5vw, 34px)', fontFamily: 'var(--font-display)', fontWeight: 700, color: 'var(--c-f2ede6)', textTransform: 'uppercase', letterSpacing: '0.04em', lineHeight: 1, marginBottom: 6 }}>
                   {proj.title}

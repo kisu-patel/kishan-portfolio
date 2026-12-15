@@ -11,7 +11,7 @@
  */
 
 import { createContext, useContext, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from 'react'
-import { motion, AnimatePresence, useScroll, useTransform, useMotionValueEvent } from 'framer-motion'
+import { motion, AnimatePresence, useScroll, useTransform, useSpring, useMotionValueEvent } from 'framer-motion'
 import {
   SECTIONS, PROFILE, STATS, SPECS, CURRENT_ROLE, SERVICES, STEPS, TIMELINE,
   SKILL_DOMAINS, TOOLS, METHODS, AI_TOOLS, CONTACT_LINKS, CONTACT_BLURB, PROJECTS,
@@ -301,8 +301,11 @@ function Journey() {
   const [maxShift, setMaxShift] = useState(0)
   const [active, setActive] = useState(0)
 
-  const { scrollYProgress } = useScroll({ container: rootRef ?? undefined, target: wrapRef, offset: ['start start', 'end end'] })
-  const x = useTransform(scrollYProgress, v => -v * maxShift)
+  // layoutEffect:false — the scroll container's ref lives in the parent and is only attached after
+  // this child's layout effects run; with the default, Framer falls back to window scroll (never moves).
+  const { scrollYProgress } = useScroll({ container: rootRef ?? undefined, target: wrapRef, offset: ['start start', 'end end'], layoutEffect: false })
+  const smooth = useSpring(scrollYProgress, { stiffness: 140, damping: 30, mass: 0.4 })
+  const x = useTransform(smooth, v => -v * maxShift)
   useMotionValueEvent(scrollYProgress, 'change', v => setActive(Math.min(n - 1, Math.max(0, Math.round(v * (n - 1))))))
 
   // how far the track has to travel so the last card lands where the first one started

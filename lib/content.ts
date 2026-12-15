@@ -75,6 +75,8 @@ export interface WorkScreen {
   caption: string
   /** CSS aspect-ratio of the image, e.g. '1504 / 784' (default '1411 / 802') */
   ratio?: string
+  /** 'contain' for tall phone shots, so they aren't cropped in the mobile reel (default 'cover') */
+  fit?: 'cover' | 'contain'
 }
 
 export interface Project {
@@ -93,6 +95,8 @@ export interface Project {
   problem?: string
   solution?: string
   screens?: WorkScreen[]
+  /** Optional link to the live project, shown as a "View live ↗" button */
+  link?: { href: string; label: string }
 }
 
 export const PROCESS_LABELS = ['Research', 'Wireframe', 'Design', 'Ship']
@@ -185,6 +189,31 @@ export const PROJECTS: Project[] = [
       'Kept components consistent with the Figma design system so design and code stay one source of truth',
     ],
     tags: ['Claude Code', 'Web Components', 'Design Tokens', 'Light + Dark'],
+  },
+  {
+    id: 'medsurg', index: '05', title: 'MedSurg Supply', year: '2026', type: 'Learning project',
+    subtitle: 'Order, delivery & billing for a surgical-supply shop',
+    scope: 'Self-initiated · Research → clickable prototype',
+    process: [true, true, true, false],
+    link: { href: 'https://kisu-patel.github.io/Medsurg_supply/', label: 'View prototype' },
+    outcome: 'A clickable prototype of one admin portal and one mobile app with three sign-ins, where every screen works with sample data.',
+    problem:
+      'A small surgical-supply shop that sells gloves, syringes and sutures to hospitals and clinics took orders by phone, WhatsApp and paper notebooks. Stock and expiry dates lived in a notebook, GST bills were typed by hand, customers kept calling to ask where their order was, and credit and dues were tracked on paper.',
+    solution:
+      'One admin portal for the shop desk and one mobile app with three kinds of sign-in: hospitals and clinics, delivery staff, and the owner. Every channel feeds one order list that moves through the same five steps in every app (New → Confirmed → Packed → Out for delivery → Delivered). Stock is tracked by batch and expiry, the GST invoice is made when the order is packed, delivery is proved with OTP, signature and photo, and each customer has a ledger and a credit limit.',
+    screens: [
+      { light: '/work/medsurg/admin-dashboard.jpg', dark: '/work/medsurg/admin-dashboard.jpg', ratio: '16 / 10', label: 'Admin Dashboard', caption: 'Today’s orders, order value, dispatch and stock alerts, with a “Needs attention” list that links to each issue.' },
+      { light: '/work/medsurg/app-customer.jpg',    dark: '/work/medsurg/app-customer.jpg',    ratio: '16 / 10', fit: 'contain', label: 'Customer App', caption: 'Hospitals and clinics place orders and follow each one through the five steps, so they don’t need to call.' },
+      { light: '/work/medsurg/app-delivery.jpg',    dark: '/work/medsurg/app-delivery.jpg',    ratio: '16 / 10', fit: 'contain', label: 'Delivery App', caption: 'Delivery staff see their route and record proof of delivery with an OTP, signature and photo.' },
+      { light: '/work/medsurg/app-admin.jpg',       dark: '/work/medsurg/app-admin.jpg',       ratio: '16 / 10', fit: 'contain', label: 'Owner App',    caption: 'The owner sees orders, stock and dues on the go.' },
+    ],
+    contributions: [
+      'Mapped how orders, stock, billing and delivery work today and where each step breaks',
+      'Designed the information architecture for an admin portal and a mobile app with three roles',
+      'Designed one five-step order status that looks the same in every app',
+      'Built a clickable prototype with sample data and published it on GitHub Pages',
+    ],
+    tags: ['Learning', 'B2B', 'Mobile + Web', 'Prototype'],
   },
 ]
 

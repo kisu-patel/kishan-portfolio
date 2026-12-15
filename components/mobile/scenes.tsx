@@ -129,6 +129,12 @@ export function WorkScene({ index }: SceneProps) {
             <span style={{ fontSize: 9, color: 'var(--c-3a3733)', letterSpacing: '0.06em', textTransform: 'uppercase' }}>{p.year}</span>
             <span style={{ fontSize: 9, color: 'var(--c-3a3733)', letterSpacing: '0.03em' }}>{p.scope}</span>
           </div>
+          {p.link && (
+            <a href={p.link.href} target="_blank" rel="noopener noreferrer"
+              style={{ display: 'inline-block', marginTop: 10, fontSize: 11, fontWeight: 600, color: 'var(--t-0d0d0d)', background: 'var(--c-c8a96e)', borderRadius: 3, padding: '4px 10px', textDecoration: 'none' }}>
+              {p.link.label} ↗
+            </a>
+          )}
 
           {/* Process bars */}
           <div style={{ display: 'flex', gap: 4, marginTop: 14 }}>
@@ -166,7 +172,7 @@ export function WorkScene({ index }: SceneProps) {
                 <a key={sc.label} href={asset(sc.dark)} target="_blank" rel="noopener noreferrer"
                   style={{ flex: '0 0 82%', scrollSnapAlign: 'start', textDecoration: 'none' }}>
                   <img src={asset(sc.dark)} alt={`${p.title} — ${sc.label}`} loading="lazy"
-                    style={{ width: '100%', aspectRatio: sc.ratio ?? '1411 / 802', objectFit: 'cover', objectPosition: 'top left', display: 'block', borderRadius: 6, border: '1px solid rgba(var(--rgb-ffffff), calc(0.08 * var(--ink-a)))', background: '#0b1120' }} />
+                    style={{ width: '100%', aspectRatio: sc.ratio ?? '1411 / 802', objectFit: sc.fit ?? 'cover', objectPosition: sc.fit === 'contain' ? 'top center' : 'top left', display: 'block', borderRadius: 6, border: '1px solid rgba(var(--rgb-ffffff), calc(0.08 * var(--ink-a)))', background: '#0b1120' }} />
                   <p style={{ fontSize: 10.5, color: 'var(--c-605c56)', marginTop: 6 }}>
                     <span style={{ color: 'var(--c-d8d2c8)', fontWeight: 600, marginRight: 5 }}>{sc.label}</span>{sc.caption}
                   </p>
