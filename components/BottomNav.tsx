@@ -4,7 +4,6 @@ import React, { useEffect, useRef, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { FRAMES } from '@/lib/frames'
 import ThemeToggle from '@/components/ThemeToggle'
-import SkinToggle from '@/components/SkinToggle'
 
 let _navMountCount = 0
 
@@ -79,7 +78,6 @@ export default function BottomNav({ selectedId, presentationMode, onSelect, onFi
 
           <div className="nav-divider" />
 
-          <SkinToggle style={{ margin: '0 0 0 4px' }} />
           <ThemeToggle size={28} style={{ margin: '0 8px 0 6px' }} />
 
           {/* Present button — distinct CTA pill */}

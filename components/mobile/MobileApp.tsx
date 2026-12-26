@@ -3,7 +3,6 @@
 import { asset } from '@/lib/site'
 import { useEffect, useRef, useState } from 'react'
 import ThemeToggle from '@/components/ThemeToggle'
-import SkinToggle from '@/components/SkinToggle'
 import { motion, AnimatePresence } from 'framer-motion'
 import { SECTIONS } from '@/lib/content'
 import {
@@ -140,7 +139,6 @@ export default function MobileApp() {
           ))}
         </div>
         <span style={{ width: 1, height: 16, background: 'rgba(var(--rgb-ffffff), calc(0.1 * var(--ink-a)))' }} />
-        <SkinToggle />
         <ThemeToggle size={28} />
         <a className="m-nav-cta" href={asset('/resume/')} target="_blank" rel="noopener noreferrer">Resume ↗</a>
       </div>

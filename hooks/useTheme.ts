@@ -42,8 +42,7 @@ export function useTheme(): [Theme, (t: Theme) => void, () => void] {
 export type Skin = 'figma' | 'nebula' | 'washi'
 export const SKINS: { id: Skin; label: string; swatch: string }[] = [
   { id: 'figma', label: 'Figma', swatch: '#c8a96e' },
-  { id: 'nebula', label: 'Nebula', swatch: '#6a4cff' },
-  { id: 'washi', label: 'Washi', swatch: '#b3261e' },
+  // Retired from the site (files kept): 'nebula' (#6a4cff) and 'washi' (#b3261e). See CLAUDE.md → Skins.
 ]
 const SKIN_KEY = 'skin'
 
@@ -78,5 +77,5 @@ export function useSkin(): [Skin, (s: Skin) => void, () => void] {
   return [skin, setSkin, cycle]
 }
 
-/** Runs in <head> before first paint: saved theme → else OS preference → else dark; saved skin → else figma. */
-export const THEME_BOOT_SCRIPT = `(function(){var d=document.documentElement;try{var t=localStorage.getItem('${KEY}');if(t!=='light'&&t!=='dark'){t=window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'}d.dataset.theme=t;var s=localStorage.getItem('${SKIN_KEY}');d.dataset.skin=(s==='nebula'||s==='washi')?s:'figma'}catch(e){d.dataset.theme='dark';d.dataset.skin='figma'}})()`
+/** Runs in <head> before first paint: saved theme → else OS preference → else dark. The skin is always figma, so a previously saved nebula/washi is ignored. */
+export const THEME_BOOT_SCRIPT = `(function(){var d=document.documentElement;try{var t=localStorage.getItem('${KEY}');if(t!=='light'&&t!=='dark'){t=window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'}d.dataset.theme=t;d.dataset.skin='figma'}catch(e){d.dataset.theme='dark';d.dataset.skin='figma'}})()`

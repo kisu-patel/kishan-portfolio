@@ -5,7 +5,6 @@ import { motion, AnimatePresence, useMotionValue, useSpring, animate } from 'fra
 import { FRAMES } from '@/lib/frames'
 import WorkShowcase from '@/components/WorkShowcase'
 import ThemeToggle from '@/components/ThemeToggle'
-import SkinToggle from '@/components/SkinToggle'
 import { asset, sendViaEmail } from '@/lib/site'
 
 // ── Mouse spring for parallax ──────────────────────────────────
@@ -1583,7 +1582,6 @@ export default function PresentationSlides({ currentIndex: externalIndex, onGoTo
           <span style={{ fontSize: 12, color: 'rgba(var(--rgb-ffffff), calc(0.35 * var(--ink-a)))', letterSpacing: '0.1em', textTransform: 'uppercase' }}>{frame?.label}</span>
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: 10, pointerEvents: 'all' }}>
-        <SkinToggle />
         <ThemeToggle size={28} />
         <motion.button
           style={{

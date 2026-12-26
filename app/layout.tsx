@@ -18,25 +18,28 @@ const inter = Inter({
   display: 'swap',
 })
 
-// Nebula skin type (see theme.css → html[data-skin='nebula'])
+// Nebula skin type — skin retired, so not preloaded (see theme.css → html[data-skin='nebula'])
 const archivo = Archivo({
   subsets: ['latin'],
   variable: '--font-archivo',
   display: 'swap',
+  preload: false,
 })
 
 const jetbrains = JetBrains_Mono({
   subsets: ['latin'],
   variable: '--font-jetbrains',
   display: 'swap',
+  preload: false,
 })
 
-// Washi skin type (see theme.css → html[data-skin='washi'])
+// Washi skin type — skin retired, so not preloaded (see theme.css → html[data-skin='washi'])
 const mincho = Shippori_Mincho({
   subsets: ['latin'],
   weight: ['500', '700', '800'],
   variable: '--font-mincho',
   display: 'swap',
+  preload: false,
 })
 
 const kaku = Zen_Kaku_Gothic_New({
@@ -44,6 +47,7 @@ const kaku = Zen_Kaku_Gothic_New({
   weight: ['400', '500', '700'],
   variable: '--font-kaku',
   display: 'swap',
+  preload: false,
 })
 
 const newsreader = Newsreader({
@@ -51,6 +55,7 @@ const newsreader = Newsreader({
   style: ['normal', 'italic'],
   variable: '--font-newsreader',
   display: 'swap',
+  preload: false,
 })
 
 export const metadata: Metadata = {
