@@ -39,9 +39,10 @@ export function useTheme(): [Theme, (t: Theme) => void, () => void] {
 }
 
 // ── Skin: the overall look, independent of light/dark ─────────────────────────
-export type Skin = 'figma' | 'nebula' | 'washi'
+export type Skin = 'figma' | 'studio' | 'nebula' | 'washi'
 export const SKINS: { id: Skin; label: string; swatch: string }[] = [
   { id: 'figma', label: 'Figma', swatch: '#c8a96e' },
+  { id: 'studio', label: '3D desk', swatch: '#c2410c' },
   // Retired from the site (files kept): 'nebula' (#6a4cff) and 'washi' (#b3261e). See CLAUDE.md → Skins.
 ]
 const SKIN_KEY = 'skin'
@@ -52,7 +53,7 @@ export function readSkin(): Skin {
   return SKINS.some(x => x.id === s) ? (s as Skin) : 'figma'
 }
 
-/** Site skin (<html data-skin>): 'figma' (warm grey + gold, the original), 'nebula' (technical ink violet) or 'washi' (creative paper + vermilion). */
+/** Site skin (<html data-skin>): 'figma' (warm grey + gold, the original and the default), 'studio' (3D desk, components/studio), 'nebula' (technical ink violet) or 'washi' (creative paper + vermilion). */
 export function useSkin(): [Skin, (s: Skin) => void, () => void] {
   const [skin, setState] = useState<Skin>('figma')
 
@@ -77,5 +78,5 @@ export function useSkin(): [Skin, (s: Skin) => void, () => void] {
   return [skin, setSkin, cycle]
 }
 
-/** Runs in <head> before first paint: saved theme → else OS preference → else dark. The skin is always figma, so a previously saved nebula/washi is ignored. */
-export const THEME_BOOT_SCRIPT = `(function(){var d=document.documentElement;try{var t=localStorage.getItem('${KEY}');if(t!=='light'&&t!=='dark'){t=window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'}d.dataset.theme=t;d.dataset.skin='figma'}catch(e){d.dataset.theme='dark';d.dataset.skin='figma'}})()`
+/** Runs in <head> before first paint: saved theme → else OS preference → else dark. The skin is figma unless the visitor chose the 3D desk; a previously saved nebula/washi is ignored. */
+export const THEME_BOOT_SCRIPT = `(function(){var d=document.documentElement;try{var t=localStorage.getItem('${KEY}');if(t!=='light'&&t!=='dark'){t=window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'}d.dataset.theme=t;d.dataset.skin=localStorage.getItem('${SKIN_KEY}')==='studio'?'studio':'figma'}catch(e){d.dataset.theme='dark';d.dataset.skin='figma'}})()`

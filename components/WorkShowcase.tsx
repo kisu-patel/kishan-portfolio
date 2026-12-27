@@ -334,6 +334,12 @@ export default function WorkShowcase() {
                       {proj.link.label} ↗
                     </a>
                   )}
+                  {proj.repo && (
+                    <a href={proj.repo} target="_blank" rel="noopener noreferrer"
+                      style={{ fontSize: 11, color: 'var(--c-c8a96e)', border: '1px solid var(--c-c8a96e)', borderRadius: 3, padding: '2px 10px', letterSpacing: '0.04em', textDecoration: 'none', fontWeight: 600 }}>
+                      GitHub ↗
+                    </a>
+                  )}
                 </div>
                 <h3 style={{ fontSize: 'clamp(20px, 2.5vw, 34px)', fontFamily: 'var(--font-display)', fontWeight: 700, color: 'var(--c-f2ede6)', textTransform: 'uppercase', letterSpacing: '0.04em', lineHeight: 1, marginBottom: 6 }}>
                   {proj.title}

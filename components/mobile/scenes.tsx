@@ -135,6 +135,12 @@ export function WorkScene({ index }: SceneProps) {
               {p.link.label} ↗
             </a>
           )}
+          {p.repo && (
+            <a href={p.repo} target="_blank" rel="noopener noreferrer"
+              style={{ display: 'inline-block', marginTop: 10, marginLeft: p.link ? 8 : 0, fontSize: 11, fontWeight: 600, color: 'var(--c-c8a96e)', border: '1px solid var(--c-c8a96e)', borderRadius: 3, padding: '3px 10px', textDecoration: 'none' }}>
+              GitHub ↗
+            </a>
+          )}
 
           {/* Process bars */}
           <div style={{ display: 'flex', gap: 4, marginTop: 14 }}>
@@ -298,6 +304,12 @@ export function ExperienceScene({ index }: SceneProps) {
                 <span style={{ fontSize: 9.5, color: 'var(--c-48443f)', whiteSpace: 'nowrap', flexShrink: 0 }}>{item.period}</span>
               </div>
               <p style={{ fontSize: 11, color: item.accent ? 'var(--c-c8a96e)' : 'var(--c-56524c)', marginTop: 2 }}>{item.company}</p>
+              {item.previous && (
+                <div style={{ marginTop: 8, display: 'flex', justifyContent: 'space-between', gap: 8, fontSize: 11.5, lineHeight: 1.55 }}>
+                  <span style={{ color: 'var(--c-a09b93)', fontWeight: 600 }}>{item.previous.title}</span>
+                  <span style={{ color: 'var(--c-686460)', flexShrink: 0 }}>{item.previous.period}</span>
+                </div>
+              )}
               <ul style={{ listStyle: 'none', marginTop: 8, display: 'flex', flexDirection: 'column', gap: 5 }}>
                 {item.bullets.map((b, j) => (
                   <li key={j} style={{ display: 'flex', gap: 7, fontSize: 11.5, color: 'var(--c-605c56)', lineHeight: 1.55 }}>

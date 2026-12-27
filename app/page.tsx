@@ -1,6 +1,7 @@
 'use client'
 
 import { useCallback, useRef, useState } from 'react'
+import dynamic from 'next/dynamic'
 import { AnimatePresence } from 'framer-motion'
 import Canvas, { type CanvasHandle } from '@/components/Canvas'
 import BottomNav from '@/components/BottomNav'
@@ -8,7 +9,11 @@ import PresentationSlides from '@/components/PresentationSlides'
 import MobileApp from '@/components/mobile/MobileApp'
 import { FRAMES } from '@/lib/frames'
 import { useIsMobile } from '@/hooks/useIsMobile'
+import { useSkin } from '@/hooks/useTheme'
 import type { Tool } from '@/hooks/useCanvas'
+
+// Loaded only when the visitor picks the 3D desk theme
+const StudioSite = dynamic(() => import('@/components/studio/StudioSite'), { ssr: false, loading: () => <Splash /> })
 
 /** Neutral branded splash shown until the viewport type is known. */
 function Splash() {
@@ -33,6 +38,7 @@ function Splash() {
 
 export default function Page() {
   const isMobile = useIsMobile()
+  const [skin] = useSkin()
   const canvasRef = useRef<CanvasHandle>(null)
   const [canvasState, setCanvasState] = useState<{
     tool: Tool
@@ -70,6 +76,9 @@ export default function Page() {
 
   // Viewport not yet resolved → branded splash (avoids hydration flash).
   if (isMobile === null) return <Splash />
+
+  // 3D desk theme: one responsive page for every screen size.
+  if (skin === 'studio') return <StudioSite />
 
   // Mobile gets a dedicated vertical "film reel" — the pan/zoom canvas and
   // presentation deck never mount on phones.

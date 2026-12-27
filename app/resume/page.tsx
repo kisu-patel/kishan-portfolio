@@ -1,6 +1,7 @@
 'use client'
 
 import Link from 'next/link'
+import { asset } from '@/lib/site'
 
 export default function ResumePage() {
   return (
@@ -8,9 +9,9 @@ export default function ResumePage() {
       {/* Screen toolbar — hidden on print */}
       <div className="resume-toolbar">
         <Link href="/" className="resume-back">← Back to portfolio</Link>
-        <button className="resume-print-btn" onClick={() => window.print()}>
+        <a className="resume-print-btn" href={asset('/kishan-resume.pdf')} download="Kishan_Patel_Resume.pdf">
           Download PDF
-        </button>
+        </a>
       </div>
 
       {/* Resume sheet */}
@@ -196,7 +197,7 @@ export default function ResumePage() {
           background: rgba(200,169,110,0.08);
           border: 1px solid rgba(200,169,110,0.3);
           border-radius: 100px; padding: 7px 20px;
-          cursor: pointer; font-family: inherit;
+          cursor: pointer; font-family: inherit; text-decoration: none;
           transition: border-color 0.2s, background 0.2s;
         }
         .resume-print-btn:hover {

@@ -1,11 +1,13 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { useSkin } from '@/hooks/useTheme'
 import { motion, AnimatePresence, useMotionValue, useSpring } from 'framer-motion'
 
 interface Ripple { id: number; x: number; y: number }
 
 export default function GlobalCursor() {
+  const [skin] = useSkin()
   const mx = useMotionValue(-300)
   const my = useMotionValue(-300)
   const [hovering, setHovering] = useState(false)
@@ -59,7 +61,8 @@ export default function GlobalCursor() {
     }
   }, [mx, my, isTouch])
 
-  if (isTouch) return null
+  // The 3D desk theme uses the normal system cursor
+  if (isTouch || skin === 'studio') return null
 
   return (
     <>

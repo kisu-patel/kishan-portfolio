@@ -62,8 +62,8 @@ export const SPECS = [
 
 export const CURRENT_ROLE = {
   company: 'Motadata',
-  title: 'Product Designer',
-  period: 'Jul 2022 — Present',
+  title: 'UX Designer',
+  period: 'Oct 2024 — Present',
   blurb: 'Sole UX designer for ObserveOps. Designed the RUM Module end-to-end, plus Metric Explorer, Dashboard system, Global Filter, Topology, and more.',
 }
 
@@ -97,6 +97,8 @@ export interface Project {
   screens?: WorkScreen[]
   /** Optional link to the live project, shown as a "View live ↗" button */
   link?: { href: string; label: string }
+  /** Optional public code repository, shown as a "View code" button next to the live link */
+  repo?: string
 }
 
 export const PROCESS_LABELS = ['Research', 'Wireframe', 'Design', 'Ship']
@@ -195,7 +197,8 @@ export const PROJECTS: Project[] = [
     subtitle: 'Order, delivery & billing for a surgical-supply shop',
     scope: 'Self-initiated · Research → clickable prototype',
     process: [true, true, true, false],
-    link: { href: 'https://kisu-patel.github.io/Medsurg_supply/', label: 'View prototype' },
+    link: { href: 'https://kisu-patel.github.io/Medsurg_supply/', label: 'View live' },
+    repo: 'https://github.com/kisu-patel/Medsurg_supply',
     outcome: 'A clickable prototype of one admin portal and one mobile app with three sign-ins, where every screen works with sample data.',
     problem:
       'A small surgical-supply shop that sells gloves, syringes and sutures to hospitals and clinics took orders by phone, WhatsApp and paper notebooks. Stock and expiry dates lived in a notebook, GST bills were typed by hand, customers kept calling to ask where their order was, and credit and dues were tracked on paper.',
@@ -299,17 +302,23 @@ export interface TimelineItem {
   type: string
   accent: boolean
   live: boolean
+  /** Earlier job title at the same company (shown under the current one) */
+  previous?: { title: string; period: string }
   bullets: string[]
 }
 
+/** First title at Motadata, as on LinkedIn. Also used by the presentation Experience slide. */
+export const PREVIOUS_ROLE = { title: 'Associate UX Designer', period: 'Jul 2022 — Oct 2024' }
+
 export const TIMELINE: TimelineItem[] = [
   {
-    role: 'Product Designer',
+    role: 'UX Designer',
     company: 'Motadata',
-    period: 'Jul 2022 — Present',
+    period: 'Oct 2024 — Present',
     type: 'Full-time',
     accent: true,
     live: true,
+    previous: PREVIOUS_ROLE,
     bullets: [
       'Sole UX designer on ObserveOps — IT infrastructure monitoring platform',
       'Designed the full RUM Module from research to final UI delivery',

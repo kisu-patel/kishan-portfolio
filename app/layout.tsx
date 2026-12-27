@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { Antonio, Inter, Archivo, JetBrains_Mono, Shippori_Mincho, Zen_Kaku_Gothic_New, Newsreader } from 'next/font/google'
+import { Antonio, Inter, Archivo, JetBrains_Mono, Shippori_Mincho, Zen_Kaku_Gothic_New, Newsreader, Figtree, Kalam } from 'next/font/google'
 import './globals.css'
 import './theme.css'
 import GlobalCursor from '@/components/GlobalCursor'
@@ -58,6 +58,10 @@ const newsreader = Newsreader({
   preload: false,
 })
 
+// 3D desk theme type (components/studio): loaded only when that theme is used
+const figtree = Figtree({ subsets: ['latin'], variable: '--font-figtree', display: 'swap', preload: false })
+const kalam = Kalam({ subsets: ['latin'], weight: ['400', '700'], variable: '--font-kalam', display: 'swap', preload: false })
+
 export const metadata: Metadata = {
   metadataBase: new URL('https://kishanspatel.com'),
   title: 'Kishan S. Patel — UI / UX Designer',
@@ -85,7 +89,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${antonio.variable} ${inter.variable} ${archivo.variable} ${jetbrains.variable} ${mincho.variable} ${kaku.variable} ${newsreader.variable}`} data-theme="dark" data-skin="figma" suppressHydrationWarning>
+    <html lang="en" className={`${antonio.variable} ${inter.variable} ${archivo.variable} ${jetbrains.variable} ${mincho.variable} ${kaku.variable} ${newsreader.variable} ${figtree.variable} ${kalam.variable}`} data-theme="dark" data-skin="figma" suppressHydrationWarning>
       <head>
         {/* Apply the saved / OS theme before first paint — no dark→light flash */}
         <script dangerouslySetInnerHTML={{ __html: THEME_BOOT_SCRIPT }} />

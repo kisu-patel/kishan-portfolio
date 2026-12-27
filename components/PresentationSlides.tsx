@@ -1,5 +1,6 @@
 'use client'
 
+import { PREVIOUS_ROLE } from '@/lib/content'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { motion, AnimatePresence, useMotionValue, useSpring, animate } from 'framer-motion'
 import { FRAMES } from '@/lib/frames'
@@ -297,7 +298,7 @@ function SlideAbout() {
         >
           <span className="live-dot" />
           <span style={{ fontSize: 12, color: 'var(--c-c8a96e)', letterSpacing: '0.18em', textTransform: 'uppercase', fontWeight: 600 }}>
-            Product Designer · Motadata
+            UX Designer · Motadata
           </span>
         </motion.div>
 
@@ -1006,7 +1007,7 @@ function SlideToolkit() {
 
 const TIMELINE_ENTRIES = [
   {
-    role: 'Product Designer', company: 'Motadata', period: 'Jul 2022 — Present', current: true,
+    role: 'UX Designer', company: 'Motadata', period: 'Oct 2024 — Present', current: true,
     desc: 'Sole UX designer for ObserveOps — an enterprise IT monitoring platform serving infrastructure and operations teams across 20+ product modules.',
     bullets: [
       'Owned end-to-end design for 20+ modules: RUM, Metric Explorer, Dashboard System, Log/Flow Explorer, NCCM/Compliance, and more',
@@ -1147,7 +1148,14 @@ function SlideExperience() {
                     <p style={{ fontSize: 11, color: 'var(--c-c8a96e)', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', marginBottom: 4 }}>{entry.company}</p>
                     <h3 style={{ fontSize: 'clamp(18px, 2vw, 26px)', fontFamily: 'var(--font-display)', fontWeight: 700, color: 'var(--c-f2ede6)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>{entry.role}</h3>
                   </div>
-                  <span style={{ fontSize: 11, color: 'var(--c-3a3a3a)', letterSpacing: '0.04em', marginTop: 4, flexShrink: 0, marginLeft: 12 }}>{entry.period}</span>
+                  <span style={{ fontSize: 11, color: 'var(--c-3a3a3a)', letterSpacing: '0.04em', marginTop: 4, flexShrink: 0, marginLeft: 12, textAlign: 'right', lineHeight: 1.7 }}>
+                    {entry.period}
+                    {entry.current && (
+                      <span style={{ display: 'block', color: 'var(--c-686460)' }}>
+                        <span style={{ color: 'var(--c-a09b93)', fontWeight: 600 }}>{PREVIOUS_ROLE.title}</span> · {PREVIOUS_ROLE.period}
+                      </span>
+                    )}
+                  </span>
                 </div>
                 <p style={{ fontSize: 13, color: 'var(--c-7a766f)', lineHeight: 1.72, marginBottom: 12 }}>{entry.desc}</p>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 8, overflow: 'auto', scrollbarWidth: 'none' }}>

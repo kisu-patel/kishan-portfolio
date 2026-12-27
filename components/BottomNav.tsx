@@ -4,6 +4,7 @@ import React, { useEffect, useRef, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { FRAMES } from '@/lib/frames'
 import ThemeToggle from '@/components/ThemeToggle'
+import ThemeSwitch from '@/components/ThemeSwitch'
 
 let _navMountCount = 0
 
@@ -79,6 +80,8 @@ export default function BottomNav({ selectedId, presentationMode, onSelect, onFi
           <div className="nav-divider" />
 
           <ThemeToggle size={28} style={{ margin: '0 8px 0 6px' }} />
+
+          <ThemeSwitch className="skin-btn" />
 
           {/* Present button — distinct CTA pill */}
           <motion.button

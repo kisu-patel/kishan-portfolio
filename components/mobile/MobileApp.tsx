@@ -2,6 +2,7 @@
 
 import { asset } from '@/lib/site'
 import { useEffect, useRef, useState } from 'react'
+import ThemeSwitch from '@/components/ThemeSwitch'
 import ThemeToggle from '@/components/ThemeToggle'
 import { motion, AnimatePresence } from 'framer-motion'
 import { SECTIONS } from '@/lib/content'
@@ -140,6 +141,7 @@ export default function MobileApp() {
         </div>
         <span style={{ width: 1, height: 16, background: 'rgba(var(--rgb-ffffff), calc(0.1 * var(--ink-a)))' }} />
         <ThemeToggle size={28} />
+        <ThemeSwitch className="m-nav-cta m-nav-3d" short />
         <a className="m-nav-cta" href={asset('/resume/')} target="_blank" rel="noopener noreferrer">Resume ↗</a>
       </div>
 

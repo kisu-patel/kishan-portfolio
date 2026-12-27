@@ -101,6 +101,12 @@ export default function ExperienceFrame() {
                     </span>
                   </div>
                 </div>
+                {item.previous && (
+                  <div style={{ marginTop: 8, display: 'flex', justifyContent: 'space-between', gap: 8, fontSize: 11, lineHeight: 1.55 }}>
+                    <span style={{ color: 'var(--c-a09b93)', fontWeight: 600 }}>{item.previous.title}</span>
+                    <span style={{ color: 'var(--c-686460)', flexShrink: 0 }}>{item.previous.period}</span>
+                  </div>
+                )}
                 <ul style={{ marginTop: 8, paddingLeft: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 4 }}>
                   {item.bullets.map((b, j) => (
                     <li key={j} style={{ display: 'flex', gap: 7, fontSize: 11, color: 'var(--c-585450)', lineHeight: 1.55 }}>
